@@ -31,7 +31,9 @@ const EMAIL_KINDS = ['approved', 'rejected', 'lapsed'];
 // One bare address: no display name, list or header syntax.
 const ADDRESS = /^[^\s@<>,;:"()[\]\\\x00-\x1f\x7f]+@[^\s@<>,;:"()[\]\\\x00-\x1f\x7f]+$/;
 // The masked label mctl-api builds: a provider prefix and one character.
-const IDENTITY = /^(?:github|google|mctl):[\p{L}\p{N}]\*\*\*$/u;
+// The second form is a Google customer with no readable name: the last four
+// characters of the principal id, as the access page shows them.
+const IDENTITY = /^(?:(?:github|google|mctl):[\p{L}\p{N}]\*\*\*|google:\*\*\*[0-9A-HJKMNP-TV-Z]{4})$/u;
 const TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
 const reply = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 

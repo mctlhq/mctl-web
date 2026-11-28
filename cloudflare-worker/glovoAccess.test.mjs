@@ -210,3 +210,18 @@ test('an unreadable or malformed receipt is 503, never a second send', async () 
   const { env } = fixture(); env.ACCESS_REQUESTS.put = async () => { throw new Error('unavailable'); };
   assert.equal((await serveGlovoAccess(post(body), env, async () => Response.json({ id: 'mail-1' }))).status, 503);
 });
+
+test('a Google customer with no name is labelled by the principal id tail', async () => {
+  const { env } = fixture(); let text = '';
+  const provider = async (url, options) => { text = JSON.parse(options.body).text; return Response.json({ ok: true, result: { message_id: 7 } }); };
+  const sent = await serveGlovoAccess(post({ delivery_key: key, kind: 'owner_card', card: { ...card(), identity: 'google:***RTW0' } }), env, provider);
+  assert.equal(sent.status, 200); assert.ok(text.includes('Who: google:***RTW0'));
+});
+
+test('no other shape with a tail is accepted', async () => {
+  for (const identity of ['github:***RTW0', 'google:***TW0', 'google:***0RTW0', 'google:***rtw0', 'google:a***RTW0']) {
+    const { env } = fixture();
+    const response = await serveGlovoAccess(post({ delivery_key: key, kind: 'owner_card', card: { ...card(), identity } }), env, refuse);
+    assert.equal(response.status, 400, identity);
+  }
+});
