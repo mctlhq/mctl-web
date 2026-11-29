@@ -112,8 +112,8 @@ test('the refusal and expiry mails send the person to the access page, in both l
   }
   // Linking is still on the link page, for the approved.
   for (const half of GLOVO_ACCESS_MAILS.approved.text.split('\n\n\n')) {
-    assert.ok(half.includes('https://glovo.mctl.ai/link'));
-    assert.ok(!half.includes('/glovo/access'));
+    const urls = new Set(half.match(/https:\/\/[a-z0-9./-]*[a-z0-9/]/g));
+    assert.deepEqual([...urls].sort(), ['https://glovo.mctl.ai/link', 'https://glovo.mctl.ai/mcp']);
   }
 });
 
