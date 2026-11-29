@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.25.1](https://github.com/mctlhq/mctl-web/compare/7.25.0...7.25.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **glovo:** point refusal and expiry mails to the access page ([3014c7a](https://github.com/mctlhq/mctl-web/commit/3014c7a8c783b1edbd5164782cc7faceaf76d6f2))
+* **glovo:** point refusal and expiry mails to the access page ([4954320](https://github.com/mctlhq/mctl-web/commit/495432049646759c9b280e3add9ec9a65a7f9b60))
+
 ## [7.25.0](https://github.com/mctlhq/mctl-web/compare/7.24.0...7.25.0) (2026-11-29)
 
 
