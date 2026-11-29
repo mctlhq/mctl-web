@@ -89,6 +89,19 @@ test('the three texts are distinct, bilingual and say what the design says', () 
   assert.equal(new Set([approved.text, rejected.text, lapsed.text]).size, 3);
 });
 
+test('the approval mail matches the consent flow and the consent text', () => {
+  const [en, ru] = GLOVO_ACCESS_MAILS.approved.text.split('\n\n\n');
+  const flat = (s) => s.replace(/\s+/g, ' ');
+  // Words of the consent text c2-link-v3 shown on /link: who decrypts, and when.
+  assert.ok(flat(en).includes('Only the mctl-glovo service can decrypt it: for requests made with your MCTL account, and from time to time on its own, to keep the session working by refreshing it and reading your basket.'));
+  assert.ok(flat(ru).includes('Расшифровать её может только сервис mctl-glovo: для запросов от вашего аккаунта MCTL, а также время от времени сам, чтобы сессия продолжала работать, обновляя её и читая вашу корзину.'));
+  // Consent was recorded before approval: the mail does not ask for it on /link.
+  assert.doesNotMatch(flat(en), /accept the terms|only the service can decrypt it, for requests/i);
+  assert.doesNotMatch(flat(ru), /примите условия|только для запросов/i);
+  assert.ok(flat(en).includes('open https://glovo.mctl.ai/link and follow the steps there'));
+  assert.ok(flat(ru).includes('откройте https://glovo.mctl.ai/link и следуйте шагам там'));
+});
+
 test('a key delivered as one kind cannot be reused for another', async () => {
   const { env } = fixture();
   assert.equal((await serveGlovoAccess(post({ delivery_key: key, kind: 'approved', to: 'person@example.com' }), env, async () => Response.json({ id: 'mail-1' }))).status, 200);
