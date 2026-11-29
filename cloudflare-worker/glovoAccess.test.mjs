@@ -102,6 +102,21 @@ test('the approval mail matches the consent flow and the consent text', () => {
   assert.ok(flat(ru).includes('откройте https://glovo.mctl.ai/link и следуйте шагам там'));
 });
 
+test('the refusal and expiry mails send the person to the access page, in both languages', () => {
+  for (const kind of ['rejected', 'lapsed']) {
+    const halves = GLOVO_ACCESS_MAILS[kind].text.split('\n\n\n');
+    assert.equal(halves.length, 2, kind);
+    for (const half of halves) {
+      assert.deepEqual(half.match(/https:\/\/[a-z0-9./-]*[a-z0-9/]/g), ['https://api.mctl.ai/glovo/access'], kind);
+    }
+  }
+  // Linking is still on the link page, for the approved.
+  for (const half of GLOVO_ACCESS_MAILS.approved.text.split('\n\n\n')) {
+    const urls = new Set(half.match(/https:\/\/[a-z0-9./-]*[a-z0-9/]/g));
+    assert.deepEqual([...urls].sort(), ['https://glovo.mctl.ai/link', 'https://glovo.mctl.ai/mcp']);
+  }
+});
+
 test('a key delivered as one kind cannot be reused for another', async () => {
   const { env } = fixture();
   assert.equal((await serveGlovoAccess(post({ delivery_key: key, kind: 'approved', to: 'person@example.com' }), env, async () => Response.json({ id: 'mail-1' }))).status, 200);
