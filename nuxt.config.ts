@@ -73,6 +73,7 @@ export default defineNuxtConfig({
                   'https://docs.mctl.ai',
                   'https://academy.mctl.ai',
                   'https://seerrsense.mctl.ai',
+                  'https://coolify.mctl.ai',
                 ],
               },
               {
