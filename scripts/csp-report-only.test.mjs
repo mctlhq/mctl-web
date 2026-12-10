@@ -7,10 +7,12 @@ import { fileURLToPath } from 'node:url'
 import {
   buildReportOnly, enforcingPolicy, hashOf, inlineExecutableScripts,
   collectHashes, renderConf, verify, inlineHandlers,
+  buildEnforced, renderSecurityHeaders,
 } from './csp-report-only.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const ENFORCING = enforcingPolicy(readFileSync(join(here, '../nginx/security-headers.conf'), 'utf8'))
+const SECURITY_HEADERS = readFileSync(join(here, '../nginx/security-headers.conf'), 'utf8')
+const ENFORCING = enforcingPolicy(SECURITY_HEADERS)
 
 const PAGE = `<!DOCTYPE html><html><head>
 <script type="importmap">{"imports":{"#entry":"/_nuxt/a.js"}}</script>
@@ -172,4 +174,41 @@ test('nested/overlapping constructs cannot hide or fake a handler', () => {
   assert.deepEqual(inlineHandlers('<style><b onclick=x></style><!-- <b onclick=x> --><script>"<b onclick=x>"</script>'), [])
   assert.throws(() => inlineHandlers('<p><!-- never closed <b onclick=x>'), /unclosed comment/)
   assert.throws(() => inlineHandlers('<style>a{}'), /unclosed <style>/)
+})
+
+function securityHeaders(dir) {
+  const { byHash } = collectHashes(dir)
+  return renderSecurityHeaders(SECURITY_HEADERS, buildEnforced(ENFORCING, byHash.keys()), byHash.size)
+}
+
+test('enforced policy: hashes replace unsafe-inline in script-src, nothing else changes', () => {
+  const hashes = ["'sha256-b'", "'sha256-a'"]
+  const enforced = buildEnforced(ENFORCING, hashes)
+  const script = enforced.split(';').map((d) => d.trim()).find((d) => d.startsWith('script-src '))
+  assert.ok(!script.includes("'unsafe-inline'"))
+  assert.ok(script.startsWith("script-src 'self' 'sha256-a' 'sha256-b' "))
+  for (const host of ENFORCING.match(/script-src ([^;]*)/)[1].split(/\s+/).filter((v) => v.startsWith('https://'))) {
+    assert.ok(script.includes(host), host)
+  }
+  const others = (p) => p.split(';').map((d) => d.trim()).filter((d) => d && !d.startsWith('script-src '))
+  assert.deepEqual(others(enforced), others(ENFORCING))
+  assert.ok(/style-src [^;]*'unsafe-inline'/.test(enforced), 'style-src is not touched')
+})
+
+test('rendered security-headers.conf keeps every other header and has one enforced CSP', () => {
+  const dir = site({ 'index.html': PAGE })
+  const out = securityHeaders(dir)
+  assert.equal((out.match(/add_header Content-Security-Policy "/g) || []).length, 1)
+  assert.ok(!/add_header Content-Security-Policy "[^"]*script-src[^;"]*'unsafe-inline'/.test(out))
+  for (const h of ['X-Frame-Options', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy', 'Strict-Transport-Security']) {
+    assert.ok(out.includes(`add_header ${h} `), h)
+  }
+  assert.deepEqual(verify(dir, conf(dir), out).problems, [])
+})
+
+test('verify FAILS when the enforced script-src misses a hash or keeps unsafe-inline', () => {
+  const dir = site({ 'index.html': PAGE })
+  const missing = renderSecurityHeaders(SECURITY_HEADERS, buildEnforced(ENFORCING, []), 0)
+  assert.ok(verify(dir, conf(dir), missing).problems.some((p) => p.includes('not in the enforced script-src')))
+  assert.ok(verify(dir, conf(dir), SECURITY_HEADERS).problems.some((p) => p.includes("enforced script-src still has 'unsafe-inline'")))
 })
