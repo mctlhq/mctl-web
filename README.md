@@ -253,16 +253,17 @@ The `for=docs`, `for=mcp` and `for=tg-mcp` flows, which handed a GitHub token to
 
 ## Content Security Policy
 
-The enforcing `Content-Security-Policy` is not strict: `script-src` still
-carries `'unsafe-inline'` (the Nuxt bootstrap and import map are inline), and
-it sets no `object-src`, `base-uri`, `form-action` or `frame-ancestors`. A
-stricter policy is being introduced in report-only mode first.
+The enforcing `Content-Security-Policy` allows inline scripts only by hash:
+`script-src` carries a `sha256-` hash of each inline script of the built site
+(the Nuxt bootstrap and import map) instead of `'unsafe-inline'` (#30). It
+still sets no `object-src`, `base-uri`, `form-action` or `frame-ancestors`;
+those are in the Report-Only policy first.
 
 Two headers are sent on every response:
 
 | Header | Role |
 | ------ | ---- |
-| `Content-Security-Policy` | Enforcing, unchanged. Defined once in `nginx/security-headers.conf`. |
+| `Content-Security-Policy` | Enforcing. Written in `nginx/security-headers.conf`; at image build time `'unsafe-inline'` in `script-src` is replaced by the hashes. |
 | `Content-Security-Policy-Report-Only` | Candidate policy, never blocks. Generated at image build time. |
 
 The candidate policy is the enforcing one with: `script-src 'self'` plus a
@@ -278,10 +279,12 @@ How it is built:
   after `npm run generate`. It scans `.output/public/**/*.html`, hashes inline
   scripts (`<script>` without `src` whose type is absent, `module`, `importmap`
   or a JavaScript MIME type; `application/json` and `application/ld+json` are
-  data and need no hash) and writes `csp-report-only.conf`, an nginx include.
+  data and need no hash) and writes two nginx includes: `csp-report-only.conf`
+  and the shipped `security-headers.conf` with the hashed `script-src`.
   Hashes are never hardcoded.
 - `scripts/csp-report-only.mjs verify` runs right after and fails the image
-  build if any inline executable script is missing from the written header.
+  build if any inline executable script is missing from either written
+  header, or if the enforced `script-src` still has `'unsafe-inline'`.
   An unparsable page or a build output with no HTML is an error, not an empty
   hash set.
 - nginx's `add_header` in a location replaces the parent's, so every location
@@ -295,14 +298,15 @@ personal data). Violations are visible only in the browser devtools console
 
 Rollout plan:
 
-1. Ship the report-only header (this change).
+1. Ship the report-only header (done 2026-11-18).
 2. Observe: open `/`, `/privacy` and the form flows (Turnstile, GitHub sign-in)
    in a real browser with devtools and look for `[Report Only]` violations;
    check again after each deploy. Cloudflare Auto Minify and Rocket Loader must
-   stay off (they rewrite inline scripts and invalidate hashes); Email
-   Obfuscation can inject `/cdn-cgi/` scripts into pages.
-3. When a deploy cycle is clean, a follow-up PR moves the candidate policy
-   into the enforcing header (and removes the Report-Only one). Not done here.
+   stay off (they rewrite inline scripts and invalidate hashes, and the
+   enforced policy would now block them); Email Obfuscation can inject
+   `/cdn-cgi/` scripts into pages.
+3. Enforce the hashed `script-src` (done, #30). The other candidate
+   directives stay report-only until a later change moves them.
 
 ## Testing
 
