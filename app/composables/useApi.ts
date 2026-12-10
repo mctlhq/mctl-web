@@ -38,7 +38,7 @@ async function postJson(url: string, payload: object): Promise<SubmitResult> {
     body: JSON.stringify(payload),
   })
 
-  let body: unknown = null
+  let body: unknown
   try {
     body = await response.json()
   } catch {
@@ -79,7 +79,8 @@ export function useApi() {
   }
 
   async function submitAccessRequest(payload: {
-    github_auth: object
+    // The sign-in blob as received; absent for a ZITADEL session.
+    github_auth: object | null | undefined
     team: string
     usecase: string
     turnstile_token: string

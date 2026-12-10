@@ -51,7 +51,7 @@ export function useSession() {
   // Client only. `endSession` is set when an explicit switch to legacy may
   // leave a session cookie behind (see shouldEndSession).
   function resolveFlow(): { flow: AuthFlow; endSession: boolean } {
-    let remembered: string | null = null
+    let remembered: string | null
     try {
       remembered = localStorage.getItem(FLOW_STORAGE_KEY)
     } catch {

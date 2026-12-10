@@ -24,7 +24,6 @@ const { submitContactForm, isLoading, error } = useContactForm();
 const turnstileEl = ref<HTMLElement | null>(null);
 const {
   token: turnstileToken,
-  loadFailed: turnstileLoadFailed,
   state: turnstileState,
   missingTokenMessageKey,
   render: renderTurnstile,

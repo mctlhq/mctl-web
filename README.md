@@ -84,9 +84,6 @@ mctl-web/
 │       └── mcp/index.vue           # MCP connector (auth + client configs)
 ├── public/
 │   └── img/                        # SVG icons, og-image, favicon
-├── static/
-│   ├── css/                        # shared CSS (used by nothing now — legacy)
-│   └── img/                        # original images (public/img is canonical)
 ├── cloudflare-worker/
 │   ├── index.js                    # Worker logic (OAuth, forms, proxy)
 │   ├── wrangler.toml               # Routes, env vars
@@ -113,6 +110,8 @@ mctl-web/
 ```bash
 npm install
 npm run dev          # Nuxt dev server at http://localhost:3000
+npm run lint         # eslint (app/ and nuxt.config.ts)
+npm run typecheck    # vue-tsc via nuxt typecheck
 ```
 
 ### Build and Preview

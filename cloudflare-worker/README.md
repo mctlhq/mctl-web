@@ -45,12 +45,11 @@ After deployment, you'll get a URL like:
 https://mctl-landing-form.<your-subdomain>.workers.dev
 ```
 
-### 5. Update Landing Page
+### 5. Landing page
 
-В `static/js/form.js` обнови URL:
-```javascript
-const FORM_API_URL = 'https://mctl-landing-form.<your-subdomain>.workers.dev';
-```
+Nothing to update: the Nuxt site calls the Worker on the same origin through
+`/api/*` (see `apiUrl` in `app/composables/useApi.ts` and the routes in
+`wrangler.toml`).
 
 ## Testing
 
