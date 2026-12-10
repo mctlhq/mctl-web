@@ -1,7 +1,19 @@
 <script setup lang="ts">
 const { t } = useI18n()
 
-const plans = [
+interface Plan {
+  titleKey: string
+  priceKey: string
+  descKey: string
+  features: string[]
+  ctaKey: string
+  ctaHref: string
+  ctaClass: string
+  featured: boolean
+  badgeKey?: string
+}
+
+const plans: Plan[] = [
   {
     titleKey: 'pricing.starter.title',
     priceKey: 'pricing.starter.price',

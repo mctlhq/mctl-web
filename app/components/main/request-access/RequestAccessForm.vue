@@ -8,7 +8,7 @@ import { isAuthResetCode } from '~/lib/authBlob';
 import SuccessModal from './SuccessModal.vue';
 
 interface Props {
-  authData?: Record<string, any> | null
+  authData?: Record<string, unknown> | null
   // The ZITADEL sign-in (C1b): the identity is the Worker's session cookie,
   // so `authData` is ignored and requests go to the session routes.
   sessionMode?: boolean
@@ -74,7 +74,6 @@ watch(showSuccessModal, async (open) => {
 const turnstileEl = ref<HTMLElement | null>(null);
 const {
   token: turnstileToken,
-  loadFailed: turnstileLoadFailed,
   state: turnstileState,
   missingTokenMessageKey,
   render: renderTurnstile,

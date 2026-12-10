@@ -1,4 +1,4 @@
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 
 const DOMAIN_CONFIG: Record<string, { allowed: string[]; default: string }> = {
   'mctl.ai': { allowed: ['en', 'ru'], default: 'en' },
@@ -527,7 +527,7 @@ function detectLang(cfg: { allowed: string[]; default: string }): string {
   const saved = localStorage.getItem(STORAGE_KEY)
   if (saved && cfg.allowed.includes(saved)) return saved
 
-  const browser = (navigator.language || 'en').split('-')[0].toLowerCase()
+  const browser = ((navigator.language || 'en').split('-')[0] ?? 'en').toLowerCase()
   if (cfg.allowed.includes(browser)) return browser
 
   return cfg.default

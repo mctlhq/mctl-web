@@ -19,7 +19,7 @@ interface BaseTextareaProps {
   disabled?: boolean
 }
 
-const props = defineProps<BaseTextareaProps>();
+defineProps<BaseTextareaProps>();
 
 const modelValue = defineModel<string | number>();
 </script>

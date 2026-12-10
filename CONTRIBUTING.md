@@ -4,23 +4,21 @@ Thank you for your interest in contributing to mctl-web! This guide will help yo
 
 ## Prerequisites
 
-- **nginx** (or any static file server) for local development
-- **Node.js** (v18+) for Cloudflare Worker development
+- **Node.js** 22 for the Nuxt site and the Cloudflare Worker
 - **Git**
 
 ## Local Development
 
-### Static Site
+### Site
 
-The simplest way to run the site locally is to serve the `static/` directory:
+The site is a Nuxt app in `app/`:
 
 ```bash
-# Using nginx (configure root to point at static/)
-nginx -c /path/to/your/nginx.conf
-
-# Or use any static server
-npx serve static/
-python3 -m http.server -d static/
+npm ci
+npm run dev        # dev server at http://localhost:3000
+npm run lint       # eslint
+npm run typecheck  # vue-tsc via nuxt typecheck
+npm run test:site  # unit tests in app/lib
 ```
 
 ### Cloudflare Worker
@@ -42,12 +40,9 @@ This starts a local dev server that handles Worker routes (`/api/*`).
 | `/`      | Landing page               |
 | `/docs/` | Documentation              |
 
-### CSS
+### Styles
 
-Stylesheets follow a modular architecture:
-
-- `static/css/style.css` — shared base styles
-- `static/css/modules/` — page-specific and component modules
+Styles live with the Nuxt app in `app/assets/scss/`.
 
 ## Commit Conventions
 
