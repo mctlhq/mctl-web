@@ -1,6 +1,15 @@
-# MCTL — AI-native Kubernetes platform for product teams
+# MCTL — One platform for AI apps
 
 > MCTL (mctl.ai) is a self-service Kubernetes platform: ArgoCD GitOps delivery, HashiCorp Vault secrets and tenant isolation in one control plane, operable from a portal, REST API or AI assistants over the Model Context Protocol (MCP).
+
+[Request an invitation](https://mctl.ai/#request-access) to deploy from GitHub. No sign-in is required to request an invitation.
+
+## Apps
+
+- [Telegram MCP](https://tg.mctl.ai/) — unofficial connector for Telegram.
+- [Alice MCP](https://alice.mctl.ai/en/) — smart speaker controls (beta).
+- [MCTL Academy](https://academy.mctl.ai/practice) — AI course practice.
+- [Job Feed](https://gm.mctl.ai/) — job matching concept demo.
 
 ## Core Capabilities
 
@@ -8,7 +17,7 @@
 - **GitOps Engine**: Zero imperative commands. Every state change is versioned and applied safely via ArgoCD.
 - **Multi-Tenant Isolation**: Out-of-the-box tenant boundaries, RBAC, network isolation, and resource quotas.
 - **Developer Portal**: Integrated Backstage service catalog (`https://app.mctl.ai`).
-- **Autonomous Agents**: Self-healing incident response and automated issue-to-PR implementation.
+- **Planned extensions** include MCP hosting, DevLoop and Agent Connect.
 
 ## Key Resources
 

@@ -8,6 +8,9 @@ const runtimeConfig = useRuntimeConfig();
 // Unknown public configuration stays on the invitation path. UI choices do not
 // authorize provisioning; the Worker and identity hook remain authoritative.
 const invitationOnly = ref(true);
+const emit = defineEmits<{
+  entryChange: [view: { invitationOnly: boolean; workspace: boolean }];
+}>();
 const entry = ref<'default' | 'invitation' | 'workspace'>('default');
 
 onMounted(async () => {
@@ -34,6 +37,11 @@ const entryView = computed(() => invitationEntryView({
   legacySignedIn: isAuth.value, authError: !!authError.value,
 }));
 const workspaceForm = computed(() => entryView.value.workspace);
+onMounted(() => {
+  watch([invitationOnly, workspaceForm], ([only, workspace]) => {
+    emit('entryChange', { invitationOnly: only, workspace });
+  }, { immediate: true });
+});
 const badgeUser = computed(() => (zitadel.value ? session.profile.value : profile.value));
 // The first session read establishes the identity without remounting a draft
 // typed while that read was pending. Only a later observed account change
@@ -131,7 +139,7 @@ onMounted(() => {
     id="request-access"
     class="request-access"
     band
-    :title="t('form.title')"
+    :title="workspaceForm ? t('form.title') : t('invitation.submit')"
   >
     <BaseCard class="request-access__card mctl-site-section__narrow">
       <p class="request-access__subtitle">
@@ -144,9 +152,9 @@ onMounted(() => {
         class="request-access__github-auth"
         :class="{ 'request-access__github-auth--pending': badgePending }"
         :google="googleOffered"
-        @clickLogin="handleLogin"
-        @clickGoogleLogin="handleGoogleLogin"
-        @clickLogout="handleLogout"
+        @click-login="handleLogin"
+        @click-google-login="handleGoogleLogin"
+        @click-logout="handleLogout"
       />
       <p
         v-if="sessionNotice"
@@ -156,7 +164,7 @@ onMounted(() => {
         {{ sessionNotice }}
       </p>
       <template v-if="!workspaceForm">
-        <h3 class="request-access__invitation-title">{{ t('invitation.title') }}</h3>
+        <noscript>Enable JavaScript to request an invitation.</noscript>
         <InvitationRequestForm />
         <BaseButton variant="secondary" class="request-access__switch" @click="handleInvitedLogin">{{ t('invitation.invited') }}</BaseButton>
       </template>
@@ -191,7 +199,6 @@ onMounted(() => {
   }
 
   &__switch { margin-top: 24px; }
-  &__invitation-title { margin-bottom: 24px; }
 
   &__subtitle {
     margin-bottom: 20px;

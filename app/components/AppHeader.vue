@@ -1,131 +1,126 @@
-<script lang="ts" setup>
-import { useTemplateRef } from 'vue';
-import { onClickOutside, onKeyStroke, useMediaQuery } from '@vueuse/core';
+<script setup lang="ts">
+import { onClickOutside, onKeyStroke, useEventListener, useMediaQuery, useStorage } from '@vueuse/core'
 
-const { t } = useI18n();
-const route = useRoute();
+const route = useRoute()
+const nav = useTemplateRef<HTMLElement>('nav')
+const burger = useTemplateRef<HTMLButtonElement>('burger')
+const menuOpen = ref(false)
+const theme = useStorage('mctl-theme', 'dark', undefined, { initOnMounted: true })
+const light = computed(() => theme.value === 'light')
+const sections = ['Apps', 'Platform', 'Approach']
+const ids = ['apps', 'features', 'approach']
+const active = ref('')
+const wide = useMediaQuery('(min-width: 981px)')
+useHead(() => ({
+  htmlAttrs: { 'data-theme': light.value ? 'light' : 'dark', class: menuOpen.value ? 'nav-open' : '' },
+}))
 
-const nav = useTemplateRef<HTMLElement>('nav');
-const burger = useTemplateRef<HTMLElement>('burger');
-
-const menuOpen = ref(false);
-
-const sectionLinks = computed(() => [
-  { label: t('nav.how_it_works'), section: '/#orchestration' },
-  { label: t('nav.platform'), section: '/#features' },
-  { label: t('nav.pricing'), section: '/#pricing' },
-  { label: t('nav.contact'), section: '/#contact' },
-]);
-
-const pageLinks = computed(() => [
-  { label: 'Docs', href: 'https://docs.mctl.ai' },
-  { label: 'Alice MCP', href: 'https://alice.mctl.ai' },
-  { label: 'Telegram MCP', href: 'https://tg.mctl.ai' },
-]);
-
-function toggleMenu() {
-  menuOpen.value = !menuOpen.value;
+function updateSection() {
+  active.value = ''
+  const marker = 80 + (window.innerHeight - 80) / 3
+  for (const id of [...ids, 'request-access']) {
+    const section = document.getElementById(id)
+    if (section && section.getBoundingClientRect().top <= marker) active.value = id
+  }
 }
+onMounted(updateSection)
+useEventListener('scroll', updateSection, { passive: true })
+useEventListener('resize', updateSection)
+useEventListener('load', updateSection)
+watch(
+  () => route.fullPath,
+  () => {
+    menuOpen.value = false
+    nextTick(updateSection)
+  },
+)
+watch(wide, () => {
+  menuOpen.value = false
+})
 
-function closeMenu(returnFocus = false) {
-  if (!menuOpen.value) return;
-  menuOpen.value = false;
-  if (returnFocus) burger.value?.focus();
+function closeMenu() {
+  if (!menuOpen.value) return
+  menuOpen.value = false
+  burger.value?.focus({ preventScroll: true })
 }
-
-function requestAccess() {
-  closeMenu();
-  navigateTo('/#request-access');
+onClickOutside(nav, closeMenu, { ignore: [burger] })
+onKeyStroke('Escape', closeMenu)
+onKeyStroke('Tab', (event) => {
+  if (!menuOpen.value || !nav.value || !burger.value) return
+  const items = [burger.value, ...nav.value.querySelectorAll('a')]
+  const index = items.indexOf(document.activeElement as HTMLAnchorElement)
+  event.preventDefault()
+  items[(index + (event.shiftKey ? -1 : 1) + items.length) % items.length]?.focus()
+})
+function followLink(event: MouseEvent) {
+  if (!menuOpen.value || !(event.target instanceof HTMLAnchorElement)) return
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+    closeMenu()
+    return
+  }
+  menuOpen.value = false
+  if (event.target.getAttribute('href')?.startsWith('#')) {
+    document.getElementById(event.target.hash.slice(1))?.focus({ preventScroll: true })
+  }
 }
-
-// site.css owns the look (data-nav-open on the header opens the drawer up to
-// 980px: seven links, the GitHub mark and the button need that much room); the behaviour is here: outside click (the scrim is the header's
-// ::after, so it counts as outside the nav), Escape with focus returned to the
-// burger, route change, and the viewport growing past the breakpoint.
-onClickOutside(nav, () => closeMenu(), { ignore: [burger] });
-onKeyStroke('Escape', () => closeMenu(true));
-watch(() => route.fullPath, () => closeMenu());
-const isWide = useMediaQuery('(min-width: 981px)');
-watch(isWide, (wide) => {
-  if (wide) closeMenu();
-});
+async function toggleMenu() {
+  if (menuOpen.value) return closeMenu()
+  menuOpen.value = true
+  await nextTick()
+  nav.value?.querySelector('a')?.focus({ preventScroll: true })
+}
 </script>
 
 <template>
-  <header
-    class="app-header mctl-site-header mctl-site-header--drawer-wide"
-    :data-nav-open="menuOpen ? '' : null"
-  >
+  <header class="mctl-site-header mctl-site-header--drawer-wide" :data-nav-open="menuOpen ? '' : null">
     <BaseContainer class="mctl-site-header__inner">
-      <NuxtLink to="/" class="mctl-site-brand">
+      <a class="mctl-site-brand" :href="route.path === '/' ? '#top' : '/'" aria-label="MCTL home">
         <span class="mctl-site-brand__accent">M</span>CTL
-      </NuxtLink>
-      <nav
-        id="site-nav"
-        ref="nav"
-        class="mctl-site-nav"
-        :aria-label="t('nav.main_label')"
+      </a>
+      <button
+        class="theme"
+        type="button"
+        :aria-label="light ? 'Switch to dark theme' : 'Switch to light theme'"
+        @click="theme = light ? 'dark' : 'light'"
       >
-        <a
-          v-for="item in sectionLinks"
-          :key="item.section"
-          :href="item.section"
-          @click="closeMenu()"
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.75"
+          aria-hidden="true"
         >
-          {{ item.label }}
-        </a>
-        <a
-          v-for="item in pageLinks"
-          :key="item.href"
-          :href="item.href"
-          target="_blank"
-          rel="noopener noreferrer"
-          @click="closeMenu()"
-        >
-          {{ item.label }}
-        </a>
-        <a
-          href="https://github.com/mctlhq"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="nav-github"
-          aria-label="GitHub"
-          @click="closeMenu()"
-        >
-          <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">
-            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-          </svg>
-        </a>
-        <BaseButton variant="secondary" @click="requestAccess">
-          {{ t('nav.request_access') }}
-        </BaseButton>
-      </nav>
+          <g class="sun">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+          </g>
+          <path class="moon" d="M20.6 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11.1 11.1Z" />
+        </svg>
+        <span>{{ light ? 'Dark' : 'Light' }}</span>
+      </button>
       <button
         ref="burger"
         class="mctl-site-burger"
         type="button"
-        :aria-label="t('nav.burger_label')"
-        aria-controls="site-nav"
+        :aria-label="menuOpen ? 'Close menu' : 'Menu'"
+        aria-controls="main-nav"
         :aria-expanded="menuOpen"
         @click="toggleMenu"
       />
+      <nav id="main-nav" ref="nav" class="mctl-site-nav" aria-label="Main" @click="followLink">
+        <a
+          v-for="(id, i) in ids"
+          :key="id"
+          :href="(route.path === '/' ? '#' : '/#') + id"
+          :aria-current="active === id ? 'location' : undefined"
+          >{{ sections[i] }}</a
+        >
+        <a href="https://docs.mctl.ai/">Docs</a>
+      </nav>
     </BaseContainer>
   </header>
 </template>
-
-<style lang="scss" scoped>
-// Bar, height, blur, border, brand, nav and the burger drawer all come from
-// site.css (.mctl-site-header, __inner, .mctl-site-brand, .mctl-site-nav,
-// .mctl-site-burger). The local rules keep the bar above section content and
-// the links on one line.
-.app-header {
-  // site.css's z-index would let section content with a z-index slide over the bar.
-  z-index: 100;
-}
-
-// Seven links and a button: a link wraps onto two lines before the drawer
-// takes over unless it is told not to.
-.app-header :deep(.mctl-site-nav a) {
-  white-space: nowrap;
-}
-</style>

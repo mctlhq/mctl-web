@@ -1,15 +1,5 @@
 import { ref } from 'vue'
 
-const DOMAIN_CONFIG: Record<string, { allowed: string[]; default: string }> = {
-  'mctl.ai': { allowed: ['en', 'ru'], default: 'en' },
-  'mctl.me': { allowed: ['en', 'ru'], default: 'en' },
-  'mctl.ru': { allowed: ['ru', 'en'], default: 'ru' },
-  'localhost': { allowed: ['ru', 'en'], default: 'ru' },
-  '127.0.0.1': { allowed: ['ru', 'en'], default: 'ru' },
-}
-
-const STORAGE_KEY = 'mctl_lang'
-
 const translations: Record<string, Record<string, string>> = {
   en: {
     "invitation.invalid_github": "Enter a GitHub username, not a profile URL.",
@@ -17,8 +7,8 @@ const translations: Record<string, Record<string, string>> = {
     "invitation.too_long": "Please shorten this field.",
     "invitation.verification_failed": "Verification failed. Please try again.",
     "invitation.title": "Access is by invitation",
-    "invitation.subtitle": "MCTL is welcoming a limited number of teams. Tell us what you want to build; no sign-in is needed to request an invitation.",
-    "invitation.submit": "Request access",
+    "invitation.subtitle": "MCTL is welcoming a limited number of teams. Tell us what you want to build. We’ll reply by email. No sign-in required.",
+    "invitation.submit": "Request an invitation",
     "invitation.github": "GitHub username (optional)",
     "invitation.invited": "Already invited? Sign in",
     "invitation.back": "Request an invitation instead",
@@ -30,12 +20,12 @@ const translations: Record<string, Record<string, string>> = {
     "invitation.privacy": "We use these details to review your request and contact you. The saved request expires after 90 days. A copy is sent to our private Telegram review channel.",
 
     // Meta
-    'meta.title': 'MCTL \u2014 AI-native Kubernetes platform for product teams',
-    'meta.description': 'MCTL is a self-service Kubernetes platform for product teams: GitOps delivery (ArgoCD), Vault secrets and team isolation, operable from AI assistants via MCP.',
-    'meta.og_title': 'MCTL \u2014 AI-native Kubernetes platform for product teams',
-    'meta.og_description': 'MCTL is a self-service Kubernetes platform for product teams: GitOps delivery (ArgoCD), Vault secrets and team isolation, operable from AI assistants via MCP.',
-    'meta.tw_title': 'MCTL \u2014 AI-native Kubernetes platform for product teams',
-    'meta.tw_description': 'MCTL is a self-service Kubernetes platform for product teams: GitOps delivery (ArgoCD), Vault secrets and team isolation, operable from AI assistants via MCP.',
+    'meta.title': 'MCTL — One platform for AI apps',
+    'meta.description': 'Explore AI apps for messaging, smart homes, learning and job searches. Request an invitation to deploy your GitHub project on MCTL’s Kubernetes platform.',
+    'meta.og_title': 'MCTL — One platform for AI apps',
+    'meta.og_description': 'Explore AI apps for messaging, smart homes, learning and job searches. Request an invitation to deploy your GitHub project on MCTL’s Kubernetes platform.',
+    'meta.tw_title': 'MCTL — One platform for AI apps',
+    'meta.tw_description': 'Explore AI apps for messaging, smart homes, learning and job searches. Request an invitation to deploy your GitHub project on MCTL’s Kubernetes platform.',
 
     // Nav
     'nav.platform': 'Platform',
@@ -514,31 +504,7 @@ const translations: Record<string, Record<string, string>> = {
   },
 }
 
-function getDomainConfig(): { allowed: string[]; default: string } {
-  if (typeof window === 'undefined') {
-    return { allowed: ['en', 'ru'], default: 'en' }
-  }
-  return DOMAIN_CONFIG[window.location.hostname] || { allowed: ['en'], default: 'en' }
-}
-
-function detectLang(cfg: { allowed: string[]; default: string }): string {
-  if (typeof window === 'undefined') return cfg.default
-
-  const saved = localStorage.getItem(STORAGE_KEY)
-  if (saved && cfg.allowed.includes(saved)) return saved
-
-  const browser = ((navigator.language || 'en').split('-')[0] ?? 'en').toLowerCase()
-  if (cfg.allowed.includes(browser)) return browser
-
-  return cfg.default
-}
-
-const domainCfg = getDomainConfig()
-const locale = ref(detectLang(domainCfg))
-
-if (typeof window !== 'undefined') {
-  localStorage.setItem(STORAGE_KEY, locale.value)
-}
+const locale = ref('en')
 
 export function useI18n() {
   function t(key: string, vars?: Record<string, string>): string {
@@ -551,19 +517,5 @@ export function useI18n() {
     return str
   }
 
-  function setLocale(lang: string) {
-    if (!domainCfg.allowed.includes(lang)) return
-    locale.value = lang
-    if (typeof window !== 'undefined') {
-      localStorage.setItem(STORAGE_KEY, lang)
-      document.documentElement.lang = lang
-    }
-  }
-
-  return {
-    t,
-    locale,
-    setLocale,
-    allowed: domainCfg.allowed,
-  }
+  return { t, locale }
 }

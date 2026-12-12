@@ -13,22 +13,22 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   app: {
     head: {
-      title: 'MCTL — AI-native Kubernetes platform for product teams',
+      title: 'MCTL — One platform for AI apps',
       htmlAttrs: { lang: 'en' },
       meta: [
         { name: 'robots', content: 'max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
-        { name: 'description', content: 'MCTL is a self-service Kubernetes platform for product teams: GitOps delivery (ArgoCD), Vault secrets and team isolation, operable from AI assistants via MCP.' },
+        { name: 'description', content: 'Explore AI apps for messaging, smart homes, learning and job searches. Request an invitation to deploy your GitHub project on MCTL’s Kubernetes platform.' },
         { property: 'og:type', content: 'website' },
-        { property: 'og:title', content: 'MCTL — AI-native Kubernetes platform for product teams' },
-        { property: 'og:description', content: 'MCTL is a self-service Kubernetes platform for product teams: GitOps delivery (ArgoCD), Vault secrets and team isolation, operable from AI assistants via MCP.' },
+        { property: 'og:title', content: 'MCTL — One platform for AI apps' },
+        { property: 'og:description', content: 'Explore AI apps for messaging, smart homes, learning and job searches. Request an invitation to deploy your GitHub project on MCTL’s Kubernetes platform.' },
         { property: 'og:url', content: 'https://mctl.ai/' },
         { property: 'og:image', content: 'https://mctl.ai/img/og-image.png?v=2' },
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },
         { property: 'og:image:type', content: 'image/png' },
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:title', content: 'MCTL — AI-native Kubernetes platform for product teams' },
-        { name: 'twitter:description', content: 'MCTL is a self-service Kubernetes platform for product teams: GitOps delivery (ArgoCD), Vault secrets and team isolation, operable from AI assistants via MCP.' },
+        { name: 'twitter:title', content: 'MCTL — One platform for AI apps' },
+        { name: 'twitter:description', content: 'Explore AI apps for messaging, smart homes, learning and job searches. Request an invitation to deploy your GitHub project on MCTL’s Kubernetes platform.' },
         { name: 'twitter:image', content: 'https://mctl.ai/img/og-image.png?v=2' },
       ],
       link: [
@@ -52,7 +52,13 @@ export default defineNuxtConfig({
         { rel: 'stylesheet', href: 'https://ui.mctl.ai/0.20.2/global.css' },
         { rel: 'stylesheet', href: 'https://ui.mctl.ai/0.20.2/site.css' },
       ],
+      noscript: [{ innerHTML: '<link rel="stylesheet" href="/nojs.css">' }],
       script: [
+        // Apply the saved preference before paint. The image build hashes this
+        // static script into the enforced CSP alongside the Nuxt bootstrap.
+        {
+          innerHTML: "try{if(localStorage.getItem('mctl-theme')==='light')document.documentElement.dataset.theme='light'}catch{}",
+        },
         // Schema.org / JSON-LD ecosystem graph
         {
           type: 'application/ld+json',
@@ -72,6 +78,7 @@ export default defineNuxtConfig({
                   'https://tg.mctl.ai',
                   'https://docs.mctl.ai',
                   'https://academy.mctl.ai',
+                  'https://gm.mctl.ai',
                   'https://seerrsense.mctl.ai',
                   'https://coolify.mctl.ai',
                 ],
