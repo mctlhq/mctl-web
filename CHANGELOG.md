@@ -1,5 +1,19 @@
 # Changelog
 
+## [7.27.0](https://github.com/mctlhq/mctl-web/compare/7.26.0...7.27.0) (2026-12-12)
+
+
+### Features
+
+* **web:** streamline the app landing and separate approach and contact pages ([995d6ce](https://github.com/mctlhq/mctl-web/commit/995d6cefb70ab3cb007bfbec405a366facf13e29))
+* **web:** streamline the app landing and separate approach and contact pages ([51a83bd](https://github.com/mctlhq/mctl-web/commit/51a83bdba6187ce54d3d0d75b709ac4399167463))
+
+
+### Bug Fixes
+
+* **web:** keep invitation login reachable after navigation and preserve contact bookmarks ([a58052b](https://github.com/mctlhq/mctl-web/commit/a58052b59e711c22c38d5cd1dbbe683e390d1b61))
+* **web:** keep invited entry outside the form and localize new page copy ([ec6267a](https://github.com/mctlhq/mctl-web/commit/ec6267a7a1d9838e5a57cb0c270cf1b5d8667c81))
+
 ## [7.26.0](https://github.com/mctlhq/mctl-web/compare/7.25.1...7.26.0) (2026-12-12)
 
 
