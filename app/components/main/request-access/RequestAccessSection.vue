@@ -11,10 +11,13 @@ const invitationOnly = ref(true);
 const emit = defineEmits<{
   entryChange: [view: { invitationOnly: boolean; workspace: boolean }];
 }>();
-// Existing invitation emails point directly to /#request-access.
+// Match both invitation email links and same-page navigation after hydration.
+const route = useRoute()
 const invitedLink = ref(false)
-onNuxtReady(() => {
-  invitedLink.value = window.location.hash === '#request-access'
+onMounted(() => {
+  watch(() => route.hash, (hash) => {
+    invitedLink.value = hash === '#request-access'
+  }, { immediate: true })
 })
 
 const entry = ref<'default' | 'invitation' | 'workspace'>('default');
