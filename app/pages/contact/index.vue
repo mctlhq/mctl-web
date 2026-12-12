@@ -1,11 +1,12 @@
 <script setup lang="ts">
+const { t } = useI18n()
 useSeoMeta({
-  title: 'Contact MCTL',
-  ogTitle: 'Contact MCTL',
-  twitterTitle: 'Contact MCTL',
-  description: 'Get in touch with the MCTL team.',
-  ogDescription: 'Get in touch with the MCTL team.',
-  twitterDescription: 'Get in touch with the MCTL team.',
+  title: () => t('contact.meta_title'),
+  ogTitle: () => t('contact.meta_title'),
+  twitterTitle: () => t('contact.meta_title'),
+  description: () => t('contact.meta_description'),
+  ogDescription: () => t('contact.meta_description'),
+  twitterDescription: () => t('contact.meta_description'),
 })
 </script>
 

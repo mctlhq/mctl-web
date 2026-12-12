@@ -1,12 +1,12 @@
 <script setup lang="ts">
+const { t } = useI18n()
 useSeoMeta({
-  title: 'MCTL — Closed-loop Agentic Engineering',
-  ogTitle: 'MCTL — Closed-loop Agentic Engineering',
-  twitterTitle: 'MCTL — Closed-loop Agentic Engineering',
-  description: 'Follow a duplicate notification bug from the first test to a verified fix in six steps.',
-  ogDescription: 'Follow a duplicate notification bug from the first test to a verified fix in six steps.',
-  twitterDescription:
-    'Follow a duplicate notification bug from the first test to a verified fix in six steps.',
+  title: () => t('approach.meta_title'),
+  ogTitle: () => t('approach.meta_title'),
+  twitterTitle: () => t('approach.meta_title'),
+  description: () => t('approach.meta_description'),
+  ogDescription: () => t('approach.meta_description'),
+  twitterDescription: () => t('approach.meta_description'),
 })
 </script>
 
@@ -15,44 +15,41 @@ useSeoMeta({
     <section aria-labelledby="method-title">
       <div class="base-container mctl-site-container split">
         <div>
-          <span class="ecosystem-over">The MCTL approach</span>
+          <span class="ecosystem-over">{{ t('approach.label') }}</span>
           <h1 id="method-title" class="mctl-site-section__title">
-            <span>Closed-loop</span> Agentic Engineering
+            <span>{{ t('approach.prefix') }}</span> {{ t('approach.title') }}
           </h1>
-          <p class="method-description">
-            Start with the expected result. Test the change, investigate what went wrong and verify the fix
-            against the original goal.
-          </p>
-          <h2 class="case-title">Example · Preventing duplicate notifications</h2>
+          <p class="method-description">{{ t('approach.intro') }}</p>
+          <h2 class="case-title">{{ t('approach.case') }}</h2>
           <ol class="cycle">
-            <li><strong>Specify</strong><span>Each event should trigger exactly one notification.</span></li>
             <li>
-              <strong>Execute</strong><span>Deploy the notification service to a test environment.</span>
+              <strong>{{ t('approach.specify') }}</strong
+              ><span>{{ t('approach.specify_detail') }}</span>
             </li>
             <li>
-              <strong>Observe</strong><span>Some users receive two notifications for the same event.</span>
-            </li>
-            <li><strong>Evaluate</strong><span>A retry processes the same event twice.</span></li>
-            <li>
-              <strong>Improve</strong
-              ><span
-                >An agent suggests tracking event IDs to skip duplicates. A reviewer approves the fix.</span
-              >
+              <strong>{{ t('approach.execute') }}</strong
+              ><span>{{ t('approach.execute_detail') }}</span>
             </li>
             <li>
-              <strong>Verify</strong
-              ><span>Replay the event twice. Confirm that the user receives one notification.</span>
+              <strong>{{ t('approach.observe') }}</strong
+              ><span>{{ t('approach.observe_detail') }}</span>
+            </li>
+            <li>
+              <strong>{{ t('approach.evaluate') }}</strong
+              ><span>{{ t('approach.evaluate_detail') }}</span>
+            </li>
+            <li>
+              <strong>{{ t('approach.improve') }}</strong
+              ><span>{{ t('approach.improve_detail') }}</span>
+            </li>
+            <li>
+              <strong>{{ t('approach.verify') }}</strong
+              ><span>{{ t('approach.verify_detail') }}</span>
             </li>
           </ol>
         </div>
         <figure class="loop-figure">
-          <svg
-            aria-label="Specify, execute, observe, evaluate, improve and verify. A human reviewer checks the evidence against the release policy."
-            class="ring"
-            fill="none"
-            role="img"
-            viewBox="0 0 500 430"
-          >
+          <svg :aria-label="t('approach.diagram')" class="ring" fill="none" role="img" viewBox="0 0 500 430">
             <circle cx="250" cy="215" r="122" stroke="var(--surface-line-strong)" stroke-dasharray="2 6" />
             <path d="M307.06 70.88 A155 155 0 0 1 346.28 93.53" stroke="var(--accent)" stroke-width="1.8" />
             <path
@@ -71,7 +68,7 @@ useSeoMeta({
                 x="-57"
                 y="-19"
               />
-              <text y="6">SPECIFY</text>
+              <text y="6">{{ t('approach.specify').toUpperCase() }}</text>
             </g>
             <path d="M403.34 192.36 A155 155 0 0 1 403.34 237.64" stroke="var(--accent)" stroke-width="1.8" />
             <path
@@ -90,7 +87,7 @@ useSeoMeta({
                 x="-57"
                 y="-19"
               />
-              <text y="6">EXECUTE</text>
+              <text y="6">{{ t('approach.execute').toUpperCase() }}</text>
             </g>
             <path d="M346.28 336.47 A155 155 0 0 1 307.06 359.12" stroke="var(--accent)" stroke-width="1.8" />
             <path
@@ -109,7 +106,7 @@ useSeoMeta({
                 x="-57"
                 y="-19"
               />
-              <text y="6">OBSERVE</text>
+              <text y="6">{{ t('approach.observe').toUpperCase() }}</text>
             </g>
             <path d="M192.94 359.12 A155 155 0 0 1 153.72 336.47" stroke="var(--accent)" stroke-width="1.8" />
             <path
@@ -128,7 +125,7 @@ useSeoMeta({
                 x="-57"
                 y="-19"
               />
-              <text y="6">EVALUATE</text>
+              <text y="6">{{ t('approach.evaluate').toUpperCase() }}</text>
             </g>
             <path d="M96.66 237.64 A155 155 0 0 1 96.66 192.36" stroke="var(--accent)" stroke-width="1.8" />
             <path
@@ -147,7 +144,7 @@ useSeoMeta({
                 x="-57"
                 y="-19"
               />
-              <text y="6">IMPROVE</text>
+              <text y="6">{{ t('approach.improve').toUpperCase() }}</text>
             </g>
             <path d="M153.72 93.53 A155 155 0 0 1 192.94 70.88" stroke="var(--accent)" stroke-width="1.8" />
             <path
@@ -166,16 +163,13 @@ useSeoMeta({
                 x="-57"
                 y="-19"
               />
-              <text y="6">VERIFY</text>
+              <text y="6">{{ t('approach.verify').toUpperCase() }}</text>
             </g>
             <text class="mark" x="250" y="203">MCTL</text>
-            <text x="250" y="232">Evidence · Policy</text>
-            <text x="250" y="255">Human governance</text>
+            <text x="250" y="232">{{ t('approach.evidence') }}</text>
+            <text x="250" y="255">{{ t('approach.review') }}</text>
           </svg>
-          <figcaption>
-            Logs and test results provide evidence. Under the release policy, a human reviewer decides whether
-            to ship.
-          </figcaption>
+          <figcaption>{{ t('approach.caption') }}</figcaption>
         </figure>
       </div>
     </section>

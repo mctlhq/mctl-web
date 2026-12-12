@@ -3,9 +3,13 @@ const { t } = useI18n()
 // Preserve links from older notification messages and bookmarks.
 const route = useRoute()
 onMounted(() => {
-  watch(() => route.hash, (hash) => {
-    if (hash === '#contact') window.location.replace('/contact/')
-  }, { immediate: true })
+  watch(
+    () => route.hash,
+    (hash) => {
+      if (hash === '#contact') window.location.replace('/contact/')
+    },
+    { immediate: true },
+  )
 })
 // The form owns invitation eligibility, including provider and session changes.
 const access = ref({ invitationOnly: true, workspace: false })
@@ -27,20 +31,18 @@ useHead({
     <div class="ecosystem-field">
       <div class="base-container mctl-site-container mctl-site-hero mctl-site-hero--stacked">
         <div class="mctl-site-hero__text">
-          <h1 class="mctl-site-hero__title">A platform for AI apps<span>.</span></h1>
+          <h1 class="mctl-site-hero__title">{{ t('landing.title') }}<span>.</span></h1>
           <p id="audience" class="mctl-site-hero__lede">{{ t('meta.description') }}</p>
           <div class="mctl-site-hero__actions">
-            <a class="explore-apps" href="#apps">Use an app</a>
-            <a class="second" href="#features">Deploy your own</a>
+            <a class="explore-apps" href="#apps">{{ t('landing.use') }}</a>
+            <a class="second" href="#features">{{ t('landing.deploy') }}</a>
           </div>
         </div>
       </div>
       <section id="apps" aria-labelledby="apps-title" tabindex="-1">
         <div class="base-container mctl-site-container">
-          <h2 id="apps-title" class="mctl-site-section__title">Apps on MCTL</h2>
-          <p id="why-section" class="apps-intro">
-            Connect an app to your assistant over MCP (Model Context Protocol) and ask in plain language.
-          </p>
+          <h2 id="apps-title" class="mctl-site-section__title">{{ t('landing.apps') }}</h2>
+          <p id="why-section" class="apps-intro">{{ t('landing.mcp') }}</p>
           <div class="apps-grid">
             <BaseCard role="article">
               <svg
@@ -56,8 +58,10 @@ useHead({
               >
                 <path d="M2 11l20-8-5 18-6-6-3 3v-5z M8 13 18 7" />
               </svg>
-              <h3>Telegram MCP <span class="beta">Unofficial</span></h3>
-              <p>Search chats, summarize threads, draft replies.</p>
+              <h3>
+                Telegram MCP <span class="beta">{{ t('landing.unofficial') }}</span>
+              </h3>
+              <p>{{ t('landing.telegram') }}</p>
               <a class="ecosystem-out" href="https://tg.mctl.ai/">Explore Telegram MCP</a>
             </BaseCard>
             <BaseCard role="article">
@@ -75,7 +79,7 @@ useHead({
                 <path d="M3 10v4 M8 6v12 M13 2v20 M18 6v12 M23 10v4" />
               </svg>
               <h3>Alice MCP <span class="beta">Beta</span></h3>
-              <p>Control a Yandex Station speaker and smart home routines.</p>
+              <p>{{ t('landing.alice') }}</p>
               <a class="ecosystem-out" href="https://alice.mctl.ai/en/">Explore Alice MCP</a>
             </BaseCard>
             <BaseCard role="article">
@@ -94,7 +98,7 @@ useHead({
                 <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12a24 24 0 0 0 20 0M12 12v3" />
               </svg>
               <h3>Job Feed <span class="beta">Concept demo</span></h3>
-              <p>IT jobs ranked against your resume.</p>
+              <p>{{ t('landing.jobs') }}</p>
               <a class="ecosystem-out" href="https://gm.mctl.ai/">Explore Job Feed</a>
             </BaseCard>
             <BaseCard role="article">
@@ -112,7 +116,7 @@ useHead({
                 <path d="M2 8l10-5 10 5-10 5z M6 11v6l6 3 6-3v-6 M22 9v7" />
               </svg>
               <h3>MCTL Academy</h3>
-              <p>Practice questions for seven AI courses. Answers cite the docs.</p>
+              <p>{{ t('landing.academy') }}</p>
               <a class="ecosystem-out" href="https://academy.mctl.ai/practice">Start practice</a>
             </BaseCard>
           </div>
@@ -122,7 +126,7 @@ useHead({
     <section id="features" tabindex="-1">
       <div class="base-container mctl-site-container">
         <span class="ecosystem-over">Platform</span>
-        <h2 class="mctl-site-section__title">Deploy your own app</h2>
+        <h2 class="mctl-site-section__title">{{ t('landing.platform_title') }}</h2>
         <p class="platform-intro">
           The same platform that runs these apps can turn your GitHub project into a public service.
         </p>
@@ -150,10 +154,12 @@ useHead({
                 <a class="explore-apps" href="#request-access">{{
                   !access.workspace ? 'Request an invitation' : 'Set up a workspace'
                 }}</a>
-                <a class="ecosystem-out" href="https://docs.mctl.ai/guides/deploy-first-app">Deploy guide</a>
+                <a class="ecosystem-out" href="https://docs.mctl.ai/guides/deploy-first-app">{{
+                  t('landing.deploy_guide')
+                }}</a>
               </div>
             </div>
-            <div id="orchestration" class="trace" role="group" aria-label="Example deployment">
+            <div id="orchestration" class="trace" role="group" :aria-label="t('landing.example')">
               <BaseCard class="terminal">
                 <div class="bar"><i />mctl / demo <small>Example</small></div>
                 <code
@@ -167,20 +173,16 @@ useHead({
           </div>
         </div>
         <p class="planned">
-          <span class="ecosystem-over">Planned, subject to change:</span> MCP hosting · AI coding agents ·
-          agent delegation · shared workspace for apps and dashboards
+          <span class="ecosystem-over">{{ t('landing.planned') }}</span> {{ t('landing.plans') }}
         </p>
       </div>
     </section>
     <section id="approach" tabindex="-1">
       <div class="base-container mctl-site-container approach-intro">
-        <span class="ecosystem-over">The MCTL approach</span>
-        <h2 class="mctl-site-section__title">How changes reach production</h2>
-        <p>
-          AI agents can suggest fixes. A human reviewer checks test results and logs before deciding what
-          ships.
-        </p>
-        <a href="/approach/">Read the approach <span aria-hidden="true">→</span></a>
+        <span class="ecosystem-over">{{ t('approach.label') }}</span>
+        <h2 class="mctl-site-section__title">{{ t('landing.review_title') }}</h2>
+        <p>{{ t('landing.review') }}</p>
+        <a href="/approach/">{{ t('landing.read') }} <span aria-hidden="true">→</span></a>
       </div>
     </section>
     <RequestAccessSection @entry-change="access = $event" />

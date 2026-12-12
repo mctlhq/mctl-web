@@ -11,15 +11,6 @@ const invitationOnly = ref(true);
 const emit = defineEmits<{
   entryChange: [view: { invitationOnly: boolean; workspace: boolean }];
 }>();
-// Match both invitation email links and same-page navigation after hydration.
-const route = useRoute()
-const invitedLink = ref(false)
-onMounted(() => {
-  watch(() => route.hash, (hash) => {
-    invitedLink.value = hash === '#request-access'
-  }, { immediate: true })
-})
-
 const entry = ref<'default' | 'invitation' | 'workspace'>('default');
 
 onMounted(async () => {
@@ -175,7 +166,6 @@ onMounted(() => {
       <template v-if="!workspaceForm">
         <noscript>Enable JavaScript to request an invitation.</noscript>
         <InvitationRequestForm />
-        <button v-if="invitedLink" type="button" class="request-access__login" @click="handleInvitedLogin">{{ t('invitation.invited') }}</button>
       </template>
       <template v-else>
         <RequestAccessForm
@@ -186,6 +176,9 @@ onMounted(() => {
         <BaseButton v-if="invitationOnly" variant="secondary" class="request-access__switch" @click="entry = 'invitation'">{{ t('invitation.back') }}</BaseButton>
       </template>
     </BaseCard>
+    <button v-if="!workspaceForm" type="button" class="request-access__login" @click="handleInvitedLogin">
+      {{ t('invitation.invited') }}
+    </button>
   </BaseSection>
 </template>
 
@@ -208,7 +201,8 @@ onMounted(() => {
   }
 
   &__login {
-    margin-top: 12px;
+    display: block;
+    margin: 12px auto 0;
     min-height: 44px;
     text-decoration: underline;
     color: var(--surface-fg);

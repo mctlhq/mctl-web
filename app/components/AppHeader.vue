@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onClickOutside, onKeyStroke, useEventListener, useMediaQuery, useStorage } from '@vueuse/core'
 
+const { t } = useI18n()
 const route = useRoute()
 const nav = useTemplateRef<HTMLElement>('nav')
 const burger = useTemplateRef<HTMLButtonElement>('burger')
@@ -119,8 +120,8 @@ async function toggleMenu() {
           :aria-current="active === id ? 'location' : undefined"
           >{{ sections[i] }}</a
         >
-        <a href="https://docs.mctl.ai/">Docs</a>
-        <a href="https://app.mctl.ai/">Portal</a>
+        <a href="https://docs.mctl.ai/">{{ t('nav.docs') }}</a>
+        <a href="https://app.mctl.ai/">{{ t('nav.portal') }}</a>
       </nav>
     </BaseContainer>
   </header>
