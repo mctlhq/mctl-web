@@ -201,7 +201,7 @@ section .mctl-site-section__title {
   letter-spacing: -0.03em;
   margin: 16px 0 8px;
 }
-:where(main > .ecosystem-field, #features, #approach, .policy-text) p {
+:where(.ecosystem-field, #features, #approach, .policy-text) p {
   color: var(--muted);
   margin: 0 0 20px;
   line-height: 1.65;
