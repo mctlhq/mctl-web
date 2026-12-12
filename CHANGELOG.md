@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.27.1](https://github.com/mctlhq/mctl-web/compare/7.27.0...7.27.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **web:** preserve invited sign-in contrast in both themes ([bd880a2](https://github.com/mctlhq/mctl-web/commit/bd880a2e6386df7f4d6c7f3bdbb69cf4b94004f9))
+* **web:** preserve invited sign-in contrast in both themes ([e5c035b](https://github.com/mctlhq/mctl-web/commit/e5c035b2e39ca9d4d2723d3f38af4bf3994c8b58))
+
 ## [7.27.0](https://github.com/mctlhq/mctl-web/compare/7.26.0...7.27.0) (2026-12-12)
 
 
