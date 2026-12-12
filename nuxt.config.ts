@@ -54,6 +54,11 @@ export default defineNuxtConfig({
       ],
       noscript: [{ innerHTML: '<link rel="stylesheet" href="/nojs.css">' }],
       script: [
+        // Apply the saved preference before paint. The image build hashes this
+        // static script into the enforced CSP alongside the Nuxt bootstrap.
+        {
+          innerHTML: "try{if(localStorage.getItem('mctl-theme')==='light')document.documentElement.dataset.theme='light'}catch{}",
+        },
         // Schema.org / JSON-LD ecosystem graph
         {
           type: 'application/ld+json',

@@ -1,15 +1,7 @@
 <script setup lang="ts">
 const { t } = useI18n()
-const invitationOnly = useState('invitationOnly', () => true)
-const { isAuth } = useAuth()
-const session = useSession()
-const needsInvitation = computed(
-  () =>
-    invitationOnly.value &&
-    !(session.flow.value === 'zitadel'
-      ? session.signedIn.value && session.canRequestWorkspace.value
-      : isAuth.value),
-)
+// The form owns invitation eligibility, including provider and session changes.
+const access = ref({ invitationOnly: true, workspace: false })
 
 useHead({
   title: computed(() => t('meta.title')),
@@ -24,12 +16,12 @@ useHead({
 </script>
 
 <template>
-  <div class="field">
+  <div class="ecosystem-field">
     <div class="base-container mctl-site-container mctl-site-hero mctl-site-hero--stacked">
       <div class="mctl-site-hero__text">
         <p class="mctl-site-hero__eyebrow">MCTL · Apps and platform</p>
         <h1 class="mctl-site-hero__title">One platform for AI apps<span>.</span></h1>
-        <p class="mctl-site-hero__lede">
+        <p id="audience" class="mctl-site-hero__lede">
           MCTL runs apps that connect AI assistants like Claude and ChatGPT to everyday services. Developers
           can deploy their own apps from GitHub once they have workspace access.
         </p>
@@ -41,8 +33,8 @@ useHead({
     </div>
     <section id="apps" aria-labelledby="apps-title" tabindex="-1">
       <div class="base-container mctl-site-container">
-        <h2 id="apps-title" class="over">Apps running on MCTL</h2>
-        <p class="apps-intro">
+        <h2 id="apps-title" class="ecosystem-over">Apps running on MCTL</h2>
+        <p id="why-section" class="apps-intro">
           MCP (Model Context Protocol) is an open standard that lets AI assistants use tools in other apps.
           Connect an app and ask for what you need in plain language.
         </p>
@@ -66,7 +58,7 @@ useHead({
               Search chats, summarize threads and draft replies with this unofficial connector.
               <a class="client-link" href="https://tg.mctl.ai/docs#client-status">Supported clients</a>
             </p>
-            <a class="out" href="https://tg.mctl.ai/">Explore Telegram MCP</a>
+            <a class="ecosystem-out" href="https://tg.mctl.ai/">Explore Telegram MCP</a>
           </BaseCard>
           <BaseCard role="article">
             <svg
@@ -87,7 +79,7 @@ useHead({
               Use your AI assistant to adjust the volume, start a smart home routine or have a Yandex Station
               smart speaker read a message aloud.
             </p>
-            <a class="out" href="https://alice.mctl.ai/en/">Explore Alice MCP</a>
+            <a class="ecosystem-out" href="https://alice.mctl.ai/en/">Explore Alice MCP</a>
           </BaseCard>
           <BaseCard role="article">
             <svg
@@ -108,7 +100,7 @@ useHead({
               Try scenario-based questions for seven AI courses, from Agentic AI Builder to AI Solutions
               Architect. Each answer cites the docs.
             </p>
-            <a class="out" href="https://academy.mctl.ai/practice">Start practice</a>
+            <a class="ecosystem-out" href="https://academy.mctl.ai/practice">Start practice</a>
           </BaseCard>
           <BaseCard role="article">
             <svg
@@ -130,7 +122,7 @@ useHead({
               See IT jobs ranked against your resume. Adjust the dashboard in plain English on the web or
               inside Claude or ChatGPT.
             </p>
-            <a class="out" href="https://gm.mctl.ai/">Explore Job Feed</a>
+            <a class="ecosystem-out" href="https://gm.mctl.ai/">Explore Job Feed</a>
           </BaseCard>
         </div>
       </div>
@@ -138,14 +130,14 @@ useHead({
   </div>
   <section id="features" tabindex="-1">
     <div class="base-container mctl-site-container">
-      <span class="over">Platform</span>
+      <span class="ecosystem-over">Platform</span>
       <h2 class="mctl-site-section__title">How apps run on MCTL</h2>
       <p class="platform-intro">
         The same platform that runs these apps can turn your GitHub project into a public service.
       </p>
       <div class="product">
-        <div class="now">
-          <span class="over">Available now{{ invitationOnly ? ' · By invitation' : '' }}</span>
+        <div id="pricing" class="now">
+          <span class="ecosystem-over">Available now{{ access.invitationOnly ? ' · By invitation' : '' }}</span>
           <svg
             aria-hidden="true"
             fill="none"
@@ -159,24 +151,24 @@ useHead({
           >
             <path d="M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10" />
           </svg>
-          <h3>Kubernetes Platform</h3>
-          <p>
+          <h3 id="tech-stack">Kubernetes Platform</h3>
+          <p id="orchestration">
             Push a release tag to GitHub. Deploy it from the portal or ask your assistant via MCP. MCTL builds
             the app, syncs the release to Kubernetes and checks its health.
           </p>
-          <p v-if="needsInvitation" class="access-note">
+          <p v-if="!access.workspace" class="access-note">
             To request access, describe your project and leave your email. We’ll review your request and reply
             by email. No sign-in required.
           </p>
-          <div class="links">
+          <div id="how-to-start" class="ecosystem-links">
             <a class="explore-apps" href="#request-access">{{
-              needsInvitation ? 'Request an invitation' : 'Set up a workspace'
+              !access.workspace ? 'Request an invitation' : 'Set up a workspace'
             }}</a>
-            <a class="out" href="https://app.mctl.ai/">Open developer portal</a>
+            <a class="ecosystem-out" href="https://app.mctl.ai/">Open developer portal</a>
           </div>
-          <div class="links">
-            <a class="out" href="https://docs.mctl.ai/platform/architecture">Architecture</a>
-            <a class="out" href="https://docs.mctl.ai/guides/deploy-first-app">Deploy your first app</a>
+          <div class="ecosystem-links">
+            <a class="ecosystem-out" href="https://docs.mctl.ai/platform/architecture">Architecture</a>
+            <a class="ecosystem-out" href="https://docs.mctl.ai/guides/deploy-first-app">Deploy your first app</a>
           </div>
           <details class="trace" open>
             <summary>Example deployment</summary>
@@ -192,20 +184,20 @@ useHead({
           </details>
         </div>
         <div class="research">
-          <span class="over">Planned</span>
+          <span class="ecosystem-over">Planned</span>
           <h3>Platform extensions</h3>
           <p>These features aren’t available yet. Scope and timing may change.</p>
-          <div class="row">
+          <div class="ecosystem-row">
             <strong>MCP Platform</strong><span>Host and manage your own MCP servers</span>
           </div>
-          <div class="row">
+          <div class="ecosystem-row">
             <strong>Agents / DevLoop</strong
             ><span>Run AI agents that propose, test and refine code changes</span>
           </div>
-          <div class="row">
+          <div class="ecosystem-row">
             <strong>Agent Connect</strong><span>Let your agent delegate a task to another user’s agent</span>
           </div>
-          <div class="row">
+          <div class="ecosystem-row">
             <strong>Workspace / Apps</strong><span>Bring your apps and dashboards into one workspace</span>
           </div>
         </div>
@@ -215,7 +207,7 @@ useHead({
   <section id="approach" tabindex="-1">
     <div class="base-container mctl-site-container split">
       <div>
-        <span class="over">The MCTL approach</span>
+        <span class="ecosystem-over">The MCTL approach</span>
         <h2 class="mctl-site-section__title">Closed-loop Agentic Engineering</h2>
         <p>How MCTL approaches software delivery with AI agents and human oversight.</p>
         <p class="motto">
@@ -376,6 +368,6 @@ useHead({
       </figure>
     </div>
   </section>
-  <RequestAccessSection />
+  <RequestAccessSection @entry-change="access = $event" />
   <ContactSection />
 </template>

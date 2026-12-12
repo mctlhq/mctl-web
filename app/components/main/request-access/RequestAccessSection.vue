@@ -7,7 +7,10 @@ import GithubAuth from './GithubAuth.vue';
 const runtimeConfig = useRuntimeConfig();
 // Unknown public configuration stays on the invitation path. UI choices do not
 // authorize provisioning; the Worker and identity hook remain authoritative.
-const invitationOnly = useState('invitationOnly', () => true);
+const invitationOnly = ref(true);
+const emit = defineEmits<{
+  entryChange: [view: { invitationOnly: boolean; workspace: boolean }];
+}>();
 const entry = ref<'default' | 'invitation' | 'workspace'>('default');
 
 onMounted(async () => {
@@ -34,6 +37,11 @@ const entryView = computed(() => invitationEntryView({
   legacySignedIn: isAuth.value, authError: !!authError.value,
 }));
 const workspaceForm = computed(() => entryView.value.workspace);
+onMounted(() => {
+  watch([invitationOnly, workspaceForm], ([only, workspace]) => {
+    emit('entryChange', { invitationOnly: only, workspace });
+  }, { immediate: true });
+});
 const badgeUser = computed(() => (zitadel.value ? session.profile.value : profile.value));
 // The first session read establishes the identity without remounting a draft
 // typed while that read was pending. Only a later observed account change
@@ -144,9 +152,9 @@ onMounted(() => {
         class="request-access__github-auth"
         :class="{ 'request-access__github-auth--pending': badgePending }"
         :google="googleOffered"
-        @clickLogin="handleLogin"
-        @clickGoogleLogin="handleGoogleLogin"
-        @clickLogout="handleLogout"
+        @click-login="handleLogin"
+        @click-google-login="handleGoogleLogin"
+        @click-logout="handleLogout"
       />
       <p
         v-if="sessionNotice"

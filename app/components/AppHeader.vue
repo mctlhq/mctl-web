@@ -52,6 +52,17 @@ onKeyStroke('Tab', (event) => {
   event.preventDefault()
   items[(index + (event.shiftKey ? -1 : 1) + items.length) % items.length]?.focus()
 })
+function followLink(event: MouseEvent) {
+  if (!menuOpen.value || !(event.target instanceof HTMLAnchorElement)) return
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+    closeMenu()
+    return
+  }
+  menuOpen.value = false
+  if (event.target.getAttribute('href')?.startsWith('#')) {
+    document.getElementById(event.target.hash.slice(1))?.focus({ preventScroll: true })
+  }
+}
 async function toggleMenu() {
   if (menuOpen.value) return closeMenu()
   menuOpen.value = true
@@ -100,7 +111,7 @@ async function toggleMenu() {
         :aria-expanded="menuOpen"
         @click="toggleMenu"
       />
-      <nav id="main-nav" ref="nav" class="mctl-site-nav" aria-label="Main" @click="menuOpen = false">
+      <nav id="main-nav" ref="nav" class="mctl-site-nav" aria-label="Main" @click="followLink">
         <a
           v-for="(id, i) in ids"
           :key="id"

@@ -44,7 +44,7 @@ useHead({
 </script>
 
 <template>
-  <div class="field policy-banner">
+  <div class="ecosystem-field policy-banner">
     <div class="base-container mctl-site-container policy-width">
       <p class="mctl-site-hero__eyebrow">MCTL · Legal</p>
       <h1>Privacy Policy</h1>
