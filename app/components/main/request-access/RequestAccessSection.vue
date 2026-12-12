@@ -7,7 +7,7 @@ import GithubAuth from './GithubAuth.vue';
 const runtimeConfig = useRuntimeConfig();
 // Unknown public configuration stays on the invitation path. UI choices do not
 // authorize provisioning; the Worker and identity hook remain authoritative.
-const invitationOnly = ref(true);
+const invitationOnly = useState('invitationOnly', () => true);
 const entry = ref<'default' | 'invitation' | 'workspace'>('default');
 
 onMounted(async () => {
@@ -131,7 +131,7 @@ onMounted(() => {
     id="request-access"
     class="request-access"
     band
-    :title="t('form.title')"
+    :title="workspaceForm ? t('form.title') : t('invitation.submit')"
   >
     <BaseCard class="request-access__card mctl-site-section__narrow">
       <p class="request-access__subtitle">
@@ -156,7 +156,7 @@ onMounted(() => {
         {{ sessionNotice }}
       </p>
       <template v-if="!workspaceForm">
-        <h3 class="request-access__invitation-title">{{ t('invitation.title') }}</h3>
+        <noscript>Enable JavaScript to request an invitation.</noscript>
         <InvitationRequestForm />
         <BaseButton variant="secondary" class="request-access__switch" @click="handleInvitedLogin">{{ t('invitation.invited') }}</BaseButton>
       </template>
@@ -191,7 +191,6 @@ onMounted(() => {
   }
 
   &__switch { margin-top: 24px; }
-  &__invitation-title { margin-bottom: 24px; }
 
   &__subtitle {
     margin-bottom: 20px;

@@ -33,7 +33,7 @@ RUN mkdir -p /app/.output/snippets \
  && node scripts/csp-report-only.mjs generate .output/public nginx/security-headers.conf .output/snippets/csp-report-only.conf .output/snippets/security-headers.conf \
  && node scripts/csp-report-only.mjs verify .output/public .output/snippets/csp-report-only.conf .output/snippets/security-headers.conf
 
-FROM nginx/nginx-unprivileged:1.31.9-alpine@sha256:60214a103e6f38e953ff957f34b1f2e97a9db801ab2df3821da955d0fe6cadd6
+FROM nginx/nginx-unprivileged:1.31.11-alpine-slim@sha256:bbe2a77dfa00129a3a321f4589d1c2c21d5ffb4be1d7912cca6a596e9357c957
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/.output/snippets/security-headers.conf /etc/nginx/snippets/security-headers.conf
 COPY --from=builder /app/.output/snippets/csp-report-only.conf /etc/nginx/snippets/csp-report-only.conf

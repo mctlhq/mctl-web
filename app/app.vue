@@ -14,7 +14,7 @@ useHead({
 </script>
 
 <template>
-  <div class="app">
+  <div id="top" class="app">
     <NuxtRouteAnnouncer />
     <NuxtLayout>
       <NuxtPage />
@@ -25,3 +25,4 @@ useHead({
 <style lang="scss">
 @use "~/assets/scss/base.scss";
 </style>
+<style src="~/assets/ecosystem.css"></style>

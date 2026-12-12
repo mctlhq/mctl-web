@@ -1,0 +1,29 @@
+.mctl-site-header .mctl-site-burger {
+  display: none !important;
+}
+@media (max-width: 980px) {
+  .mctl-site-header {
+    height: auto;
+    position: relative;
+  }
+  .mctl-site-header__inner {
+    flex-wrap: wrap;
+    padding-block: 12px;
+  }
+  header.mctl-site-header.mctl-site-header--drawer-wide:has(.mctl-site-burger) nav.mctl-site-nav {
+    position: static;
+    height: auto;
+    width: 100%;
+    max-width: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+    visibility: visible;
+    transform: none;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+  }
+}
+
+.theme { display: none !important; }
