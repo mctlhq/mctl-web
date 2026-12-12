@@ -1,5 +1,28 @@
 # Changelog
 
+## [7.26.0](https://github.com/mctlhq/mctl-web/compare/7.25.1...7.26.0) (2026-12-12)
+
+
+### Features
+
+* **csp:** enforce script-src hashes instead of 'unsafe-inline' ([b7eeb57](https://github.com/mctlhq/mctl-web/commit/b7eeb5701cefeced0958dea32a4ac3c536ba5113))
+* **csp:** enforce script-src hashes instead of 'unsafe-inline' ([74d2a27](https://github.com/mctlhq/mctl-web/commit/74d2a27e57a874916d1f031c790291fe787eec7d)), closes [#30](https://github.com/mctlhq/mctl-web/issues/30)
+* **site:** connect the app catalog to Kubernetes onboarding ([15fbb9b](https://github.com/mctlhq/mctl-web/commit/15fbb9b4b6586b91130fb3185580aabd8275b969))
+* **site:** connect the app catalog to Kubernetes onboarding ([ccaf48e](https://github.com/mctlhq/mctl-web/commit/ccaf48e5e45f16f55ee0adb82fae77a174f4857e))
+
+
+### Bug Fixes
+
+* **deps:** clear trivy findings before the simple-git waiver expires ([18dc184](https://github.com/mctlhq/mctl-web/commit/18dc184b0a7d27ac47f9eec09473a0cce8ae5c40))
+* **deps:** clear trivy findings before the simple-git waiver expires ([b9d148e](https://github.com/mctlhq/mctl-web/commit/b9d148eb2d04c10eb78f1ead638e6db3fff5e131))
+* **site:** keep chapter links focused and give Nuxt pages a single root ([b1d0a90](https://github.com/mctlhq/mctl-web/commit/b1d0a90c39063d1f464fee1aa3a9ffa62fe1c744))
+* **site:** preserve bookmarks and sync access actions with the form ([601dbb0](https://github.com/mctlhq/mctl-web/commit/601dbb0901c4c186326a73907a96efda4d60670b))
+
+
+### Documentation
+
+* **csp:** describe the enforced hashed script-src ([5530e2a](https://github.com/mctlhq/mctl-web/commit/5530e2a1cc3d50e0a83e10a7ae93c6880d9de3e4))
+
 ## [7.25.1](https://github.com/mctlhq/mctl-web/compare/7.25.0...7.25.1) (2026-11-29)
 
 
