@@ -16,7 +16,7 @@ useHead(() => ({
 }))
 
 function updateSection() {
-  active.value = ''
+  active.value = route.path.startsWith('/approach') ? 'approach' : ''
   const marker = 80 + (window.innerHeight - 80) / 3
   for (const id of [...ids, 'request-access']) {
     const section = document.getElementById(id)
@@ -120,6 +120,7 @@ async function toggleMenu() {
           >{{ sections[i] }}</a
         >
         <a href="https://docs.mctl.ai/">Docs</a>
+        <a href="https://app.mctl.ai/">Portal</a>
       </nav>
     </BaseContainer>
   </header>

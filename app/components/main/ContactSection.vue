@@ -7,9 +7,8 @@ const { t } = useI18n()
     id="contact"
     class="contact-section"
     band
-    :tag="t('contact.tag')"
-    :title="t('contact.title')"
   >
+    <h1 class="mctl-site-section__title">{{ t('contact.title') }}</h1>
     <p class="contact-section__intro mctl-site-section__lede">{{ t('contact.intro') }}</p>
     <ContactForm class="contact-section__form mctl-site-section__narrow" />
   </BaseSection>

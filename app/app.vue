@@ -10,6 +10,7 @@ const canonical = computed(() => {
 
 useHead({
   link: [{ rel: 'canonical', href: canonical }],
+  meta: [{ property: 'og:url', content: canonical }],
 });
 </script>
 

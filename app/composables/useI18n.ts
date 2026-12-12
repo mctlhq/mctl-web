@@ -7,7 +7,7 @@ const translations: Record<string, Record<string, string>> = {
     "invitation.too_long": "Please shorten this field.",
     "invitation.verification_failed": "Verification failed. Please try again.",
     "invitation.title": "Access is by invitation",
-    "invitation.subtitle": "MCTL is welcoming a limited number of teams. Tell us what you want to build. We’ll reply by email. No sign-in required.",
+    "invitation.subtitle": "Tell us what you’d like to build on MCTL. No sign-in required.",
     "invitation.submit": "Request an invitation",
     "invitation.github": "GitHub username (optional)",
     "invitation.invited": "Already invited? Sign in",
@@ -15,17 +15,18 @@ const translations: Record<string, Record<string, string>> = {
     "invitation.saved_title": "Your request is saved",
     "invitation.saved_detail": "We will review your request and contact you by email. You do not need to submit it again. An invitation does not create a workspace automatically.",
     "invitation.reference": "Request reference:",
-    "invitation.failed": "We could not confirm that your request was saved. Please try again or use the contact form below.",
+    "invitation.failed": "We could not confirm that your request was saved. Please try again or use the Contact link in the footer.",
     "invitation.rate_limited": "Too many requests. Please try again in five minutes.",
-    "invitation.privacy": "We use these details to review your request and contact you. The saved request expires after 90 days. A copy is sent to our private Telegram review channel.",
+    "invitation.privacy": "We use your details to review your request and reply by email.",
+    "invitation.retention": "We keep requests for 90 days. A copy goes to our private Telegram channel and may stay there longer.",
 
     // Meta
-    'meta.title': 'MCTL — One platform for AI apps',
-    'meta.description': 'Explore AI apps for messaging, smart homes, learning and job searches. Request an invitation to deploy your GitHub project on MCTL’s Kubernetes platform.',
-    'meta.og_title': 'MCTL — One platform for AI apps',
-    'meta.og_description': 'Explore AI apps for messaging, smart homes, learning and job searches. Request an invitation to deploy your GitHub project on MCTL’s Kubernetes platform.',
-    'meta.tw_title': 'MCTL — One platform for AI apps',
-    'meta.tw_description': 'Explore AI apps for messaging, smart homes, learning and job searches. Request an invitation to deploy your GitHub project on MCTL’s Kubernetes platform.',
+    'meta.title': 'MCTL — A platform for AI apps',
+    'meta.description': 'Use ready-made apps for AI assistants like Claude and ChatGPT. Or deploy your own from GitHub.',
+    'meta.og_title': 'MCTL — A platform for AI apps',
+    'meta.og_description': 'Use ready-made apps for AI assistants like Claude and ChatGPT. Or deploy your own from GitHub.',
+    'meta.tw_title': 'MCTL — A platform for AI apps',
+    'meta.tw_description': 'Use ready-made apps for AI assistants like Claude and ChatGPT. Or deploy your own from GitHub.',
 
     // Nav
     'nav.platform': 'Platform',
@@ -192,8 +193,8 @@ const translations: Record<string, Record<string, string>> = {
 
     // Contact
     'contact.tag': 'Contact',
-    'contact.title': 'Get in Touch',
-    'contact.intro': 'Questions about MCTL? Need a custom solution? Our team is here to help.',
+    'contact.title': 'Contact MCTL',
+    'contact.intro': 'Have a question about the platform or an app? Send us a message.',
     'contact.label.name': 'Name',
     'contact.placeholder.name': 'Your name',
     'contact.label.email': 'Email',

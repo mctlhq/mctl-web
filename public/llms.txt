@@ -1,4 +1,4 @@
-# MCTL — One platform for AI apps
+# MCTL — A platform for AI apps
 
 > MCTL (mctl.ai) is a self-service Kubernetes platform: ArgoCD GitOps delivery, HashiCorp Vault secrets and tenant isolation in one control plane, operable from a portal, REST API or AI assistants over the Model Context Protocol (MCP).
 
@@ -21,6 +21,8 @@
 
 ## Key Resources
 
+- [Closed-loop Agentic Engineering](https://mctl.ai/approach/)
+- [Contact MCTL](https://mctl.ai/contact/)
 - [Documentation](https://docs.mctl.ai/): Getting started, guides, and tool catalog.
 - [MCP Connecting Guide](https://docs.mctl.ai/mcp/connecting): Step-by-step assistant setup.
 - [GitHub Organization](https://github.com/mctlhq): Open-source repositories and ecosystem.

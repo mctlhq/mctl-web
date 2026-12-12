@@ -11,6 +11,12 @@ const invitationOnly = ref(true);
 const emit = defineEmits<{
   entryChange: [view: { invitationOnly: boolean; workspace: boolean }];
 }>();
+// Existing invitation emails point directly to /#request-access.
+const invitedLink = ref(false)
+onNuxtReady(() => {
+  invitedLink.value = window.location.hash === '#request-access'
+})
+
 const entry = ref<'default' | 'invitation' | 'workspace'>('default');
 
 onMounted(async () => {
@@ -166,7 +172,7 @@ onMounted(() => {
       <template v-if="!workspaceForm">
         <noscript>Enable JavaScript to request an invitation.</noscript>
         <InvitationRequestForm />
-        <BaseButton variant="secondary" class="request-access__switch" @click="handleInvitedLogin">{{ t('invitation.invited') }}</BaseButton>
+        <button v-if="invitedLink" type="button" class="request-access__login" @click="handleInvitedLogin">{{ t('invitation.invited') }}</button>
       </template>
       <template v-else>
         <RequestAccessForm
@@ -198,6 +204,13 @@ onMounted(() => {
     text-align: center;
   }
 
+  &__login {
+    margin-top: 12px;
+    min-height: 44px;
+    text-decoration: underline;
+    color: var(--surface-fg);
+    cursor: pointer;
+  }
   &__switch { margin-top: 24px; }
 
   &__subtitle {

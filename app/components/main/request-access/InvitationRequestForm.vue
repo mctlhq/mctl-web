@@ -78,14 +78,17 @@ const submit = handleSubmit(async values => {
     <BaseFormField id="invitation-project" :label="t('form.label.usecase')" :error="errors.project">
       <BaseTextarea id="invitation-project" v-model.trim="project" v-bind="projectProps" :placeholder="t('form.placeholder.usecase')" />
     </BaseFormField>
-    <p class="invitation-privacy">{{ t('invitation.privacy') }} <NuxtLink to="/privacy">{{ t('footer.privacy') }}</NuxtLink></p>
+    <div class="form-notice">
+      <p>{{ t('invitation.privacy') }}</p>
+      <p>{{ t('invitation.retention') }}</p>
+      <a href="/privacy/" target="_blank" rel="noopener">{{ t('footer.privacy') }}</a>
+    </div>
     <div ref="element" />
     <BaseTurnstileNotice :state="challenge.state.value" @retry="retryChallenge" />
   </BaseForm>
 </template>
 
 <style lang="scss" scoped>
-.invitation-privacy { color: var(--color-text-muted); font-size: 14px; margin-top: 16px; }
 .invitation-receipt { text-align: left; padding: 24px; border: 1px solid var(--color-accent); border-radius: 8px; }
 .invitation-receipt p { margin-top: 16px; }
 .invitation-receipt__reference { overflow-wrap: anywhere; font-size: 14px; }

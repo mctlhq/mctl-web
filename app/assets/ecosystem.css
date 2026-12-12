@@ -28,9 +28,8 @@ body::before {
   margin-top: 18px;
 }
 footer a,
-.client-link,
 .policy-text a,
-.invitation-privacy a {
+.form-notice a {
   text-decoration: underline;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -291,23 +290,6 @@ footer .ecosystem-links {
     font-size: 14px;
   }
 }
-.trace {
-  margin-top: 20px;
-}
-.trace summary {
-  width: fit-content;
-  cursor: pointer;
-  color: var(--surface-fg);
-  font-weight: 500;
-  font-size: 15px;
-}
-.trace summary:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 4px;
-}
-.trace .terminal {
-  margin-top: 4px;
-}
 .trace code {
   padding: 16px;
   font-size: 13px;
@@ -489,18 +471,6 @@ html.nav-open body {
   padding-top: 0;
   padding-bottom: clamp(40px, 4vw, 64px);
 }
-#apps .ecosystem-over {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  margin: 0 0 24px;
-}
-#apps .ecosystem-over::before,
-#apps .ecosystem-over::after {
-  content: '';
-  flex: 1;
-  border-top: var(--line);
-}
 #apps .mctl-site-container {
   max-width: 1312px;
 }
@@ -671,8 +641,8 @@ footer.mctl-site-footer {
 }
 
 /* Explain the connection between the apps and their deployment. */
-#apps .ecosystem-over {
-  margin-bottom: 14px;
+#apps .mctl-site-section__title {
+  margin: 0 0 14px;
 }
 .apps-intro,
 .platform-intro {
@@ -688,14 +658,6 @@ footer.mctl-site-footer {
   margin-bottom: 34px;
   font-size: 1.125rem;
 }
-.apps-grid .client-link {
-  text-wrap: pretty;
-}
-@media (min-width: 380px) and (max-width: 700px) {
-  .apps-grid .client-link {
-    display: block;
-  }
-}
 .apps-grid .beta,
 .bar small {
   font-size: 0.75rem;
@@ -706,26 +668,6 @@ footer.mctl-site-footer {
 }
 .now p {
   margin-bottom: 10px;
-}
-.trace summary {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  list-style: none;
-}
-.trace summary::-webkit-details-marker {
-  display: none;
-}
-.trace summary::after {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border: solid var(--accent);
-  border-width: 0 2px 2px 0;
-  transform: rotate(-45deg);
-}
-.trace[open] summary::after {
-  transform: translateY(-2px) rotate(45deg);
 }
 .research .ecosystem-row {
   display: grid;
@@ -815,13 +757,6 @@ footer.mctl-site-footer {
 }
 
 /* The policy uses the same site shell and the design system's prose measure. */
-.apps-grid .client-link {
-  color: var(--surface-fg);
-  font-weight: 500;
-}
-.apps-grid .client-link:hover {
-  color: var(--accent);
-}
 .policy-width {
   max-width: 1140px;
 }
@@ -1002,4 +937,201 @@ footer.mctl-site-footer {
 /* Bookmarks from the previous homepage land below the sticky header. */
 :is(#audience, #why-section, #pricing, #tech-stack, #orchestration, #how-to-start) {
   scroll-margin-top: calc(var(--site-header-height, 80px) + 20px);
+}
+
+.landing {
+  --site-gutter: clamp(20px, 5vw, 64px);
+  --text-hero-size: clamp(2.5rem, 5.8vw, 4.5rem);
+  --text-section-size: clamp(1.875rem, 3.3vw, 2.5rem);
+  --section-space: clamp(56px, 9vw, 120px);
+}
+.landing .mctl-site-hero {
+  padding-block: clamp(56px, 8vw, 108px) clamp(64px, 11vw, 144px);
+}
+.landing h1 {
+  font-size: var(--text-hero-size);
+}
+.landing :is(#apps, #features, #approach, section) {
+  padding-block: var(--section-space);
+}
+.landing #apps {
+  padding-block: 0 var(--section-space);
+}
+.landing .apps-intro {
+  font-size: 18px;
+}
+.landing .apps-grid {
+  gap: 24px;
+}
+.landing .apps-grid .base-card {
+  --app-inset: clamp(28px, 2.5vw, 32px);
+  position: relative;
+  padding: var(--app-inset);
+}
+.landing .apps-grid h3 .beta {
+  position: absolute;
+  top: var(--app-inset);
+  right: var(--app-inset);
+  line-height: 26px;
+}
+.landing .product {
+  display: block;
+}
+.landing .now {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 24px;
+}
+.landing .now > * {
+  min-width: 0;
+}
+.landing .planned {
+  margin: 28px auto 0;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.landing .planned .ecosystem-over {
+  display: inline;
+  margin-right: 6px;
+  color: var(--surface-fg);
+}
+.landing :is(.cycle span, figcaption, .form-notice p, .form-notice a) {
+  font-size: 16px;
+}
+@media (max-width: 899px) {
+  .landing .now {
+    grid-template-columns: 100%;
+  }
+}
+@media (max-width: 700px) {
+  .landing .apps-grid {
+    gap: 16px;
+  }
+  .landing .apps-grid .base-card {
+    --app-inset: 20px;
+    padding-bottom: 10px;
+  }
+  .landing .apps-intro {
+    font-size: 16px;
+  }
+  .landing .planned {
+    text-align: left;
+  }
+}
+.landing .mctl-site-hero__actions .explore-apps {
+  font-size: 16px;
+}
+.landing #features .planned {
+  max-width: none;
+  letter-spacing: -0.01em;
+}
+@media (max-width: 700px) {
+  .landing {
+    --section-space: 50px;
+  }
+  .landing .apps-grid p {
+    margin-bottom: 8px;
+  }
+}
+@media (min-width: 1151px) and (max-width: 1260px) {
+  .landing .apps-grid .base-card {
+    --app-inset: 28px;
+  }
+  .landing .apps-grid a.ecosystem-out {
+    letter-spacing: -0.035em;
+  }
+}
+
+.approach-intro {
+  text-align: center;
+}
+.approach-intro p,
+.method-description {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.approach-intro p {
+  margin: 12px auto 8px;
+  max-width: 60ch;
+}
+.approach-intro a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+}
+.approach-intro a span {
+  color: var(--accent);
+}
+.landing #method-title {
+  font-size: clamp(2rem, 3.45vw, 2.85rem);
+  max-width: none;
+  text-wrap: balance;
+}
+.method-description {
+  margin-top: 18px;
+}
+.mctl-site-nav a[aria-current='page'] {
+  text-decoration: underline 2px;
+  text-underline-offset: 8px;
+}
+@media (min-width: 701px) {
+  .landing .apps-grid p {
+    margin-bottom: 0;
+    line-height: 1.5;
+  }
+}
+
+#method-title span {
+  white-space: nowrap;
+}
+.landing .product h3 {
+  margin: 0 0 14px;
+}
+.landing .now {
+  align-self: stretch;
+  text-align: left;
+}
+.landing .trace {
+  margin: 0;
+}
+.form-notice {
+  border-top: var(--line);
+  padding-top: 16px;
+  margin: 20px 0;
+  text-align: left;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.form-notice p {
+  margin-bottom: 8px;
+}
+.form-notice a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-weight: 600;
+  color: var(--surface-fg);
+  text-decoration-color: var(--accent);
+}
+.mctl-site-footer small {
+  font-size: 14px;
+  color: var(--muted);
+}
+.mctl-site-footer__inner {
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+@media (max-width: 1040px) {
+  .mctl-site-footer__inner {
+    flex-direction: column;
+  }
 }

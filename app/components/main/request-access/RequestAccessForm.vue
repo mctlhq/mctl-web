@@ -66,9 +66,8 @@ const acceptedNotice = ref<HTMLElement | null>(null);
 watch(showSuccessModal, async (open) => {
   if (open || !acceptedTeam.value) return;
   await nextTick();
-  // The submit button is hidden after acceptance. Restore focus to the
-  // receipt unless the modal's contact link has moved it to the contact form.
-  if (!document.activeElement?.closest('#contact')) acceptedNotice.value?.focus();
+  // The submit button is hidden after acceptance. Restore focus to the receipt.
+  acceptedNotice.value?.focus();
 });
 
 const turnstileEl = ref<HTMLElement | null>(null);
@@ -205,7 +204,7 @@ const onSubmit = handleSubmit(async (formData) => {
     >
       <h3>{{ t('form.accepted_title') }}</h3>
       <p>{{ t('form.accepted_detail', { name: acceptedTeam }) }}</p>
-      <a href="/#contact">{{ t('modal.contact') }}</a>
+      <a href="/contact/" target="_blank" rel="noopener">{{ t('modal.contact') }}</a>
     </section>
   </div>
   <BaseForm
