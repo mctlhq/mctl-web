@@ -166,7 +166,6 @@ onMounted(() => {
       <template v-if="!workspaceForm">
         <noscript>Enable JavaScript to request an invitation.</noscript>
         <InvitationRequestForm />
-        <BaseButton variant="secondary" class="request-access__switch" @click="handleInvitedLogin">{{ t('invitation.invited') }}</BaseButton>
       </template>
       <template v-else>
         <RequestAccessForm
@@ -177,6 +176,9 @@ onMounted(() => {
         <BaseButton v-if="invitationOnly" variant="secondary" class="request-access__switch" @click="entry = 'invitation'">{{ t('invitation.back') }}</BaseButton>
       </template>
     </BaseCard>
+    <button v-if="!workspaceForm" type="button" class="request-access__login" @click="handleInvitedLogin">
+      {{ t('invitation.invited') }}
+    </button>
   </BaseSection>
 </template>
 
@@ -198,6 +200,14 @@ onMounted(() => {
     text-align: center;
   }
 
+  &__login {
+    display: block;
+    margin: 12px auto 0;
+    min-height: 44px;
+    text-decoration: underline;
+    color: var(--surface-fg);
+    cursor: pointer;
+  }
   &__switch { margin-top: 24px; }
 
   &__subtitle {

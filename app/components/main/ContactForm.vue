@@ -152,6 +152,10 @@ const onSubmit = handleSubmit(async (formData) => {
       />
     </BaseFormField>
 
+    <div class="form-notice">
+      <p>{{ t('contact.privacy') }}</p>
+      <a href="/privacy/" target="_blank" rel="noopener">{{ t('footer.privacy') }}</a>
+    </div>
     <div ref="turnstileEl" class="contact-form__turnstile" />
     <BaseTurnstileNotice
       :state="turnstileState"

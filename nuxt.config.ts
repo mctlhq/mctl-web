@@ -6,29 +6,28 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/privacy'],
+      routes: ['/', '/privacy', '/contact', '/approach'],
     },
   },
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   app: {
     head: {
-      title: 'MCTL — One platform for AI apps',
+      title: 'MCTL — A platform for AI apps',
       htmlAttrs: { lang: 'en' },
       meta: [
         { name: 'robots', content: 'max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
-        { name: 'description', content: 'Explore AI apps for messaging, smart homes, learning and job searches. Request an invitation to deploy your GitHub project on MCTL’s Kubernetes platform.' },
+        { name: 'description', content: 'Use ready-made apps for AI assistants like Claude and ChatGPT. Or deploy your own from GitHub.' },
         { property: 'og:type', content: 'website' },
-        { property: 'og:title', content: 'MCTL — One platform for AI apps' },
-        { property: 'og:description', content: 'Explore AI apps for messaging, smart homes, learning and job searches. Request an invitation to deploy your GitHub project on MCTL’s Kubernetes platform.' },
-        { property: 'og:url', content: 'https://mctl.ai/' },
+        { property: 'og:title', content: 'MCTL — A platform for AI apps' },
+        { property: 'og:description', content: 'Use ready-made apps for AI assistants like Claude and ChatGPT. Or deploy your own from GitHub.' },
         { property: 'og:image', content: 'https://mctl.ai/img/og-image.png?v=2' },
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },
         { property: 'og:image:type', content: 'image/png' },
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:title', content: 'MCTL — One platform for AI apps' },
-        { name: 'twitter:description', content: 'Explore AI apps for messaging, smart homes, learning and job searches. Request an invitation to deploy your GitHub project on MCTL’s Kubernetes platform.' },
+        { name: 'twitter:title', content: 'MCTL — A platform for AI apps' },
+        { name: 'twitter:description', content: 'Use ready-made apps for AI assistants like Claude and ChatGPT. Or deploy your own from GitHub.' },
         { name: 'twitter:image', content: 'https://mctl.ai/img/og-image.png?v=2' },
       ],
       link: [
