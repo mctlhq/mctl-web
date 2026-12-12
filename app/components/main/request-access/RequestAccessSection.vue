@@ -204,7 +204,13 @@ onMounted(() => {
     display: block;
     margin: 12px auto 0;
     min-height: 44px;
+    appearance: none;
+    background: transparent;
+    border: 0;
+    font: inherit;
+    font-size: 1rem;
     text-decoration: underline;
+    text-underline-offset: 4px;
     color: var(--surface-fg);
     cursor: pointer;
   }
