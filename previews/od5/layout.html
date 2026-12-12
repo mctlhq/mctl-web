@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="{{theme}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <link rel="stylesheet" href="/assets/mctl.css">
+  <link rel="stylesheet" href="/assets/global.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/base.css">
+  <link rel="stylesheet" href="/assets/study.css">
+  <noscript><link rel="stylesheet" href="/assets/nojs.css"></noscript>
+  <script defer src="/assets/study.js"></script>
+</head>
+<body class="concept-B" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mctl-site-header mctl-site-header--drawer-wide">
+  <div class="base-container mctl-site-container mctl-site-header__inner">
+    <a class="mctl-site-brand" {{brand}} aria-label="MCTL home"><span class="mctl-site-brand__accent">M</span>CTL</a>
+    <a class="theme" {{toggle}} aria-label="Switch to {{opposite}} theme">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true">
+        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        <path class="moon" d="M20.6 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11.1 11.1Z"/>
+      </svg>
+      <span>{{label}}</span>
+    </a>
+    <button class="mctl-site-burger" type="button" aria-label="Menu" aria-controls="main-nav" aria-expanded="false"></button>
+    <nav id="main-nav" class="mctl-site-nav" aria-label="Main">
+      <a {{apps}}>Apps</a>
+      <a {{features}}>Platform</a>
+      <a {{approach}}>Approach</a>
+      <a href="https://docs.mctl.ai/">Docs</a>
+    </nav>
+  </div>
+</header>
+{{main}}
+<footer class="mctl-site-footer">
+  <div class="base-container mctl-site-container mctl-site-footer__inner">
+    <a href="https://github.com/mctlhq">mctlhq on GitHub</a>
+    <div class="links">
+      <a href="https://docs.mctl.ai/">Documentation</a>
+      <a {{otherPage}}>{{otherLabel}}</a>
+      <a href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
