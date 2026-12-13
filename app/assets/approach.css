@@ -1,0 +1,942 @@
+#release-demo {
+  padding-top: clamp(2.2rem, 4vw, 4rem);
+}
+#release-demo .lead {
+  max-width: 62ch;
+  margin-top: 1rem;
+}
+#release-demo .agent-demo {
+  display: grid;
+  grid-template-columns: 29% minmax(0, 1fr);
+  border: 1px solid var(--edge);
+  background: var(--card);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 2.05rem;
+  box-shadow: 0 6px 30px var(--shadow);
+}
+#release-demo .process {
+  padding: 1.65rem clamp(1.2rem, 2.1vw, 2rem);
+  background: color-mix(in srgb, var(--soft) 70%, var(--card));
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#release-demo .agent-demo h2 {
+  font-size: 1.22rem;
+  letter-spacing: -0.028em;
+}
+#release-demo .process h2 {
+  margin: 0.45rem 0 1.5rem;
+}
+#release-demo #journey {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.62rem;
+  position: relative;
+}
+#release-demo #journey:before {
+  content: '';
+  position: absolute;
+  top: 1.2rem;
+  bottom: 1.2rem;
+  left: 1rem;
+  width: 1px;
+  background: var(--edge);
+}
+#release-demo #journey button,
+#release-demo .agent-bar,
+#release-demo .step-bullet,
+#release-demo .service-meta,
+#release-demo .demo-foot,
+#release-demo .controls-run,
+#release-demo .controls-run button,
+#release-demo .simulation-note,
+#release-demo .event-inspector summary,
+#release-demo .mobile-progress,
+#release-demo .tool-name {
+  display: flex;
+  align-items: center;
+}
+#release-demo #journey button {
+  gap: 0.8rem;
+  min-height: 44px;
+  position: relative;
+  text-align: left;
+  font-weight: 550;
+  color: var(--muted);
+  font-size: 0.97rem;
+  line-height: 1.25;
+}
+#release-demo .step-bullet {
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  font-size: 0.86rem;
+  font-weight: 620;
+}
+#release-demo .step-bullet svg,
+#release-demo .passed .step-bullet span {
+  display: none;
+}
+#release-demo #journey .passed svg {
+  display: block;
+}
+#release-demo #journey button.passed {
+  color: var(--ink);
+}
+#release-demo #journey button.passed .step-bullet {
+  background: var(--green);
+  color: var(--card);
+  border-color: transparent;
+}
+#release-demo #journey button[aria-current],
+#release-demo #journey button:enabled:hover {
+  color: var(--accent);
+}
+#release-demo #journey button[aria-current] .step-bullet {
+  background: var(--accent);
+  color: var(--card);
+  border-color: transparent;
+}
+#release-demo #journey button.held .step-bullet {
+  background: var(--soft);
+}
+#release-demo .service-meta {
+  margin-top: auto;
+  padding-top: 1.35rem;
+  justify-content: space-between;
+  gap: 0.2rem 0.6rem;
+  font-size: 0.885rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+#release-demo #service {
+  color: var(--ink);
+  font-weight: 580;
+}
+#release-demo .agent-window {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  --pad: clamp(1.45rem, 2.65vw, 2.35rem);
+}
+#release-demo .agent-bar {
+  border-bottom: 1px solid var(--line);
+  padding: 0.76rem var(--pad);
+  gap: 0.76rem;
+  min-height: 4.25rem;
+}
+#release-demo .agent-sign {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: var(--wash);
+  color: var(--accent);
+  border-radius: 11px;
+}
+#release-demo .agent-status {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 520;
+  font-size: 0.885rem;
+  color: var(--muted);
+  gap: 0.5rem;
+}
+#release-demo .agent-status:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--edge);
+}
+#release-demo[data-state='running'] .agent-status:before,
+#release-demo[data-state='done'] .agent-status:before {
+  background: var(--green);
+}
+#release-demo[data-state='paused'] .agent-status:before,
+#release-demo[data-state='held'] .agent-status:before,
+#release-demo[data-state='review'] .agent-status:before {
+  background: var(--accent);
+}
+#release-demo #reset {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  color: var(--muted);
+  margin-right: -0.7rem;
+}
+#release-demo #reset:disabled {
+  opacity: 0.35;
+}
+#release-demo #reset:enabled:hover,
+#release-demo .controls-run button:not(.btn):hover {
+  background: var(--soft);
+  color: var(--accent);
+}
+#release-demo .mobile-progress {
+  display: none;
+}
+#release-demo #composer,
+#release-demo #stream {
+  height: 26rem;
+}
+#release-demo #composer {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  padding: 1.5rem var(--pad);
+}
+#release-demo .sample-title {
+  font-size: 1.02rem;
+  font-weight: 580;
+  margin-bottom: 0.65rem;
+}
+#release-demo .presets {
+  align-self: flex-start;
+}
+#release-demo .presets button {
+  padding: 0 1rem;
+}
+#release-demo .draft-prompt {
+  margin: 1.1rem 0 1.05rem;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  background: var(--paper);
+}
+#release-demo #prompts {
+  display: grid;
+}
+#release-demo #prompts p {
+  grid-area: 1/1;
+  color: var(--ink);
+  line-height: 1.48;
+  letter-spacing: -0.018em;
+  font-size: clamp(1.085rem, 1.4vw, 1.28rem);
+  font-weight: 460;
+}
+#release-demo #prompts [aria-hidden='true'] {
+  visibility: hidden;
+  user-select: none;
+}
+#release-demo #send-prompt {
+  margin: 1.5rem 0 0 auto;
+  min-height: 46px;
+}
+#release-demo .simulation-note {
+  font-size: 0.885rem;
+  gap: 0.5rem;
+  line-height: 1.4;
+}
+#release-demo #stream,
+#release-demo .log-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+#release-demo .log-body {
+  flex: 1;
+  position: relative;
+}
+#release-demo #log {
+  overflow-y: auto;
+  flex: 1;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  padding: 1.25rem var(--pad);
+  overflow-wrap: anywhere;
+}
+#release-demo #log:focus-visible,
+#release-demo .event-inspector pre:focus-visible {
+  outline-offset: -3px;
+}
+#release-demo #log > * + * {
+  margin-top: 0.9rem;
+}
+#release-demo #log .event-title {
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+  padding-top: 0.4rem;
+  margin-top: 1.3rem;
+}
+#release-demo .run-entry,
+#release-demo .run-tool,
+#release-demo .demo-diff {
+  font-size: 0.965rem;
+  line-height: 1.45;
+}
+#release-demo .run-entry {
+  display: grid;
+  gap: 0.2rem;
+}
+#release-demo .entry-label {
+  font-size: 0.88rem;
+  font-weight: 640;
+}
+#release-demo .run-entry.human {
+  border-radius: 14px 14px 4px 14px;
+  padding: 0.86rem 1.05rem;
+  margin-left: auto;
+  background: var(--wash);
+  width: fit-content;
+  max-width: 87%;
+}
+#release-demo .human .entry-label {
+  color: var(--accent);
+}
+#release-demo .run-tool,
+#release-demo .decision-card,
+#release-demo .demo-diff {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  background: var(--paper);
+}
+#release-demo .tool-name {
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  line-height: 1.45;
+}
+#release-demo .tool-name strong,
+#release-demo .approval-meta {
+  font:
+    600 0.9rem/1.5 ui-monospace,
+    Menlo,
+    monospace;
+  letter-spacing: -0.025em;
+}
+#release-demo .tool-kind {
+  font-size: 0.73rem;
+  font-weight: 660;
+  color: var(--accent);
+  background: var(--wash);
+  padding: 0.12rem 0.36rem;
+  border-radius: 5px;
+}
+#release-demo .tool-input {
+  white-space: pre-wrap;
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin: 0.55rem 0;
+}
+#release-demo .tool-answer {
+  font-size: 0.925rem;
+  color: var(--muted);
+  font-weight: 540;
+}
+#release-demo .tool-answer:before {
+  content: '↳ ';
+  font-weight: 600;
+}
+#release-demo .run-tool[data-complete] .tool-answer,
+#release-demo .test-result .entry-text,
+#release-demo .demo-success .entry-label {
+  color: var(--green);
+}
+#release-demo .run-tool[data-complete] .bug {
+  color: var(--accent);
+}
+#release-demo .demo-diff {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+#release-demo .test-result {
+  border-left: 2px solid var(--green);
+  padding-left: 0.85rem;
+}
+#release-demo .decision-card {
+  background: var(--wash);
+  gap: 0.4rem;
+  border: 0;
+}
+#release-demo .decision-card .entry-label {
+  font-size: 0.94rem;
+  color: var(--accent);
+}
+#release-demo .decision-card .entry-text {
+  font-weight: 650;
+  font-size: 1.16rem;
+  letter-spacing: -0.025em;
+}
+#release-demo .approval-summary,
+#release-demo .approval-meta {
+  font-size: 0.88rem;
+}
+#release-demo .controls-run {
+  min-height: 4.6rem;
+  padding: 0.7rem var(--pad);
+  justify-content: flex-end;
+  gap: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+#release-demo .controls-run button:not(.btn) {
+  padding: 0.5rem 0.8rem;
+  min-height: 44px;
+  border-radius: 9px;
+  font-weight: 570;
+  font-size: 0.92rem;
+  gap: 0.4rem;
+}
+#release-demo #pause {
+  min-width: 7rem;
+}
+#release-demo #pause svg {
+  flex: none;
+}
+#release-demo[data-state='paused'] #pause svg {
+  display: none;
+}
+#release-demo #speed {
+  margin-left: auto;
+  min-width: 4.5rem;
+  justify-content: center;
+}
+#release-demo #latest {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 24px;
+  box-shadow: 0 2px 12px var(--shadow);
+  font-size: 0.86rem;
+  padding: 0.45rem 0.85rem;
+  min-height: 38px;
+}
+#release-demo #run-result {
+  font-size: 0.97rem;
+  margin-right: auto;
+  font-weight: 620;
+}
+#release-demo[data-state='done'] #run-result {
+  color: var(--green);
+}
+#release-demo .demo-foot {
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.925rem;
+  margin: 1.25rem 0 2rem;
+}
+#release-demo .demo-foot .links {
+  font-size: inherit;
+}
+#release-demo .event-inspector summary {
+  font-size: 1rem;
+  gap: 0.7rem;
+  justify-content: flex-start;
+}
+#release-demo #event-count {
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+#release-demo .event-inspector summary svg {
+  margin-left: auto;
+}
+#release-demo .event-inspector p {
+  max-width: 74ch;
+}
+#release-demo .event-inspector pre {
+  overflow: auto;
+  background: var(--soft);
+  font-size: 0.86rem;
+  line-height: 1.58;
+  max-height: 22rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 1rem;
+  border-radius: 12px;
+}
+#release-demo .event-inspector a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 0.75rem;
+}
+@media (max-width: 990px) {
+  #release-demo .agent-demo {
+    grid-template-columns: 31% minmax(0, 1fr);
+  }
+  #release-demo #journey button {
+    font-size: 0.906rem;
+    gap: 0.55rem;
+  }
+  #release-demo .process {
+    padding-inline: 1rem;
+  }
+  #release-demo #composer,
+  #release-demo #stream {
+    height: 27rem;
+  }
+  #release-demo .agent-window {
+    --pad: 1.35rem;
+  }
+}
+@media (max-width: 760px) {
+  #release-demo .agent-demo {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 1.6rem;
+  }
+  #release-demo .lead {
+    font-size: 1.06rem;
+  }
+  #release-demo .process {
+    display: none;
+  }
+  #release-demo .mobile-progress {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: space-between;
+    padding: 0.7rem var(--pad);
+    font-size: 0.86rem;
+    color: var(--muted);
+    background: var(--paper);
+    font-weight: 520;
+  }
+  #release-demo .mobile-progress progress {
+    width: 23%;
+    height: 7px;
+    accent-color: var(--accent);
+  }
+  #release-demo[data-state='idle'] .mobile-progress {
+    display: none;
+  }
+  #release-demo .agent-window {
+    --pad: 1.15rem;
+  }
+  #release-demo .agent-bar {
+    gap: 0.55rem;
+    min-height: 3.65rem;
+    padding-block: 0.55rem;
+  }
+  #release-demo #composer,
+  #release-demo #stream {
+    height: 26.5rem;
+  }
+  #release-demo #stream {
+    height: clamp(22rem, calc(100dvh - 15rem), 29rem);
+  }
+  #release-demo #composer {
+    height: auto;
+    min-height: 25rem;
+  }
+  #release-demo #prompts p {
+    font-size: 1.06rem;
+  }
+  #release-demo #log {
+    padding: 1rem var(--pad);
+  }
+  #release-demo .run-entry.human {
+    max-width: 95%;
+  }
+  #release-demo .draft-prompt {
+    padding: 1rem;
+  }
+  #release-demo .demo-foot .links {
+    gap: 0.7rem 1.1rem;
+  }
+}
+@media (max-width: 480px) {
+  #release-demo .agent-window {
+    --pad: 1rem;
+  }
+  #release-demo .agent-bar h2 {
+    font-size: 1.05rem;
+  }
+  #release-demo .agent-sign {
+    width: 1.95rem;
+    height: 1.95rem;
+  }
+  #release-demo .agent-status {
+    font-size: 0.8rem;
+    gap: 0.33rem;
+  }
+  #release-demo .agent-demo {
+    border-radius: 15px;
+  }
+  #release-demo .presets button {
+    font-size: 0.85rem;
+    padding: 0 0.78rem;
+  }
+  #release-demo .controls-run button.btn {
+    padding-inline: 0.7rem;
+    font-size: 0.89rem;
+  }
+  #release-demo #playback {
+    gap: 0;
+  }
+  #release-demo #finish {
+    gap: 0.32rem;
+  }
+  #release-demo .controls-run button:not(.btn) {
+    padding-inline: 0.55rem;
+  }
+  #release-demo #finish button {
+    white-space: nowrap;
+  }
+  #release-demo .run-entry,
+  #release-demo .run-tool,
+  #release-demo .demo-diff {
+    font-size: 0.92rem;
+  }
+  #release-demo .tool-name strong {
+    font-size: 0.825rem;
+  }
+  #release-demo .run-tool,
+  #release-demo .decision-card,
+  #release-demo .demo-diff {
+    padding: 0.75rem;
+  }
+  #release-demo .tool-input {
+    font-size: 0.79rem;
+  }
+}
+@media (max-width: 370px) {
+  #release-demo .agent-sign {
+    display: none;
+  }
+  #release-demo .agent-bar {
+    gap: 0.35rem;
+  }
+  #release-demo .agent-bar h2 {
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+  #release-demo .agent-bar .agent-status {
+    line-height: 1.25;
+  }
+  #release-demo .agent-bar #reset {
+    flex: none;
+  }
+  #release-demo .controls-run {
+    gap: 0.35rem;
+  }
+  #release-demo .controls-run button.btn {
+    font-size: 0.84rem;
+    padding-inline: 0.42rem;
+  }
+  #release-demo #run-result,
+  #release-demo #finish button {
+    font-size: 0.84rem;
+  }
+  #release-demo #send-prompt {
+    width: 100%;
+  }
+  #release-demo .presets button {
+    font-size: 0.81rem;
+    padding-inline: 0.6rem;
+  }
+  #release-demo .tool-name {
+    gap: 0.35rem;
+  }
+  #release-demo .agent-status {
+    font-size: 0.78rem;
+  }
+  #release-demo #pause {
+    min-width: 5.95rem;
+  }
+}
+
+/* A local, interactive preview of the reviewed build. */
+#release-demo #open-preview,
+#release-demo #preview-close,
+#release-demo .preview-icon,
+#release-demo .preview-top,
+#release-demo .preview-bottom,
+#release-demo .preview-bottom span,
+#release-demo .preview-field,
+#release-demo .preview-examples,
+#release-demo .preview-list li,
+#release-demo .preview-person {
+  display: flex;
+  align-items: center;
+}
+#release-demo #open-preview {
+  gap: 0.6rem;
+  min-height: 44px;
+  justify-self: start;
+  font-size: 0.94rem;
+  color: var(--accent);
+  font-weight: 620;
+}
+#release-demo #open-preview span {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+#release-demo #open-preview:hover {
+  color: var(--ink);
+}
+#release-demo #preview-dialog {
+  padding: 0;
+  width: min(35rem, 94vw);
+  max-width: 94vw;
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+  --inset: clamp(1rem, 4vw, 1.65rem);
+  box-shadow: 0 20px 90px #0003;
+}
+html:has(#release-demo #preview-dialog[open]) {
+  overflow: hidden;
+}
+#release-demo #preview-dialog p {
+  margin: 0;
+}
+#release-demo .preview-top,
+#release-demo .preview-bottom {
+  gap: 0.75rem;
+  padding: 1rem var(--inset);
+  border-bottom: 1px solid var(--line);
+}
+#release-demo .preview-icon,
+#release-demo #preview-close {
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 11px;
+  flex: none;
+}
+#release-demo .preview-icon {
+  background: var(--wash);
+  color: var(--accent);
+}
+#release-demo #preview-title {
+  font-size: 1.18rem;
+  letter-spacing: -0.024em;
+}
+#release-demo #preview-build,
+#release-demo .preview-bottom span,
+#release-demo .preview-examples {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+#release-demo #preview-close {
+  margin-left: auto;
+  color: var(--muted);
+  width: 44px;
+  height: 44px;
+  margin-right: -0.55rem;
+}
+#release-demo #preview-close:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+#release-demo .preview-body {
+  padding: 1.2rem var(--inset);
+}
+#release-demo #preview-label {
+  display: block;
+  font-weight: 610;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.5rem;
+}
+#release-demo .preview-field {
+  gap: 0.6rem;
+}
+#release-demo #preview-input {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  min-width: 0;
+  flex: 1;
+  background: var(--paper);
+  padding: 0.5rem 0.9rem;
+  height: 46px;
+  font-size: 1rem;
+}
+#release-demo .preview-field .btn {
+  min-height: 46px;
+  padding-inline: 1.05rem;
+}
+#release-demo .preview-examples {
+  gap: 0.45rem;
+  padding: 0.3rem 0 0.5rem;
+}
+#release-demo .preview-examples button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding-inline: 0.4rem;
+  text-underline-offset: 0.2rem;
+  text-decoration: underline;
+  font-weight: 540;
+  color: var(--accent);
+}
+#release-demo .preview-examples button[aria-pressed='true'] {
+  color: var(--ink);
+  text-decoration: none;
+}
+#release-demo #preview-display {
+  display: grid;
+  align-items: center;
+  min-height: 8.6rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.55rem 1.1rem;
+  overflow-wrap: anywhere;
+}
+#release-demo .preview-empty {
+  display: grid;
+  text-align: center;
+  gap: 0.27rem;
+}
+#release-demo .preview-empty strong,
+#release-demo .preview-person strong {
+  font-weight: 610;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+#release-demo .preview-empty span,
+#release-demo .preview-person div span,
+#release-demo .preview-list span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+#release-demo .preview-list {
+  padding: 0;
+  list-style: none;
+}
+#release-demo .preview-list li {
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  flex-wrap: wrap;
+  padding: 0.42rem 0;
+  font-size: 0.96rem;
+}
+#release-demo .preview-list li + li {
+  border-top: 1px solid var(--line);
+}
+#release-demo .preview-list li strong {
+  font-weight: 580;
+}
+#release-demo .preview-person {
+  gap: 1rem;
+}
+#release-demo .avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 3.4rem;
+  height: 3.4rem;
+  background: var(--wash);
+  font-size: 1.13rem;
+  font-weight: 610;
+  color: var(--accent);
+}
+#release-demo .preview-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 1rem;
+  gap: 0.75rem;
+  font-size: 0.925rem;
+}
+#release-demo #preview-route {
+  grid-column: 1/-1;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+#release-demo .preview-compare div {
+  display: grid;
+  align-content: start;
+  gap: 0.12rem;
+  line-height: 1.35;
+}
+#release-demo .preview-compare div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 1rem;
+}
+#release-demo .preview-compare span {
+  color: var(--muted);
+  font-size: 0.845rem;
+}
+#release-demo .preview-compare strong {
+  font-weight: 610;
+  color: var(--green);
+}
+#release-demo .preview-compare .failed {
+  color: var(--accent);
+}
+#release-demo .preview-bottom {
+  justify-content: space-between;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding-block: 0.85rem;
+  position: sticky;
+  bottom: 0;
+  background: var(--card);
+}
+#release-demo .preview-bottom span {
+  gap: 0.45rem;
+}
+@media (max-width: 480px) {
+  #release-demo .preview-field .btn svg,
+  #release-demo .preview-icon {
+    display: none;
+  }
+  #release-demo #preview-display {
+    padding: 0.5rem 0.82rem;
+  }
+  #release-demo .preview-body {
+    padding-block: 1rem;
+  }
+  #release-demo .preview-compare {
+    gap: 0.6rem 0.35rem;
+    font-size: 0.875rem;
+  }
+  #release-demo .preview-compare div + div {
+    padding-left: 0.65rem;
+  }
+  #release-demo .preview-compare span {
+    font-size: 0.79rem;
+  }
+  #release-demo .preview-bottom .btn {
+    font-size: 0.86rem;
+    padding-inline: 0.7rem;
+  }
+  #release-demo .preview-bottom span {
+    font-size: 0.8rem;
+  }
+  #release-demo .preview-list li {
+    gap: 0.12rem 0.45rem;
+    font-size: 0.89rem;
+  }
+  #release-demo .preview-list span {
+    font-size: 0.8rem;
+  }
+}
+@media (max-width: 365px) {
+  #release-demo .preview-bottom span svg {
+    display: none;
+  }
+  #release-demo .preview-person div span {
+    max-width: 11rem;
+  }
+  #release-demo .preview-bottom .btn {
+    padding-inline: 0.42rem;
+  }
+  #release-demo .preview-top,
+  #release-demo .preview-bottom {
+    padding-block: 0.6rem;
+  }
+}

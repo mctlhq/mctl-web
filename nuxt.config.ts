@@ -6,7 +6,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/privacy', '/contact', '/approach'],
+      routes: ['/', '/privacy', '/contact', '/approach', '/platform'],
     },
   },
   compatibilityDate: '2025-07-15',
@@ -34,6 +34,10 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/svg+xml', href: 'https://ui.mctl.ai/brand/favicon.svg?v=2' },
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=2' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png?v=2' },
+        { rel:'preload', href:'/fonts/syne-latin-wght-normal.woff2', as:'font',type:'font/woff2',crossorigin:'anonymous' },
+        { rel:'alternate',href:'/agents.json',type:'application/json',title:'MCTL connections and access' },
+        { rel:'alternate',href:'/llms.txt',type:'text/plain',title:'MCTL site index' },
+        { rel:'help',href:'https://docs.mctl.ai/' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         { rel: 'preconnect', href: 'https://ui.mctl.ai' },
@@ -56,7 +60,7 @@ export default defineNuxtConfig({
         // Apply the saved preference before paint. The image build hashes this
         // static script into the enforced CSP alongside the Nuxt bootstrap.
         {
-          innerHTML: "try{if(localStorage.getItem('mctl-theme')==='light')document.documentElement.dataset.theme='light'}catch{}",
+          innerHTML: "(function(){var t;try{t=localStorage.getItem('mctl-theme')}catch{}document.documentElement.dataset.theme=t==='dark'||t==='light'?t:window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'})()",
         },
         // Schema.org / JSON-LD ecosystem graph
         {

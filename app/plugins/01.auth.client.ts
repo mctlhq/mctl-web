@@ -1,48 +1,23 @@
-import { AUTH_FLOW_PARAM } from '~/lib/zitadelSession';
+import { AUTH_FLOW_PARAM } from '~/lib/zitadelSession'
 
 export default defineNuxtPlugin(() => {
-  const { restore, parseOAuth, isAuth } = useAuth();
-  const { resolveFlow, leaveSessionFlow, refresh, signedIn } = useSession();
+  const { restore, parseOAuth } = useAuth()
+  const { resolveFlow, leaveSessionFlow, refresh } = useSession()
+  const router = useRouter()
+  restore()
+  const { error, authenticated } = parseOAuth()
+  const { flow, endSession } = resolveFlow()
+  if (endSession) void leaveSessionFlow()
+  if (flow === 'zitadel') void refresh()
 
-  restore();
-
-  // parseOAuth also reads `#auth_error=`, which the ZITADEL callback uses
-  // too, so it runs in both flows.
-  const { error, authenticated } = parseOAuth();
-
-  if (error) {
-    console.error('OAuth error:', error);
+  // The Worker still returns to the old homepage. Move only the landing,
+  // never the callback payload. A full reload here would lose auth errors.
+  const selectedFlow = new URL(location.href).searchParams.get(AUTH_FLOW_PARAM)
+  if (error || authenticated || selectedFlow === 'zitadel' || selectedFlow === 'legacy') {
+    onNuxtReady(() => {
+      if (router.currentRoute.value.path === '/') {
+        void router.replace('/platform/#request-access')
+      }
+    })
   }
-
-  const scrollToForm = () => {
-    nextTick(() => {
-      setTimeout(() => {
-        document.getElementById('request-access')?.scrollIntoView({ behavior: 'smooth' });
-      }, 300);
-    });
-  };
-
-  const { flow, endSession } = resolveFlow();
-
-  if (endSession) {
-    leaveSessionFlow();
-  }
-
-  if (flow === 'zitadel') {
-    // The ZITADEL callback lands on `/?auth_flow=zitadel` (with `#auth_error=`
-    // on failure). Only that landing scrolls to the form; a plain visit in a
-    // browser that remembers the flow does not.
-    const landed = new URL(window.location.href).searchParams.has(AUTH_FLOW_PARAM);
-    refresh().then(() => {
-      if (landed && (signedIn.value || error)) scrollToForm();
-    });
-    return;
-  }
-
-  // Fresh OAuth used to land on ?auth=...#request-access. Auth is now in the
-  // fragment (#auth=), so after parseOAuth clears the hash we still scroll
-  // to the request-access form. Direct #request-access links keep working.
-  if (authenticated || (isAuth.value && window.location.hash === '#request-access')) {
-    scrollToForm();
-  }
-});
+})

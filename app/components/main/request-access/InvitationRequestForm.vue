@@ -71,7 +71,7 @@ const submit = handleSubmit(async values => {
     <p>{{ t('invitation.saved_detail') }}</p>
     <p class="invitation-receipt__reference">{{ t('invitation.reference') }} <code>{{ receipt }}</code></p>
   </div>
-  <BaseForm v-else :submit-text="t('invitation.submit')" :is-loading="submitting" :status="status" @submit="submit">
+  <BaseForm v-else class="invitation-form" :submit-text="t('invitation.submit')" :is-loading="submitting" :status="status" @submit="submit">
     <BaseFormField id="invitation-name" v-model.trim="name" v-bind="nameProps" :label="t('contact.label.name')" :error="errors.name" autocomplete="name" />
     <BaseFormField id="invitation-email" v-model.trim="email" v-bind="emailProps" :label="t('contact.label.email')" :error="errors.email" type="email" autocomplete="email" />
     <BaseFormField id="invitation-github" v-model.trim="github" v-bind="githubProps" :label="t('invitation.github')" :error="errors.github" placeholder="octocat" autocomplete="off" />
