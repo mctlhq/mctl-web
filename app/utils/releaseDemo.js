@@ -445,7 +445,6 @@ export function mountReleaseDemo(demo) {
     frame(600, end(2), start(3))
     frame(
       0,
-      end(3),
       event('RUN_FINISHED', {
         threadId,
         runId: 'investigate',
@@ -489,9 +488,9 @@ export function mountReleaseDemo(demo) {
     const resume = [{ interruptId: 'release-' + task.commit, status: 'resolved', payload: { approved } }]
     const resumed = runStart('decision', resume)
     if (!approved) {
-      frame(0, resumed, finish(false, 'Release held. Production is unchanged.'))
+      frame(0, resumed, end(3), finish(false, 'Release held. Production is unchanged.'))
     } else {
-      frame(550, resumed, start(4))
+      frame(550, resumed, end(3), start(4))
       check('Git tag 2.4.0', 'Matches reviewed commit ' + task.commit)
       const workflow = 'deploy-' + task.service + '-' + task.deploy
       call(

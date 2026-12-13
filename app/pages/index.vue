@@ -26,6 +26,13 @@ const destinations = new Map([
   ['#why-section', '/#apps'],
   ['#audience', '/#apps'],
 ])
+const destinationLabels = new Map([
+  ['/contact/', 'Contact MCTL'],
+  ['/platform/#request-access', 'Request an invitation'],
+  ['/platform/', 'Explore the platform'],
+  ['/approach/', 'See the approach'],
+  ['/#apps', 'Browse apps'],
+])
 onMounted(() => {
   watch(
     () => route.hash,
@@ -40,6 +47,12 @@ onMounted(() => {
 <template>
   <div class="apps-home">
     <div class="wrap">
+      <noscript>
+        <div v-for="[hash, url] in destinations" :id="hash.slice(1)" :key="hash" class="legacy-link">
+          This section has moved.
+          <a class="inline" :href="url">{{ destinationLabels.get(url) }}</a>
+        </div>
+      </noscript>
       <section class="app-hero">
         <div>
           <h1>Apps for Claude <br >and ChatGPT<span class="period">.</span></h1>

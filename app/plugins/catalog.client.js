@@ -3,7 +3,7 @@ import { nextTick } from 'vue'
 
 // Optional browser interface. Never expose forms, identities or preview input.
 export default defineNuxtPlugin((nuxtApp) => {
-  const registry = document.modelContext
+  const registry = document.modelContext ?? navigator.modelContext
   if (typeof registry?.registerTool !== 'function') return
   let lifecycle
   let registeredDemo
