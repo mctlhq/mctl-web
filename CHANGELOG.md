@@ -1,5 +1,24 @@
 # Changelog
 
+## [7.28.0](https://github.com/mctlhq/mctl-web/compare/7.27.1...7.28.0) (2026-12-13)
+
+
+### Features
+
+* **web:** launch the app directory and interactive agent walkthrough ([35e6e72](https://github.com/mctlhq/mctl-web/commit/35e6e72f90b293d9ab23056a3a56e2cfbfa2b04e))
+* **web:** publish the app directory and interactive MCTL release walkthrough ([8d0d96e](https://github.com/mctlhq/mctl-web/commit/8d0d96e5f11e13d71d5cb69a580cd0ed8883498b))
+
+
+### Bug Fixes
+
+* **web:** distinguish a held decision from approval in the timeline ([74c833f](https://github.com/mctlhq/mctl-web/commit/74c833f13fc7b216b79abbcbed8bcb4bc06af7c0))
+* **web:** fit the invitation form beside the platform introduction ([e8aae84](https://github.com/mctlhq/mctl-web/commit/e8aae8495387d3b1181f024e9c3998a5946bee84))
+* **web:** keep a single home link and use plain footer copyright ([218038d](https://github.com/mctlhq/mctl-web/commit/218038d7ffca1b974559ce42c751041d729cf395))
+* **web:** keep bookmark markup stable during hydration ([859d2df](https://github.com/mctlhq/mctl-web/commit/859d2df3b94d773ebd62c67b48043d733cd5361e))
+* **web:** register browser tools once per walkthrough instance ([626f252](https://github.com/mctlhq/mctl-web/commit/626f2524b21df3d832c5855e9ee4b0a971571ffe))
+* **web:** show the reported live version during release verification ([5b33f4a](https://github.com/mctlhq/mctl-web/commit/5b33f4a394b0023e4f47d3760e890a7dbd70e78a))
+* **web:** wait for the human decision and restore script-free bookmarks ([ff3692b](https://github.com/mctlhq/mctl-web/commit/ff3692b6c5cf07d19fe5b9af1d67e4567ff61923))
+
 ## [7.27.1](https://github.com/mctlhq/mctl-web/compare/7.27.0...7.27.1) (2026-12-12)
 
 
