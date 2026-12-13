@@ -6,7 +6,12 @@ export default defineNuxtPlugin((nuxtApp) => {
   const registry = document.modelContext
   if (typeof registry?.registerTool !== 'function') return
   let lifecycle
+  let registeredDemo
   function setup() {
+    const demo = document.getElementById('release-demo')
+    // Mount and page:finish can both run on the first page.
+    if (lifecycle && !lifecycle.signal.aborted && demo === registeredDemo) return
+    registeredDemo = demo
     lifecycle?.abort()
     lifecycle = new AbortController()
     const add = async (name, description, properties, execute) => {
@@ -45,7 +50,6 @@ export default defineNuxtPlugin((nuxtApp) => {
         return { docs, connections: matches }
       },
     )
-    const demo = document.getElementById('release-demo')
     if (demo)
       void add(
         'read_mctl_walkthrough',
