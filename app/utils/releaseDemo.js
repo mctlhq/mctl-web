@@ -194,6 +194,10 @@ export function mountReleaseDemo(demo) {
         card.dataset.complete = 'true'
         const output = card.querySelector('.tool-answer')
         output.textContent = e.content
+        if (card.dataset.tool === 'mctl_get_service_status') {
+          const version = e.content.match(/ (\d+\.\d+\.\d+) ·/)
+          if (version) $('#live-version').textContent = 'Live ' + version[1]
+        }
         if (e.content.includes('→ 500')) output.classList.add('bug')
         break
       }
@@ -215,7 +219,6 @@ export function mountReleaseDemo(demo) {
           const ok = e.result.approved
           entry('Agent', e.result.summary, ok ? 'demo-success' : '')
           $('#run-result').textContent = ok ? '2.4.0 verified' : '2.3.1 unchanged'
-          $('#live-version').textContent = ok ? 'Live 2.4.0' : 'Live 2.3.1'
           if (!ok) journey[3].classList.add('held')
           paintPhase(ok ? 'done' : 'held')
         }
