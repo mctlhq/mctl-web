@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.29.0](https://github.com/mctlhq/mctl-web/compare/7.28.0...7.29.0) (2026-12-13)
+
+
+### Features
+
+* fit the hub first screen on a 1728×1117 display ([6d8c815](https://github.com/mctlhq/mctl-web/commit/6d8c81531dc7e2658d04f6e6ac10a5fd25a800ca))
+* **web:** fit the hub first screen on a 1728×1117 display ([ea68a52](https://github.com/mctlhq/mctl-web/commit/ea68a520c4b3f1d6e5b2ac102646b7a0bf518128))
+
 ## [7.28.0](https://github.com/mctlhq/mctl-web/compare/7.27.1...7.28.0) (2026-12-13)
 
 
