@@ -1,29 +1,6 @@
-.mctl-site-header .mctl-site-burger {
-  display: none !important;
-}
-@media (max-width: 980px) {
-  .mctl-site-header {
-    height: auto;
-    position: relative;
-  }
-  .mctl-site-header__inner {
-    flex-wrap: wrap;
-    padding-block: 12px;
-  }
-  header.mctl-site-header.mctl-site-header--drawer-wide:has(.mctl-site-burger) nav.mctl-site-nav {
-    position: static;
-    height: auto;
-    width: 100%;
-    max-width: none;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 12px;
-    visibility: visible;
-    transform: none;
-    padding: 0;
-    border: 0;
-    overflow: visible;
-  }
-}
-
-.theme { display: none !important; }
+.site-head .burger, .site-head .theme, #apps-button, #explain { display: none !important; }
+.site-head #nav { display:flex; position:static; flex-wrap:wrap; padding:0; border:none; gap:1rem }
+.site-head .bar { flex-wrap:wrap; height:auto; padding-block:.7rem; gap:.8rem }
+.site-head #picker { display:none }
+.site-head { position:relative }
+#release-demo #composer { display:none }

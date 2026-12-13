@@ -4,7 +4,11 @@ Landing page for the mctl.ai platform.
 
 ## What It Does
 
-mctl-web serves the public-facing website for mctl.ai — a landing page and documentation. MCP connector setup is at docs.mctl.ai/mcp/connecting; MCP clients sign in through api.mctl.ai's own OAuth, not through this site. The Nuxt 4 SPA runs in an nginx container while a Cloudflare Worker handles the serverless API (OAuth, form submissions, team checks).
+mctl-web serves the public-facing website for mctl.ai — an app directory, a developer onboarding page and an interactive walkthrough. MCP connector setup is at docs.mctl.ai/mcp/connecting; MCP clients sign in through api.mctl.ai's own OAuth, not through this site. The Nuxt 4 SPA runs in an nginx container while a Cloudflare Worker handles the serverless API (OAuth, form submissions, team checks).
+
+The contact and invitation forms use the existing Worker. The invitation form now lives at `/platform/#request-access`. Bookmarks to `/#request-access` and sign-in callbacks still enter through the homepage. Existing account state stays in memory when the router navigates to the form.
+
+The `/approach/` walkthrough runs in the browser using fixed samples. It pauses for human review after six simulated MCP calls. Reviewers can try the preview before choosing to hold or approve. No production call is made by the walkthrough. The optional WebMCP tools read the public `/agents.json` directory and the simulated transcript only.
 
 ## Architecture
 
@@ -13,7 +17,7 @@ mctl-web serves the public-facing website for mctl.ai — a landing page and doc
                         │      Nuxt SPA Layer (nginx)      │
                         │                                  │
   Browser ─(HTTPS)────► │  /           → SPA (index.html)  │
-                        │  /docs       → SPA (docs page)   │
+                        │  /platform/  → Access form       │
                         │  /_nuxt/*    → immutable assets   │
                         │  /healthz    → 200 OK            │
                         └─────────────────────────────────┘
