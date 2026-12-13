@@ -219,7 +219,7 @@ export function mountReleaseDemo(demo) {
           const ok = e.result.approved
           entry('Agent', e.result.summary, ok ? 'demo-success' : '')
           $('#run-result').textContent = ok ? '2.4.0 verified' : '2.3.1 unchanged'
-          if (!ok) journey[3].classList.add('held')
+          if (!ok) journey[3].classList.replace('passed', 'held')
           paintPhase(ok ? 'done' : 'held')
         }
         break
