@@ -1,5 +1,21 @@
 # Changelog
 
+## [7.30.0](https://github.com/mctlhq/mctl-web/compare/7.29.0...7.30.0) (2026-12-14)
+
+
+### Features
+
+* align the hub bar, footer, and first screens ([7b90c10](https://github.com/mctlhq/mctl-web/commit/7b90c106e17181dd06faf65b15f4535de2aba657))
+* align the hub bar, footer, and first screens ([f5cb6ce](https://github.com/mctlhq/mctl-web/commit/f5cb6ce44f397fc42d4d0c44284ca4a483fc98f4))
+
+
+### Bug Fixes
+
+* keep invited sign-in on the platform steps ([6ad5f3f](https://github.com/mctlhq/mctl-web/commit/6ad5f3f2d7fd814f1219fd963ea2887c5d9fe6a7))
+* keep platform board focus order on narrow screens ([15c2425](https://github.com/mctlhq/mctl-web/commit/15c242580efdb899872d79af118ddabfd4660c28))
+* restore mobile header layout and demo pulse pause ([fdd726e](https://github.com/mctlhq/mctl-web/commit/fdd726e6ee3dbf658a504e312ecef59a7f3351ad))
+* route invited platform sign-in through OIDC ([29b1753](https://github.com/mctlhq/mctl-web/commit/29b1753a0e56d6693617564383387f407d3e28ba))
+
 ## [7.29.0](https://github.com/mctlhq/mctl-web/compare/7.28.0...7.29.0) (2026-12-13)
 
 
