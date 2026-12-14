@@ -4,3 +4,6 @@
 .site-head #picker { display:none }
 .site-head { position:relative }
 #release-demo #composer { display:none }
+.legacy-link { display: none; }
+.legacy-link:target { display: block !important; padding-block: 1.5rem; }
+.legacy-link::after { content: attr(aria-label); }

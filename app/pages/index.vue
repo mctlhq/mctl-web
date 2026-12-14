@@ -26,6 +26,14 @@ const destinations = new Map([
   ['#why-section', '/#apps'],
   ['#audience', '/#apps'],
 ])
+// Without JavaScript the redirect below cannot run, so each old fragment is an
+// empty link that nojs.css shows when targeted. No text content, so the page's
+// extracted text stays clean.
+const destinationLabels = new Map([
+  ['/contact/', 'Contact MCTL'],
+  ['/approach/', 'See the approach'],
+  ['/#apps', 'Browse apps'],
+])
 onMounted(() => {
   watch(
     () => route.hash,
@@ -40,6 +48,15 @@ onMounted(() => {
 <template>
   <div class="apps-home">
     <div class="wrap">
+      <a
+        v-for="[hash, url] in destinations"
+        :id="hash.slice(1)"
+        :key="hash"
+        class="inline legacy-link"
+        :href="url"
+        :aria-label="destinationLabels.get(url) ?? 'Open the linked page'"
+        hidden
+      />
       <section class="app-hero">
         <div>
           <h1>AI apps for <br >life and work<span class="period">.</span></h1>
