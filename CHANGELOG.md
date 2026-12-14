@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.31.0](https://github.com/mctlhq/mctl-web/compare/7.30.0...7.31.0) (2026-12-14)
+
+
+### Features
+
+* pin the hub stylesheets to ui.mctl.ai 0.23.0 ([9b597e8](https://github.com/mctlhq/mctl-web/commit/9b597e8e8c1da0dbe9dc1883a846d928b7c3234d))
+* pin the hub stylesheets to ui.mctl.ai 0.23.0 ([769d2b2](https://github.com/mctlhq/mctl-web/commit/769d2b2c5092a021c50be60353a4aa6293351334))
+
 ## [7.30.0](https://github.com/mctlhq/mctl-web/compare/7.29.0...7.30.0) (2026-12-14)
 
 
