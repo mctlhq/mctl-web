@@ -89,7 +89,7 @@ function showAuthError(message: string) {
 function startInvitedWorkspace() {
   entry.value = 'workspace';
   if (shouldStartInvitedLogin(zitadel.value ? 'zitadel' : 'legacy', session.signedIn.value, isAuth.value)) {
-    handleLogin();
+    session.login();
   }
 }
 
