@@ -1,7 +1,7 @@
 <script setup lang="ts">
-const title = 'Apps for Claude and ChatGPT · MCTL'
+const title = 'AI apps for life and work · MCTL'
 const description =
-  'Use MCTL to catch up on Telegram, control your smart home, find IT jobs or study for an AI exam.'
+  'Catch up on Telegram, control your smart home, browse sample IT jobs or study for an AI exam.'
 useSeoMeta({
   title,
   ogTitle: title,
@@ -53,9 +53,9 @@ onMounted(() => {
       </div>
       <section class="app-hero">
         <div>
-          <h1>Apps for Claude <br >and ChatGPT<span class="period">.</span></h1>
+          <h1>AI apps for <br >life and work<span class="period">.</span></h1>
           <p class="lead">
-            Use MCTL to catch up on Telegram, control your smart home, find IT jobs or study for an AI exam.
+            Catch up on Telegram, control your smart home, browse sample IT jobs or study for an AI exam.
           </p>
         </div>
         <EcosystemDiagram />
@@ -193,7 +193,10 @@ onMounted(() => {
         </div>
         <div>
           <h2>Built on MCTL</h2>
-          <p>All four apps run on MCTL, our own Kubernetes platform.</p>
+          <p>
+            All four apps run on MCTL, our own Kubernetes platform.
+            <a class="inline" href="/approach/">See&nbsp;how&nbsp;we&nbsp;build&nbsp;→</a>
+          </p>
         </div>
       </section>
     </div>

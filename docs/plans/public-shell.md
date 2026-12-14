@@ -4,10 +4,27 @@
 > switch (all sites follow the system theme). The footer is GitHub, Contact,
 > Privacy. Russian stays only on alice. This overrides the text below.
 
-Status: in progress (2026-12-13). mctl-web first screen is on
-`feat/public-shell-first-screen`. The four app bars are not started.
-The hub at mctl.ai already uses a single bar and a short footer. The four apps
-stack a second bar under that chrome and each draw a different footer.
+## UX-1214 · Owner acceptance, 2026-12-14
+
+The hub shell shipped in #297, #299, #301 and #303 through release #304
+(7.32.0). The owner accepted the following copy and navigation update.
+
+- Home: “AI apps for life and work.” Two lines at 1728×1117 with the existing
+  Syne sizing. Job Feed uses a sample of listings. “See how we build →”
+  links to /approach/ from Built on MCTL. Keep the old fragment fallbacks.
+- Approach: “AI executes. Humans decide.” introduces the six existing steps.
+  Run demo starts a local simulation. The version and execution trace identify
+  the demo. Reset restores 2.3.1. Holding never starts a release.
+- Acceptance in Chrome, both system themes: 1920×1080, 1728×1117, 1728×960,
+  1440×900, 1280×800, 768×1024, 430×932, 390×844 and 360×800.
+  At 1728×1117 the four cards start at y=483, the build band ends at y=827,
+  and the simulator ends at y=834. Both documents are 1117px tall.
+  At 360px the link wraps as a unit, adding 25px below the cards.
+- Repeat both fixtures with keyboard controls, preview, hold, approve and
+  reset. Compare the pulse at 900ms or enable reduced motion on both sides.
+  See the PR checks for independent review and release evidence.
+
+## Historical observations · 2026-12-13
 
 Checked live on 2026-12-13 against the default macOS display size,
 **1728 × 1117**. That size is the viewport for this plan, including browser
@@ -16,9 +33,9 @@ layout viewport is the number the screenshots were taken against.
 
 ## Surfaces
 
-| URL | Repo | What is on screen now |
+| URL | Repo | Observed on 2026-12-13 |
 | --- | --- | --- |
-| https://mctl.ai/ | mctl-web | One `site-head` (Apps, Approach, Platform, Docs). Hero, four cards, "Build on MCTL". Footer is `© 2026 MCTL` plus Contact, Privacy, GitHub (Docs only in the bar). The build band is cut off at the bottom of a 1728×1117 window. |
+| https://mctl.ai/ | mctl-web | One `site-head` (Apps, Approach, Platform, Docs). Hero, four cards, "Built on MCTL". Footer is `© 2026 MCTL` plus Contact, Privacy, GitHub (Docs only in the bar). The build band is cut off at the bottom of a 1728×1117 window. |
 | https://tg.mctl.ai/ | mctl-telegram | `mx-head`, then a second bar (`Telegram` plus Docs, Platforms, Assistants, Examples, Demo, Manage). Account name collides with the theme switch. Two footers: the product link row, then `mx-foot`. |
 | https://alice.mctl.ai/en/ | mctl-alice | `mx-head` (with EN/RU), then `alice-nav` (Alice, Setup guide, Manage access). Disclaimer plus a second link row, then `mx-foot`. |
 | https://gm.mctl.ai/ | mctl-getmatch | `mx-head` (with EN/RU), then a second row (`Job Feed` and Sign in with Google). Footer area has a "Use system theme" button, a long disclaimer, then `mx-foot`. |
@@ -33,8 +50,7 @@ same bar.
 
 ## Rules
 
-**One sticky bar.** It is the mctl.ai bar: wordmark, Apps, Platform, Approach,
-Docs, theme. An app may add only these controls inside that bar: the current
+**One sticky bar.** It is the mctl.ai bar: wordmark, Apps, Approach. An app may add only these controls inside that bar: the current
 app marked in Apps, a language switch where the app has one, and one account
 control. Product section links are not a second header. They sit in the page,
 once, under the product title. A second full-bleed row, a second border, and a
@@ -42,33 +58,22 @@ second sticky offset are the defect this plan removes.
 
 **One footer.** The mctl.ai footer, and only that:
 
-- `© 2026 MCTL`
+- GitHub → https://github.com/mctlhq
 - Contact → https://mctl.ai/contact/
 - Privacy → https://mctl.ai/privacy/
-- GitHub → https://github.com/mctlhq
 
-Docs stay in the bar (`https://docs.mctl.ai/`); they are not repeated in the footer.
-
-A product disclaimer stays as one sentence on the same surface, above that
-line, in the page width. It does not grow a second set of Docs, GitHub,
-Privacy, Terms, or Support links. The theme switch stays in the bar. "Use
-system theme" does not belong in the footer; the bar's theme control follows
-the system when nothing is stored, and an explicit choice overrides it.
+A product disclaimer may appear above the links. Follow the system theme.
 
 **The first screen fits 1728×1117.** On https://mctl.ai/ that means, without
 page scroll: the bar, the hero (title, lede, diagram), the four app cards on
-one row, and the "Build on MCTL" band. Nothing in those blocks is clipped and
+one row, and the "Built on MCTL" band. Nothing in those blocks is clipped and
 nothing overflows horizontally. On each app the same viewport shows one bar
 and the start of the product hero. The account name stays on one line. Cards
 do not wrap to a second row at this width.
 
 ## Work
 
-1. **mctl-web.** Done locally on `feat/public-shell-first-screen`, not
-   deployed. At a 1728×1117 layout viewport the bar, hero, four cards, build
-   band, and footer fit with no page scroll (band bottom 827px, document
-   height 1117). A 1728×960 window still shows the full band. No second bar.
-   Footer link set unchanged.
+1. **mctl-web.** See UX-1214 above for the accepted hub and demo.
 2. **mctl-design.** Add the account and language slots to the ecosystem bar
    story, and a check that a page with those slots still has one `header` and
    one `footer`. Document that product section links are in-page.
@@ -84,7 +89,7 @@ do not wrap to a second row at this width.
    getmatch disclaimer as one sentence above `mx-foot`.
 6. **mctl-academy.** Remove the second `mctl-site-header` from `AppNav.vue`.
    Course links move under the course title. The account control stays in the
-   bar and must not wrap. Hub footer matches mctl.ai (Contact, Privacy, GitHub), with the
+   bar and must not wrap. Hub footer matches mctl.ai (GitHub, Contact, Privacy), with the
    Nebius sentence above them. Course-local Privacy, Terms, Support, and Legal
    stay reachable from the product pages that own them, not from a second
    footer nav.
@@ -96,10 +101,9 @@ the bar and only has to fit the viewport.
 ## Done when
 
 - A 1728×1117 window on each of the five URLs shows a single sticky bar.
-- https://mctl.ai/ shows the hero, four cards, and "Build on MCTL" without
+- https://mctl.ai/ shows the hero, four cards, and "Built on MCTL" without
   scrolling.
 - Each app footer is the hub footer plus at most one disclaimer sentence.
-- The Academy and Telegram account names stay on one line beside the theme
-  switch.
-- Keyboard: Apps still opens and closes, theme and language still toggle, and
+- The Academy and Telegram account names stay on one line in the bar.
+- Keyboard: Apps still opens and closes, Alice still switches language, and
   the account control remains a button or link with a visible focus ring.

@@ -3,7 +3,7 @@ import { mountReleaseDemo } from '~/utils/releaseDemo'
 
 const title = 'From prompt to release · MCTL'
 const description =
-  'Send a sample prompt, watch an AI agent call MCTL tools and review a simulated release. No live services are changed.'
+  'Run a local demo, watch an AI agent call MCTL tools and review a simulated release. No live services are changed.'
 
 useSeoMeta({
   title,
@@ -67,8 +67,8 @@ onBeforeUnmount(() => unmount?.())
     </div>
     <h1>From prompt to release<span class="period">.</span></h1>
     <p class="lead">
-      Send a sample prompt and follow the agent’s MCP calls. Try the fix in a preview, then decide
-      whether to release it.
+      AI executes. Humans decide. Follow the agent’s MCP calls, test the fix in a preview and
+      approve or hold the release.
     </p>
     <section class="agent-demo" aria-label="Interactive release simulation">
       <div class="process">
@@ -97,7 +97,7 @@ onBeforeUnmount(() => unmount?.())
           </li>
         </ol>
         <div class="service-meta">
-          <span id="service">search-api</span><span id="live-version">Live 2.3.1</span>
+          <span id="service">search-api</span><span id="live-version">Demo · v2.3.1</span>
         </div>
       </div>
       <div class="agent-window">
@@ -161,7 +161,7 @@ onBeforeUnmount(() => unmount?.())
               </p>
             </div>
             <button id="send-prompt" type="button" class="btn">
-              Send prompt
+              Run demo
               <svg
                 width="18"
                 height="18"
@@ -390,7 +390,7 @@ onBeforeUnmount(() => unmount?.())
           <div id="preview-display" />
           <div class="preview-compare">
             <code id="preview-route" />
-            <div><span>Live · 2.3.1</span><strong id="live-http" /></div>
+            <div><span>Current · 2.3.1</span><strong id="live-http" /></div>
             <div><span>Preview · 2.4.0</span><strong id="preview-http" /></div>
           </div>
         </div>
@@ -418,7 +418,7 @@ onBeforeUnmount(() => unmount?.())
     </dialog>
     <details id="events" class="fold event-inspector">
       <summary>
-        AG-UI events <span id="event-count">0</span
+        Execution trace · AG-UI <span id="event-count">0</span
         ><svg
           width="20"
           height="20"
@@ -439,7 +439,7 @@ onBeforeUnmount(() => unmount?.())
         carries the progress, tool results and approval request to the interface.
       </p>
       <pre id="event-log" tabindex="0" aria-label="Local AG-UI event log">
-Send a prompt to see events here.</pre
+Run the demo to see events here.</pre
       >
       <a class="inline" href="https://docs.ag-ui.com/concepts/events">AG-UI event reference</a>
     </details>
