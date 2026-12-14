@@ -1240,6 +1240,14 @@ body::before {
 .platform-steps .steps p {
   margin-top: 0.25rem;
 }
+.platform-steps .steps button.inline {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
 .platform-foot {
   display: flex;
   align-items: center;

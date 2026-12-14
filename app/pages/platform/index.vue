@@ -11,6 +11,7 @@ useSeoMeta({
   twitterDescription: description,
 })
 const access = ref({ invitationOnly: true, workspace: false })
+const accessForm = ref<{ startInvitedWorkspace: () => void } | null>(null)
 </script>
 <template>
   <div class="platform-page">
@@ -31,6 +32,12 @@ const access = ref({ invitationOnly: true, workspace: false })
                 <a class="inline" href="https://docs.mctl.ai/guides/first-user-checklist">first-user checklist</a>
                 once your account is ready.
               </p>
+              <p v-if="access.invitationOnly && !access.workspace">
+                Already approved?
+                <button type="button" class="inline" @click="accessForm?.startInvitedWorkspace()">
+                  Sign in with GitHub
+                </button>
+              </p>
             </li>
             <li>
               <h3>Connect a repository</h3>
@@ -42,7 +49,11 @@ const access = ref({ invitationOnly: true, workspace: false })
             </li>
           </ol>
         </section>
-        <RequestAccessSection platform-compact @entry-change="access = $event" />
+        <RequestAccessSection
+          ref="accessForm"
+          platform-compact
+          @entry-change="access = $event"
+        />
       </div>
       <div class="platform-foot">
         <div class="links">

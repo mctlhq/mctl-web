@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { invitationEntryView } from '~/lib/invitationRequest';
+import { invitationEntryView, shouldStartInvitedLogin } from '~/lib/invitationRequest';
 import { SIGN_IN_ERROR_KEYS, sessionIdentity } from '~/lib/zitadelSession';
 
 import GithubAuth from './GithubAuth.vue';
@@ -85,6 +85,15 @@ function showAuthError(message: string) {
     authError.value = null;
   }, 10000);
 }
+
+function startInvitedWorkspace() {
+  entry.value = 'workspace';
+  if (shouldStartInvitedLogin(zitadel.value ? 'zitadel' : 'legacy', session.signedIn.value, isAuth.value)) {
+    handleLogin();
+  }
+}
+
+defineExpose({ startInvitedWorkspace });
 
 function handleLogin() {
   if (zitadel.value) {
