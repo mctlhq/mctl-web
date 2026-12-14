@@ -1,5 +1,9 @@
 # Public shell: one bar, one footer, first screen at 1728×1117
 
+> Update 2026-12-14 (owner): the bar has no Platform or Docs links and no theme
+> switch (all sites follow the system theme). The footer is GitHub, Contact,
+> Privacy. Russian stays only on alice. This overrides the text below.
+
 Status: in progress (2026-12-13). mctl-web first screen is on
 `feat/public-shell-first-screen`. The four app bars are not started.
 The hub at mctl.ai already uses a single bar and a short footer. The four apps

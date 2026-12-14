@@ -117,7 +117,7 @@ useHead({
           server-side session.
         </p>
         <p>
-          Your browser can remember your theme and sign-in method in <code>localStorage</code>. The direct
+          Your browser can remember your sign-in method in <code>localStorage</code>. The direct
           GitHub flow stores a signed profile there, including your username, user ID, name, email and avatar
           URL. That profile is valid for up to eight hours to complete a workspace request.
         </p>

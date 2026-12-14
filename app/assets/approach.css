@@ -25,9 +25,6 @@
   #release-demo .agent-demo {
     margin-top: 1.25rem;
   }
-  #release-demo .demo-foot {
-    margin-bottom: 0.5rem;
-  }
 }
 #release-demo .process {
   padding: 1.65rem clamp(1.2rem, 2.1vw, 2rem);
@@ -64,7 +61,6 @@
 #release-demo .agent-bar,
 #release-demo .step-bullet,
 #release-demo .service-meta,
-#release-demo .demo-foot,
 #release-demo .controls-run,
 #release-demo .controls-run button,
 #release-demo .simulation-note,
@@ -468,17 +464,6 @@
 #release-demo[data-state='done'] #run-result {
   color: var(--green);
 }
-#release-demo .demo-foot {
-  flex-wrap: wrap;
-  gap: 0.6rem 1rem;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 0.925rem;
-  margin: 1.25rem 0 2rem;
-}
-#release-demo .demo-foot .links {
-  font-size: inherit;
-}
 #release-demo .event-inspector summary {
   font-size: 1rem;
   gap: 0.7rem;
@@ -590,9 +575,6 @@
   }
   #release-demo .draft-prompt {
     padding: 1rem;
-  }
-  #release-demo .demo-foot .links {
-    gap: 0.7rem 1.1rem;
   }
 }
 @media (max-width: 480px) {

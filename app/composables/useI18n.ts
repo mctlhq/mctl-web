@@ -71,11 +71,11 @@ const translations: Record<string, Record<string, string>> = {
 
     // Meta
     'meta.title': 'MCTL — A platform for AI apps',
-    'meta.description': 'Use ready-made apps for AI assistants like Claude and ChatGPT. Or deploy your own from GitHub.',
+    'meta.description': 'Use ready-made apps for AI assistants like Claude and ChatGPT.',
     'meta.og_title': 'MCTL — A platform for AI apps',
-    'meta.og_description': 'Use ready-made apps for AI assistants like Claude and ChatGPT. Or deploy your own from GitHub.',
+    'meta.og_description': 'Use ready-made apps for AI assistants like Claude and ChatGPT.',
     'meta.tw_title': 'MCTL — A platform for AI apps',
-    'meta.tw_description': 'Use ready-made apps for AI assistants like Claude and ChatGPT. Or deploy your own from GitHub.',
+    'meta.tw_description': 'Use ready-made apps for AI assistants like Claude and ChatGPT.',
 
     // Nav
     'nav.platform': 'Platform',
