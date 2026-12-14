@@ -51,9 +51,9 @@ export default defineNuxtConfig({
         // mctl.css defines, so mixing versions is pinned in name only.
         // site.css is the shared public-site shell (.mctl-site-*) that
         // mctl.ai, docs.mctl.ai and tg.mctl.ai lay out with.
-        { rel: 'stylesheet', href: 'https://ui.mctl.ai/0.20.2/mctl.css' },
-        { rel: 'stylesheet', href: 'https://ui.mctl.ai/0.20.2/global.css' },
-        { rel: 'stylesheet', href: 'https://ui.mctl.ai/0.20.2/site.css' },
+        { rel: 'stylesheet', href: 'https://ui.mctl.ai/0.23.0/mctl.css' },
+        { rel: 'stylesheet', href: 'https://ui.mctl.ai/0.23.0/global.css' },
+        { rel: 'stylesheet', href: 'https://ui.mctl.ai/0.23.0/site.css' },
       ],
       noscript: [{ innerHTML: '<link rel="stylesheet" href="/nojs.css">' }],
       script: [
