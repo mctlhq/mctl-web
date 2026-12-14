@@ -14,7 +14,7 @@ layout viewport is the number the screenshots were taken against.
 
 | URL | Repo | What is on screen now |
 | --- | --- | --- |
-| https://mctl.ai/ | mctl-web | One `site-head` (Apps, Platform, Approach, Docs, theme). Hero, four cards, "Build on MCTL". Footer is `© 2026 MCTL` plus Docs, GitHub, Contact, Privacy. The build band is cut off at the bottom of a 1728×1117 window. |
+| https://mctl.ai/ | mctl-web | One `site-head` (Apps, Approach, Platform, Docs). Hero, four cards, "Build on MCTL". Footer is `© 2026 MCTL` plus Contact, Privacy, GitHub (Docs only in the bar). The build band is cut off at the bottom of a 1728×1117 window. |
 | https://tg.mctl.ai/ | mctl-telegram | `mx-head`, then a second bar (`Telegram` plus Docs, Platforms, Assistants, Examples, Demo, Manage). Account name collides with the theme switch. Two footers: the product link row, then `mx-foot`. |
 | https://alice.mctl.ai/en/ | mctl-alice | `mx-head` (with EN/RU), then `alice-nav` (Alice, Setup guide, Manage access). Disclaimer plus a second link row, then `mx-foot`. |
 | https://gm.mctl.ai/ | mctl-getmatch | `mx-head` (with EN/RU), then a second row (`Job Feed` and Sign in with Google). Footer area has a "Use system theme" button, a long disclaimer, then `mx-foot`. |
@@ -39,10 +39,11 @@ second sticky offset are the defect this plan removes.
 **One footer.** The mctl.ai footer, and only that:
 
 - `© 2026 MCTL`
-- Docs → https://docs.mctl.ai/
-- GitHub → https://github.com/mctlhq
 - Contact → https://mctl.ai/contact/
 - Privacy → https://mctl.ai/privacy/
+- GitHub → https://github.com/mctlhq
+
+Docs stay in the bar (`https://docs.mctl.ai/`); they are not repeated in the footer.
 
 A product disclaimer stays as one sentence on the same surface, above that
 line, in the page width. It does not grow a second set of Docs, GitHub,
@@ -79,7 +80,7 @@ do not wrap to a second row at this width.
    getmatch disclaimer as one sentence above `mx-foot`.
 6. **mctl-academy.** Remove the second `mctl-site-header` from `AppNav.vue`.
    Course links move under the course title. The account control stays in the
-   bar and must not wrap. `AppFooter.vue` uses the four hub links, with the
+   bar and must not wrap. Hub footer matches mctl.ai (Contact, Privacy, GitHub), with the
    Nebius sentence above them. Course-local Privacy, Terms, Support, and Legal
    stay reachable from the product pages that own them, not from a second
    footer nav.

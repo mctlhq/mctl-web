@@ -49,7 +49,6 @@ const translations: Record<string, Record<string, string>> = {
     'landing.apps': "Apps on MCTL",
     'landing.deploy_guide': "Deploy guide",
     'landing.use': "Use an app",
-    'landing.unofficial': "Unofficial",
     'landing.plans': "MCP hosting · AI coding agents · agent delegation · shared workspace for apps and dashboards",
     'landing.example': "Example deployment",
     "invitation.invalid_github": "Enter a GitHub username, not a profile URL.",

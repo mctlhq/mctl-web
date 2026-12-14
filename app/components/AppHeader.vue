@@ -7,24 +7,14 @@ const appMenu = useTemplateRef<HTMLElement>('appMenu')
 const trigger = useTemplateRef<HTMLButtonElement>('trigger')
 const menuOpen = ref(false)
 const appsOpen = ref(false)
-const theme = ref('light')
 const wide = useMediaQuery('(min-width: 961px)')
-function applyTheme(value: string) {
-  theme.value = value
-  document.documentElement.dataset.theme = value
+const prefersDark = useMediaQuery('(prefers-color-scheme: dark)')
+function applySystemTheme() {
+  if (import.meta.server) return
+  document.documentElement.dataset.theme = prefersDark.value ? 'dark' : 'light'
 }
-function choose(value: string) {
-  applyTheme(value)
-  try {
-    localStorage.setItem('mctl-theme', value)
-  } catch {
-    /* This tab can still switch themes. */
-  }
-}
-onMounted(() => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'))
-useEventListener('storage', (e) => {
-  if (e.key === 'mctl-theme' && (e.newValue === 'dark' || e.newValue === 'light')) applyTheme(e.newValue)
-})
+watch(prefersDark, applySystemTheme)
+onMounted(applySystemTheme)
 function close() {
   menuOpen.value = false
   appsOpen.value = false
@@ -198,63 +188,14 @@ useEventListener('focusin', (e) => {
             >
           </div>
         </div>
-        <a href="/platform/" :aria-current="route.path.startsWith('/platform') ? 'page' : undefined"
-          >Platform</a
-        >
         <a href="/approach/" :aria-current="route.path.startsWith('/approach') ? 'page' : undefined"
           >Approach</a
         >
+        <a href="/platform/" :aria-current="route.path.startsWith('/platform') ? 'page' : undefined"
+          >Platform</a
+        >
         <a href="https://docs.mctl.ai/">Docs</a>
       </nav>
-      <div class="actions">
-        <div class="segmented theme" role="group" aria-label="Theme">
-          <button
-            type="button"
-            data-theme="light"
-            aria-label="Light theme"
-            :aria-pressed="theme === 'light'"
-            @click="choose('light')"
-          >
-            <svg
-              width="18"
-              height="18"
-              class="ico i-sun"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-            >
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            data-theme="dark"
-            aria-label="Dark theme"
-            :aria-pressed="theme === 'dark'"
-            @click="choose('dark')"
-          >
-            <svg
-              width="17"
-              height="17"
-              class="ico i-moon"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-            >
-              <path d="M21.1 14A9.3 9.3 0 0 1 10 2.9 9.3 9.3 0 1 0 21.1 14Z" />
-            </svg>
-          </button>
-        </div>
-      </div>
     </div>
   </header>
 </template>

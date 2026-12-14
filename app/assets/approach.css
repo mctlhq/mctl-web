@@ -1,5 +1,6 @@
 #release-demo {
   padding-top: clamp(2.2rem, 4vw, 4rem);
+  padding-bottom: 1.5rem;
 }
 #release-demo .lead {
   max-width: 62ch;
@@ -7,6 +8,7 @@
 }
 #release-demo .agent-demo {
   display: grid;
+  min-height: 33rem;
   grid-template-columns: 29% minmax(0, 1fr);
   border: 1px solid var(--edge);
   background: var(--card);
@@ -14,6 +16,18 @@
   overflow: hidden;
   margin-top: 2.05rem;
   box-shadow: 0 6px 30px var(--shadow);
+}
+@media (min-width: 961px) and (max-height: 1117px) {
+  #release-demo {
+    padding-top: 1.35rem;
+    padding-bottom: 1rem;
+  }
+  #release-demo .agent-demo {
+    margin-top: 1.25rem;
+  }
+  #release-demo .demo-foot {
+    margin-bottom: 0.5rem;
+  }
 }
 #release-demo .process {
   padding: 1.65rem clamp(1.2rem, 2.1vw, 2rem);
@@ -234,6 +248,31 @@
 #release-demo #send-prompt {
   margin: 1.5rem 0 0 auto;
   min-height: 46px;
+  animation: send-prompt-pulse 1.8s ease-in-out infinite;
+}
+#release-demo .agent-demo:focus-within #send-prompt,
+#release-demo #send-prompt:hover,
+#release-demo #send-prompt:focus-visible {
+  animation: none;
+  background: var(--accent);
+  box-shadow: none;
+}
+@keyframes send-prompt-pulse {
+  0%,
+  100% {
+    background-color: var(--ink);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+  50% {
+    background-color: var(--accent);
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #release-demo #send-prompt {
+    animation: none;
+    background: var(--accent);
+  }
 }
 #release-demo .simulation-note {
   font-size: 0.885rem;

@@ -5,7 +5,7 @@
   src: url('/fonts/syne-latin-wght-normal.woff2') format('woff2');
 }
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --paper: #faf9f6;
   --card: #fff;
   --ink: #191a1c;
@@ -506,15 +506,6 @@ dialog {
 .art {
   margin-bottom: 1.35rem;
 }
-.status {
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  font-weight: 500;
-  padding: 0.17rem 0.6rem;
-  border-radius: 20px;
-  background: var(--soft);
-  color: var(--muted);
-}
 .appcard h3 {
   font-size: 1.55rem;
   letter-spacing: -0.04em;
@@ -687,6 +678,7 @@ dialog p {
   .burger {
     display: flex;
     order: 3;
+    margin-left: auto;
     margin-right: -6px;
   }
   .burger[aria-expanded='false'] .i-close,
@@ -1200,26 +1192,99 @@ body::before {
   text-decoration-color: var(--accent);
 }
 
-.platform-layout {
-  display: grid;
-  align-items: start;
-  grid-template-columns: 1fr 1.05fr;
-  grid-template-rows: auto 1fr;
-  column-gap: clamp(2rem, 5vw, 5rem);
-  padding-block: clamp(1.5rem, 4vh, 3rem);
+.platform.scope {
+  padding-top: clamp(2.2rem, 4vw, 4rem);
+  padding-bottom: clamp(2rem, 4vw, 3.25rem);
 }
-.platform-layout > * {
+.platform .lead {
+  max-width: 62ch;
+  margin-top: 1rem;
+}
+.platform-board {
+  display: grid;
+  min-height: 33rem;
+  grid-template-columns: 32% minmax(0, 1fr);
+  border: 1px solid var(--edge);
+  background: var(--card);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 2.05rem;
+  box-shadow: 0 6px 30px var(--shadow);
+}
+.platform-steps {
+  display: flex;
+  flex-direction: column;
+  padding: 1.65rem clamp(1.2rem, 2.1vw, 2rem) 1.35rem;
+  background: color-mix(in srgb, var(--soft) 70%, var(--card));
+  border-right: 1px solid var(--line);
   min-width: 0;
 }
-.platform-layout .intro {
-  margin-bottom: 2rem;
+.platform-steps h2 {
+  font-size: 1.22rem;
+  letter-spacing: -0.028em;
+  margin: 0.15rem 0 1.15rem;
 }
-.platform-layout #request-access {
-  grid-area: 1 / 2 / 3 / 3;
+.platform-steps .steps {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: 0.85rem;
 }
-.platform-layout #request-access .request-access__card {
-  margin-top: 1rem;
-  padding: clamp(1rem, 2vw, 1.5rem);
+.platform-steps .steps li,
+.platform-steps .steps li:last-child {
+  margin-bottom: 0;
+}
+.platform-steps .steps h3 {
+  font-size: 1.02rem;
+}
+.platform-steps .steps p {
+  margin-top: 0.25rem;
+}
+.platform-steps .steps button.inline {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.platform-foot {
+  display: flex;
+  align-items: center;
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.925rem;
+}
+.platform-board #request-access.request-access--platform-compact.base-section--band.mctl-site-section {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  background-image: none;
+}
+.platform-board #request-access .request-access__card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin: 0;
+  max-width: none;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 1.65rem clamp(1.2rem, 2.1vw, 2rem) 1.35rem;
+}
+.platform-board #request-access h2 {
+  font-size: 1.22rem;
+  letter-spacing: -0.028em;
+  line-height: 1.13;
+  margin: 0.15rem 0 0.35rem;
+}
+.platform-board #request-access .request-access__subtitle {
+  margin: 0 0 0.85rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
 }
 #request-access .request-access__subtitle {
   text-align: left;
@@ -1250,17 +1315,30 @@ body::before {
   min-height: 44px;
   height: auto;
 }
-#request-access .invitation-form textarea {
+.platform-board #request-access .invitation-form {
+  flex: 1;
+  gap: 0.55rem 1rem;
+}
+.platform-board #request-access .invitation-form > * {
+  margin: 0;
+}
+.platform-board #request-access .invitation-form .base-form__footer {
+  margin-top: auto;
+  padding-top: 0.15rem;
+}
+.platform-board #request-access .invitation-form textarea {
   display: block;
-  min-height: 5rem;
-  height: 5.5rem;
-  padding: 0.6rem 0.75rem;
+  min-height: 2.75rem;
+  height: 2.75rem;
+  padding: 0.55rem 0.75rem;
   resize: vertical;
 }
-#request-access .invitation-form .form-notice {
-  padding-top: 0.7rem;
-  font-size: 0.875rem;
-  line-height: 1.45;
+.platform-board #request-access .invitation-form .form-notice {
+  padding-top: 0.15rem;
+  margin: 0;
+  border-top: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
   display: block;
 }
 #request-access .invitation-form .form-notice p {
@@ -1276,16 +1354,14 @@ body::before {
   margin-bottom: 0.85rem;
 }
 @media (max-width: 840px) {
-  .platform-layout {
+  .platform-board {
     grid-template-columns: 1fr;
-    grid-template-rows: auto;
   }
-  .platform-layout #request-access {
-    grid-area: 2 / 1;
-    margin-bottom: 2rem;
+  .platform-steps {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
   }
 }
-
 /* Default 16" display is 1728×1117. A maximized window is shorter than that
    once the menu bar and browser chrome are subtracted, and the hub's first
    screen (bar, hero, four cards, Build on MCTL) has to fit without scrolling.
@@ -1314,5 +1390,15 @@ body::before {
   .apps-home .developer {
     margin: 1.35rem 0 2rem;
     padding: 1.2rem 1.5rem;
+  }
+  .platform.scope {
+    padding-top: 1.35rem;
+    padding-bottom: 1.25rem;
+  }
+  .platform-board {
+    margin-top: 1.25rem;
+  }
+  .app:has(.platform-page) .foot {
+    padding: 0.85rem 0 1rem;
   }
 }

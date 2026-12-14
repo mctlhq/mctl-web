@@ -21,6 +21,8 @@ onMounted(async () => {
   } catch { /* Keep the invitation entry when public status is unavailable. */ }
 });
 
+const props = defineProps<{ platformCompact?: boolean }>();
+
 const { t } = useI18n();
 
 const { profile, authData, errorCode, logout, isAuth } = useAuth();
@@ -84,12 +86,14 @@ function showAuthError(message: string) {
   }, 10000);
 }
 
-function handleInvitedLogin() {
+function startInvitedWorkspace() {
   entry.value = 'workspace';
-  // Invited customers use the accepted OIDC path, independently of the
-  // still-restricted public default. Its callback selects the session flow.
-  if (shouldStartInvitedLogin(zitadel.value ? 'zitadel' : 'legacy', session.signedIn.value, isAuth.value)) session.login();
+  if (shouldStartInvitedLogin(zitadel.value ? 'zitadel' : 'legacy', session.signedIn.value, isAuth.value)) {
+    session.login();
+  }
 }
+
+defineExpose({ startInvitedWorkspace });
 
 function handleLogin() {
   if (zitadel.value) {
@@ -138,10 +142,18 @@ onMounted(() => {
   <BaseSection
     id="request-access"
     class="request-access"
+    :class="{ 'request-access--platform-compact': props.platformCompact }"
     band
-    :title="workspaceForm ? t('form.title') : t('invitation.submit')"
+    :start="!!props.platformCompact"
+    :title="props.platformCompact && !workspaceForm ? undefined : (workspaceForm ? t('form.title') : t('invitation.submit'))"
   >
     <BaseCard class="request-access__card mctl-site-section__narrow">
+      <h2
+        v-if="props.platformCompact && !workspaceForm"
+        class="request-access__card-title"
+      >
+        {{ t('invitation.submit') }}
+      </h2>
       <p class="request-access__subtitle">
         {{ t(workspaceForm ? 'form.subtitle' : 'invitation.subtitle') }}
       </p>
@@ -176,9 +188,6 @@ onMounted(() => {
         <BaseButton v-if="invitationOnly" variant="secondary" class="request-access__switch" @click="entry = 'invitation'">{{ t('invitation.back') }}</BaseButton>
       </template>
     </BaseCard>
-    <button v-if="!workspaceForm" type="button" class="request-access__login" @click="handleInvitedLogin">
-      {{ t('invitation.invited') }}
-    </button>
   </BaseSection>
 </template>
 
@@ -200,19 +209,18 @@ onMounted(() => {
     text-align: center;
   }
 
-  &__login {
-    display: block;
-    margin: 12px auto 0;
-    min-height: 44px;
-    appearance: none;
-    background: transparent;
-    border: 0;
-    font: inherit;
-    font-size: 1rem;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    color: var(--surface-fg);
-    cursor: pointer;
+  &--platform-compact &__card {
+    margin-top: 0;
+    text-align: left;
+  }
+
+  &__card-title {
+    margin: 0 0 0.35rem;
+    font-size: 1.125rem;
+    font-weight: 630;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--ink, var(--surface-fg));
   }
   &__switch { margin-top: 24px; }
 
