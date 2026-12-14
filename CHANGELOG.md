@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.33.1](https://github.com/mctlhq/mctl-web/compare/7.33.0...7.33.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* require patched BusyBox packages in the nginx runtime ([4bbaddb](https://github.com/mctlhq/mctl-web/commit/4bbaddb3fe66060d6773c58734b87bf818e6002c))
+* require patched BusyBox packages in the nginx runtime ([e3ca635](https://github.com/mctlhq/mctl-web/commit/e3ca6359efc66b7307f17822a7bd6202e1178e1a))
+
 ## [7.33.0](https://github.com/mctlhq/mctl-web/compare/7.32.0...7.33.0) (2026-12-14)
 
 
