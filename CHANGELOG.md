@@ -1,5 +1,18 @@
 # Changelog
 
+## [7.32.0](https://github.com/mctlhq/mctl-web/compare/7.31.0...7.32.0) (2026-12-14)
+
+
+### Features
+
+* drop the platform offer and tidy the mobile footer ([f72c4fd](https://github.com/mctlhq/mctl-web/commit/f72c4fde2f7166064d5cce80d5d11511fc7be081))
+* drop the platform offer and tidy the mobile footer ([567af9f](https://github.com/mctlhq/mctl-web/commit/567af9fb2b007e3fc4829d38e940fc459059ce23))
+
+
+### Bug Fixes
+
+* keep legacy platform anchors pointing at the platform page ([c585f7f](https://github.com/mctlhq/mctl-web/commit/c585f7fb04fe459f330151bd2cf73668ceb75ab8))
+
 ## [7.31.0](https://github.com/mctlhq/mctl-web/compare/7.30.0...7.31.0) (2026-12-14)
 
 
