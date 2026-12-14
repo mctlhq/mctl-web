@@ -26,13 +26,6 @@ const destinations = new Map([
   ['#why-section', '/#apps'],
   ['#audience', '/#apps'],
 ])
-const destinationLabels = new Map([
-  ['/contact/', 'Contact MCTL'],
-  ['/platform/#request-access', 'Request an invitation'],
-  ['/platform/', 'Read about the platform'],
-  ['/approach/', 'See the approach'],
-  ['/#apps', 'Browse apps'],
-])
 onMounted(() => {
   watch(
     () => route.hash,
@@ -47,10 +40,6 @@ onMounted(() => {
 <template>
   <div class="apps-home">
     <div class="wrap">
-      <div v-for="[hash, url] in destinations" :id="hash.slice(1)" :key="hash" class="legacy-link" hidden>
-        This section has moved.
-        <a class="inline" :href="url">{{ destinationLabels.get(url) }}</a>
-      </div>
       <section class="app-hero">
         <div>
           <h1>AI apps for <br >life and work<span class="period">.</span></h1>
@@ -195,7 +184,7 @@ onMounted(() => {
           <h2>Built on MCTL</h2>
           <p>
             All four apps run on MCTL, our own Kubernetes platform.
-            <a class="inline" href="/approach/">See&nbsp;how&nbsp;we&nbsp;build&nbsp;→</a>
+            <a class="inline" href="/approach/">Try&nbsp;the&nbsp;interactive&nbsp;demo&nbsp;→</a>
           </p>
         </div>
       </section>

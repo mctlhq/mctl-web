@@ -41,7 +41,7 @@ export function mountReleaseDemo(demo) {
         'The handler reads a name before checking that the profile exists. I’ll add a 404 response and test an existing profile too.',
     },
   ]
-  const speeds = [0.75, 1, 2, 4]
+  const speeds = [1, 2, 4, 0.75]
   let selected = 0,
     threadId,
     task,

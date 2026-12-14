@@ -260,9 +260,9 @@ onBeforeUnmount(() => unmount?.())
               id="speed"
               type="button"
               title="Change playback speed"
-              aria-label="Playback speed 0.75×"
+              aria-label="Playback speed 1×"
             >
-              0.75×
+              1×
             </button>
           </div>
           <div id="approval" class="controls-run" hidden>
@@ -288,6 +288,9 @@ onBeforeUnmount(() => unmount?.())
               >Start over
             </button>
           </div>
+          <p id="next-step">
+            <span>See what we’ve built.</span> <a class="inline" href="/#apps">Explore our apps →</a>
+          </p>
         </div>
         <div id="preview-trigger" hidden>
           <button type="button" aria-haspopup="dialog" aria-controls="preview-dialog">
