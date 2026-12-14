@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.33.0](https://github.com/mctlhq/mctl-web/compare/7.32.0...7.33.0) (2026-12-14)
+
+
+### Features
+
+* connect the app directory to the interactive release demo ([9d46f75](https://github.com/mctlhq/mctl-web/commit/9d46f7543ba1ccbd60841245b75524a9169d38c7))
+* connect the app directory to the interactive release demo ([ed54e7a](https://github.com/mctlhq/mctl-web/commit/ed54e7aeb1ac838b0c45f406d18f7768245fd31c))
+
 ## [7.32.0](https://github.com/mctlhq/mctl-web/compare/7.31.0...7.32.0) (2026-12-14)
 
 
