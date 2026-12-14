@@ -1,13 +1,13 @@
-# MCTL — A platform for AI apps
+# MCTL — AI apps for life and work
 
-> MCTL (mctl.ai) makes apps for Claude and ChatGPT and runs them on its own Kubernetes platform, with ArgoCD GitOps delivery, HashiCorp Vault secrets and tenant isolation.
+> Catch up on Telegram, control your smart home, browse sample IT jobs or study for an AI exam. MCTL runs these apps on its own Kubernetes platform.
 
 ## Apps
 
-- [Telegram MCP](https://tg.mctl.ai/) — unofficial connector for Telegram.
-- [Alice MCP](https://alice.mctl.ai/en/) — smart speaker controls (beta).
+- [Telegram MCP](https://tg.mctl.ai/) — unofficial connector for Telegram. Search chats and draft replies with Claude.
+- [Alice MCP](https://alice.mctl.ai/en/) — control a Yandex Station with Claude or ChatGPT (beta).
 - [MCTL Academy](https://academy.mctl.ai/practice) — AI course practice.
-- [Job Feed](https://gm.mctl.ai/) — job matching concept demo.
+- [Job Feed](https://gm.mctl.ai/) — explore a sample of getmatch listings.
 
 ## Key Resources
 

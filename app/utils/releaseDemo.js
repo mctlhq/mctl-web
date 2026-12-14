@@ -196,7 +196,7 @@ export function mountReleaseDemo(demo) {
         output.textContent = e.content
         if (card.dataset.tool === 'mctl_get_service_status') {
           const version = e.content.match(/ (\d+\.\d+\.\d+) ·/)
-          if (version) $('#live-version').textContent = 'Live ' + version[1]
+          if (version) $('#live-version').textContent = 'Demo · v' + version[1]
         }
         if (e.content.includes('→ 500')) output.classList.add('bug')
         break
@@ -533,9 +533,9 @@ export function mountReleaseDemo(demo) {
     log.replaceChildren()
     $('#latest').hidden = true
     $('#event-count').textContent = '0'
-    eventLog.textContent = 'Send a prompt to see events here.'
+    eventLog.textContent = 'Run the demo to see events here.'
     showSpeed()
-    $('#live-version').textContent = 'Live 2.3.1'
+    $('#live-version').textContent = 'Demo · v2.3.1'
     $('#run-result').textContent = ''
     journey[3].classList.remove('held')
     mark(-1)

@@ -257,6 +257,17 @@ small discovery improvement, not proof that the whole site is unindexable.
 - Still to do: confirm the recrawl with URL Inspection, then compare equal
   windows as described below (7 days as a sanity check, 28 days for a result).
 
+## UX-1214 · Homepage follow-up, 2026-12-14
+
+The [accepted public shell](public-shell.md) keeps the existing home URL and
+changes the title, H1, social copy and llms.txt. The home page links directly
+to the Approach demo. Job Feed describes a sample of listings.
+
+Continue the existing recrawl comparison under #31. Record the release date
+before choosing equal post-recrawl periods. Keep assistant discovery under
+#215 and the OD-5 evidence under mctlhq/.github#349. This copy change supplies
+no ranking or referral measurements and leaves WebMCP (#268) out of scope.
+
 ## Measurement and next decisions
 
 1. Record each brief's merge/release/deploy date here when implemented; do not
