@@ -678,6 +678,7 @@ dialog p {
   .burger {
     display: flex;
     order: 3;
+    margin-left: auto;
     margin-right: -6px;
   }
   .burger[aria-expanded='false'] .i-close,
@@ -1358,7 +1359,7 @@ body::before {
   }
   .platform-steps {
     border-right: 0;
-    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
 }
 /* Default 16" display is 1728×1117. A maximized window is shorter than that

@@ -250,6 +250,7 @@
   min-height: 46px;
   animation: send-prompt-pulse 1.8s ease-in-out infinite;
 }
+#release-demo .agent-demo:focus-within #send-prompt,
 #release-demo #send-prompt:hover,
 #release-demo #send-prompt:focus-visible {
   animation: none;
