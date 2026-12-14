@@ -1,5 +1,18 @@
 # Changelog
 
+## [7.34.0](https://github.com/mctlhq/mctl-web/compare/7.33.1...7.34.0) (2026-12-14)
+
+
+### Features
+
+* add a way back to the apps after the release demo ([572473d](https://github.com/mctlhq/mctl-web/commit/572473de7ecc1461d4e7607dea753865a81e4e12))
+* post-launch UX refinement for home and approach ([0bf264b](https://github.com/mctlhq/mctl-web/commit/0bf264b6b0dce5ae5ca1d4897b4efa85e5d641a6))
+
+
+### Bug Fixes
+
+* keep a no-JavaScript fallback for old fragments ([e98db9f](https://github.com/mctlhq/mctl-web/commit/e98db9f2efbed1d3edf6ff775fd63cd2bda26d23))
+
 ## [7.33.1](https://github.com/mctlhq/mctl-web/compare/7.33.0...7.33.1) (2026-12-14)
 
 
