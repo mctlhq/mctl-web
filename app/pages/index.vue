@@ -17,11 +17,11 @@ const router = useRouter()
 const destinations = new Map([
   ['#contact', '/contact/'],
   ['#request-access', '/platform/#request-access'],
-  ['#features', '/#apps'],
-  ['#pricing', '/#apps'],
-  ['#tech-stack', '/#apps'],
-  ['#orchestration', '/#apps'],
-  ['#how-to-start', '/#apps'],
+  ['#features', '/platform/'],
+  ['#pricing', '/platform/'],
+  ['#tech-stack', '/platform/'],
+  ['#orchestration', '/platform/'],
+  ['#how-to-start', '/platform/'],
   ['#approach', '/approach/'],
   ['#why-section', '/#apps'],
   ['#audience', '/#apps'],
@@ -29,6 +29,7 @@ const destinations = new Map([
 const destinationLabels = new Map([
   ['/contact/', 'Contact MCTL'],
   ['/platform/#request-access', 'Request an invitation'],
+  ['/platform/', 'Read about the platform'],
   ['/approach/', 'See the approach'],
   ['/#apps', 'Browse apps'],
 ])
