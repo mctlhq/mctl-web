@@ -34,11 +34,14 @@ RUN mkdir -p /app/.output/snippets \
  && node scripts/csp-report-only.mjs verify .output/public .output/snippets/csp-report-only.conf .output/snippets/security-headers.conf
 
 FROM nginx/nginx-unprivileged:1.31.11-alpine-slim@sha256:bbe2a77dfa00129a3a321f4589d1c2c21d5ffb4be1d7912cca6a596e9357c957
+# Alpine 3.24 fixes CVE-2026-140044 in the BusyBox package family at r32.
+USER root
+RUN apk add --no-cache 'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32'
+USER 101:101
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/.output/snippets/security-headers.conf /etc/nginx/snippets/security-headers.conf
 COPY --from=builder /app/.output/snippets/csp-report-only.conf /etc/nginx/snippets/csp-report-only.conf
 COPY --from=builder /app/.output/public/ /usr/share/nginx/html/
-USER 101:101
 # Fail the build on a broken config. The test writes nginx's temp directories
 # into /tmp; the rm keeps the image's /tmp empty (see portfolio 0.1.46).
 RUN nginx -t && rm -rf /tmp/*
