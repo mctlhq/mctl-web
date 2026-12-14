@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const title = 'Apps for Claude and ChatGPT · MCTL'
 const description =
-  'Use MCTL to catch up on Telegram, control your smart home, find IT jobs or study for an AI exam. Deploy your own service from GitHub by invitation.'
+  'Use MCTL to catch up on Telegram, control your smart home, find IT jobs or study for an AI exam.'
 useSeoMeta({
   title,
   ogTitle: title,
@@ -29,7 +29,7 @@ const destinations = new Map([
 const destinationLabels = new Map([
   ['/contact/', 'Contact MCTL'],
   ['/platform/#request-access', 'Request an invitation'],
-  ['/platform/', 'Explore the platform'],
+  ['/platform/', 'Read about the platform'],
   ['/approach/', 'See the approach'],
   ['/#apps', 'Browse apps'],
 ])
@@ -192,10 +192,9 @@ onMounted(() => {
           </svg>
         </div>
         <div>
-          <h2>Build on MCTL</h2>
-          <p>Run a GitHub project on our Kubernetes platform. Access is by invitation.</p>
+          <h2>Built on MCTL</h2>
+          <p>All four apps run on MCTL, our own Kubernetes platform.</p>
         </div>
-        <a class="btn secondary" href="/platform/">Explore the platform</a>
       </section>
     </div>
     <dialog ref="help" aria-labelledby="mcp-title">
@@ -226,7 +225,6 @@ onMounted(() => {
         Choose an app, copy its MCP address and add it to your assistant. Review the permissions before you
         connect. Job Feed and Academy also work in a browser.
       </p>
-      <a class="inline" href="https://docs.mctl.ai/mcp/connecting">Platform connection guide</a>
     </dialog>
   </div>
 </template>

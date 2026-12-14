@@ -416,11 +416,6 @@ onBeforeUnmount(() => unmount?.())
         <button id="preview-return" class="btn secondary" type="button">Back to review</button>
       </div>
     </dialog>
-    <div class="demo-foot">
-      <div class="links">
-        <a class="explore" href="/platform/">Explore the platform</a>
-      </div>
-    </div>
     <details id="events" class="fold event-inspector">
       <summary>
         AG-UI events <span id="event-count">0</span

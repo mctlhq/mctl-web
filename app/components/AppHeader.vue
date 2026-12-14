@@ -191,10 +191,6 @@ useEventListener('focusin', (e) => {
         <a href="/approach/" :aria-current="route.path.startsWith('/approach') ? 'page' : undefined"
           >Approach</a
         >
-        <a href="/platform/" :aria-current="route.path.startsWith('/platform') ? 'page' : undefined"
-          >Platform</a
-        >
-        <a href="https://docs.mctl.ai/">Docs</a>
       </nav>
     </div>
   </header>
