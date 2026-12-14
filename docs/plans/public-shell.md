@@ -10,7 +10,7 @@ The hub shell shipped in #297, #299, #301 and #303 through release #304
 (7.32.0). The owner accepted the following copy and navigation update.
 
 - Home: “AI apps for life and work.” Two lines at 1728×1117 with the existing
-  Syne sizing. Job Feed uses a sample of listings. “See how we build →”
+  Syne sizing. Job Feed uses a sample of listings. “Try the interactive demo →”
   links to /approach/ from Built on MCTL. Keep the old fragment fallbacks.
 - Approach: “AI executes. Humans decide.” introduces the six existing steps.
   Run demo starts a local simulation. The version and execution trace identify

@@ -464,6 +464,25 @@
 #release-demo[data-state='done'] #run-result {
   color: var(--green);
 }
+#release-demo #next-step {
+  display: none;
+}
+#release-demo[data-state='done'] #next-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin: 0;
+  padding: 0.25rem var(--pad);
+  border-top: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+#release-demo #next-step a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 #release-demo .event-inspector summary {
   font-size: 1rem;
   gap: 0.7rem;
