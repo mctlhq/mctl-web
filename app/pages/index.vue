@@ -102,7 +102,7 @@ onMounted(() => {
                     stroke="none"
                     fill="currentColor"
                   /></svg></span
-              ><span class="status">Unofficial</span>
+              >
             </div>
             <h3>Telegram</h3>
             <p>Search your chats, catch up on a thread or draft a reply.</p>
@@ -123,7 +123,7 @@ onMounted(() => {
                   stroke-linecap="round"
                 >
                   <path d="M2 10v4m5-8v12m5-15v18m5-15v12m5-8v4" stroke-width="2.6" /></svg></span
-              ><span class="status">Beta</span>
+              >
             </div>
             <h3>Alice</h3>
             <p>Control your Yandex Station and run smart home routines.</p>
@@ -145,7 +145,7 @@ onMounted(() => {
                 >
                   <rect x="2" y="6.8" width="20" height="14.2" rx="2.8" />
                   <path d="M8 6.8V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1.8M2 11q10 5 20 0m-10 1.5v3" /></svg></span
-              ><span class="status">Demo</span>
+              >
             </div>
             <h3>Job Feed</h3>
             <p>Compare IT jobs with your skills and location preferences.</p>

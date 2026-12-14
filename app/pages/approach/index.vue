@@ -418,7 +418,6 @@ onBeforeUnmount(() => unmount?.())
     </dialog>
     <div class="demo-foot">
       <div class="links">
-        <a href="https://docs.mctl.ai/mcp/tools-reference">MCP tool reference</a>
         <a class="explore" href="/platform/">Explore the platform</a>
       </div>
     </div>

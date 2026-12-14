@@ -57,10 +57,11 @@ export default defineNuxtConfig({
       ],
       noscript: [{ innerHTML: '<link rel="stylesheet" href="/nojs.css">' }],
       script: [
-        // Apply the saved preference before paint. The image build hashes this
+        // Follow the OS theme before paint. The image build hashes this
         // static script into the enforced CSP alongside the Nuxt bootstrap.
         {
-          innerHTML: "(function(){var t;try{t=localStorage.getItem('mctl-theme')}catch{}document.documentElement.dataset.theme=t==='dark'||t==='light'?t:window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'})()",
+          innerHTML:
+            "(function(){var d=document.documentElement,m=window.matchMedia('(prefers-color-scheme:dark)');function s(){d.dataset.theme=m.matches?'dark':'light'}s();m.addEventListener('change',s)})()",
         },
         // Schema.org / JSON-LD ecosystem graph
         {
