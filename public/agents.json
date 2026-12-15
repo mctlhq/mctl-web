@@ -26,9 +26,9 @@
       "service": "job-feed",
       "name": "Job Feed",
       "task": "Find IT jobs in a sample of getmatch listings.",
-      "endpoint": "https://gm.mctl.ai/mcp",
+      "endpoint": "https://jf.mctl.ai/mcp",
       "access": "Public MCP feed. Choose No authentication. Website sign-in is separate.",
-      "guide": "https://gm.mctl.ai/",
+      "guide": "https://jf.mctl.ai/",
       "status": "Demo"
     },
     {

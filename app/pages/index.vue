@@ -134,7 +134,7 @@ onMounted(() => {
             <h3>Alice</h3>
             <p>Control your Yandex Station and run smart home routines.</p>
             <span class="go">Set up Alice</span></a
-          ><a class="appcard" href="https://gm.mctl.ai/"
+          ><a class="appcard" href="https://jf.mctl.ai/"
             ><div class="art">
               <span class="glyph gm"
                 ><svg
