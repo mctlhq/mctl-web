@@ -396,7 +396,7 @@ kbd {
 }
 .foot {
   border-top: 1px solid var(--line);
-  padding: 2rem 0 2.5rem;
+  padding: 1.25rem 0;
   gap: 1.6rem;
 }
 .foot small,
@@ -754,7 +754,7 @@ dialog p {
   .foot {
     flex-wrap: wrap;
     gap: 0 1rem;
-    padding: 1.25rem 0 2rem;
+    padding: 1rem 0;
   }
   .foot nav {
     margin: 0;
@@ -882,9 +882,16 @@ body::before {
 .app .foot {
   color: var(--ink);
 }
-.app .appcard:hover,
-.app .brand:hover {
+.app .appcard:hover {
   color: var(--ink);
+}
+/* The wordmark lights up on hover, as on the app sites. */
+.app .brand {
+  transition: color 0.15s;
+}
+.app .brand:hover,
+.app .brand:hover span {
+  color: var(--accent);
 }
 .app .appcard .art {
   display: flex;
