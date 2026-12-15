@@ -5,8 +5,8 @@ context, not a second content roadmap. The canonical research and implementation
 queue remains [Search content research — November 2026](../plans/search-content-2026-11.md).
 Read that document before selecting or changing a content brief.
 
-Workspace: `/Users/dmitriimashkov/PycharmProjects/mctlhq`.
-Session work ran on November 5 UTC / November 6 Europe/Podgorica.
+Workspace: the local `mctlhq` workspace checkout.
+Session work ran on November 5 UTC / November 6 operator local time.
 Service and proposal status below was rechecked at **2026-11-06 08:02 UTC**.
 GSC numbers were collected during the preceding session and have **not** been
 refreshed on the morning of November 6.
