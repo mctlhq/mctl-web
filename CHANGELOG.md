@@ -1,5 +1,15 @@
 # Changelog
 
+## [7.34.2](https://github.com/mctlhq/mctl-web/compare/7.34.1...7.34.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* **seo:** lead mctl.ai titles and meta with MCTL positioning ([d5363d8](https://github.com/mctlhq/mctl-web/commit/d5363d8e8c3a364d8f4fa7d3773714891f4295f5))
+* **seo:** lead mctl.ai titles and meta with MCTL positioning ([401a679](https://github.com/mctlhq/mctl-web/commit/401a679a57754dd7a34d613adffe78cd2d2e1f9e))
+* **ui:** balance footer spacing and light up the wordmark on hover ([d3fa42a](https://github.com/mctlhq/mctl-web/commit/d3fa42a4b357fb6bdb63c780f0cc760446826221))
+* **ui:** balance footer spacing and light up the wordmark on hover ([fdd040d](https://github.com/mctlhq/mctl-web/commit/fdd040d9577c7441051c8dc7056934db06434b08))
+
 ## [7.34.1](https://github.com/mctlhq/mctl-web/compare/7.34.0...7.34.1) (2026-12-15)
 
 
