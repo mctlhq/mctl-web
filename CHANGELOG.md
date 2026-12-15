@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.34.1](https://github.com/mctlhq/mctl-web/compare/7.34.0...7.34.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* the Job Feed host is jf.mctl.ai, not jb.mctl.ai ([b1b3e37](https://github.com/mctlhq/mctl-web/commit/b1b3e37a1d6c2277716384193b76ed7ba42f9ae4))
+
 ## [7.34.0](https://github.com/mctlhq/mctl-web/compare/7.33.1...7.34.0) (2026-12-14)
 
 
