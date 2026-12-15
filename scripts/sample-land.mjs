@@ -4,27 +4,56 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
+function checkPolygon(polygon) {
+  if (!Array.isArray(polygon) || !polygon.length) throw new Error('Missing polygon rings')
+  for (const ring of polygon) {
+    if (!Array.isArray(ring) || ring.length < 4) throw new Error('Invalid polygon ring')
+    for (const point of ring) {
+      if (!Array.isArray(point) || !Number.isFinite(point[0]) || !Number.isFinite(point[1])
+        || Math.abs(point[0]) > 180 || Math.abs(point[1]) > 90) throw new Error('Invalid longitude or latitude')
+    }
+    if (ring[0][0] !== ring.at(-1)[0] || ring[0][1] !== ring.at(-1)[1]) throw new Error('Unclosed polygon ring')
+  }
+}
+
+// The Natural Earth polygons are split at the antimeridian. Pair crossings
+// within each polygon so holes subtract land only from their own polygon.
+function intervals(polygon, latitude) {
+  const crosses = []
+  for (const ring of polygon) {
+    for (let i = 1; i < ring.length; i++) {
+      const [x, y] = ring[i - 1]
+      const [x2, y2] = ring[i]
+      if ((y > latitude) === (y2 > latitude)) continue
+      crosses.push(Math.round(x + ((latitude - y) * (x2 - x)) / (y2 - y)))
+    }
+  }
+  crosses.sort((a, b) => a - b)
+  const pairs = []
+  for (let i = 0; i < crosses.length; i += 2) {
+    if (crosses[i] < crosses[i + 1]) pairs.push([crosses[i], crosses[i + 1]])
+  }
+  return pairs
+}
+
 export function sampleLand(land) {
-  const rings = land.features.flatMap(({ geometry }) => {
-    if (geometry?.type === 'Polygon') return geometry.coordinates
-    if (geometry?.type === 'MultiPolygon') return geometry.coordinates.flat()
+  const polygons = land.features.flatMap(({ geometry }) => {
+    if (geometry?.type === 'Polygon') return [geometry.coordinates]
+    if (geometry?.type === 'MultiPolygon' && geometry.coordinates?.length) return geometry.coordinates
     throw new Error('Expected Natural Earth land polygons')
   })
+  polygons.forEach(checkPolygon)
 
-  // Store only the half-open intervals of dry land on each parallel. The
-  // browser can then sample a uniform dot grid without shipping the polygons.
+  // Store the union of the half-open land intervals on each parallel.
   return Array.from({ length: 120 }, (_, row) => {
     const latitude = 90 - (row + 0.5) * 1.5
-    const crosses = []
-    for (const ring of rings) {
-      for (let i = 1; i < ring.length; i++) {
-        const [x, y] = ring[i - 1]
-        const [x2, y2] = ring[i]
-        if ((y > latitude) === (y2 > latitude)) continue
-        crosses.push(Math.round(x + ((latitude - y) * (x2 - x)) / (y2 - y)))
-      }
+    const spans = polygons.flatMap(polygon => intervals(polygon, latitude))
+    const merged = []
+    for (const [west, east] of spans.sort(([a], [b]) => a - b)) {
+      if (!merged.length || west > merged.at(-1)) merged.push(west, east)
+      else merged[merged.length - 1] = Math.max(merged.at(-1), east)
     }
-    return crosses.sort((a, b) => a - b)
+    return merged
   })
 }
 

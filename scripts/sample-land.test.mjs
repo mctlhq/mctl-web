@@ -21,3 +21,20 @@ test('single and multipart land preserve islands and holes on the same parallel'
 test('unexpected geometry cannot silently erase the map', () => {
   assert.throws(() => sampleLand({ features: [{ geometry: { type: 'Point', coordinates: [0, 0] } }] }), /polygons/)
 })
+
+test('overlapping land masses form a union, including land inside another polygon’s lake', () => {
+  const features = [
+    [square(-30, -10), square(-25, -15)],
+    [square(-20, 0)],
+    [square(-10, -1)],
+  ].map(coordinates => ({ geometry: { type: 'Polygon', coordinates } }))
+  assert.deepEqual(sampleLand({ features })[60], [-30, -25, -20, 0])
+})
+
+test('a good feature cannot mask invalid coordinates or an open ring', () => {
+  const good = square(-15, 0)
+  for (const bad of [good.map(([x]) => [x]), good.slice(1), square(12, 181), []]) {
+    const features = [good, bad].map(ring => ({ geometry: { type: 'Polygon', coordinates: [ring] } }))
+    assert.throws(() => sampleLand({ features }), /latitude|ring/)
+  }
+})
