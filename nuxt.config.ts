@@ -82,6 +82,7 @@ export default defineNuxtConfig({
                   'https://tg.mctl.ai',
                   'https://docs.mctl.ai',
                   'https://academy.mctl.ai',
+                  'https://jb.mctl.ai',
                   'https://gm.mctl.ai',
                   'https://seerrsense.mctl.ai',
                   'https://coolify.mctl.ai',

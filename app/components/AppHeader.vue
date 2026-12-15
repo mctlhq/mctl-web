@@ -151,7 +151,7 @@ useEventListener('focusin', (e) => {
                   <path d="M2 10v4m5-8v12m5-15v18m5-15v12m5-8v4" stroke-width="2.6" /></svg></span
               >Alice</a
             >
-            <a href="https://gm.mctl.ai/"
+            <a href="https://jb.mctl.ai/"
               ><span class="glyph gm"
                 ><svg
                   width="19"
