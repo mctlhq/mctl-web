@@ -4,7 +4,7 @@ Status: research complete; briefs are ordered for implementation. Personal-site
 implementation is gated by the approved-proposal contract in its repository.
 Canonical owner: this document. Do not maintain a competing assistant-local plan.
 
-Research date: 2026-11-06 Europe/Podgorica (2026-11-05 UTC). Search results are a
+Research date: 2026-11-06 operator local time (2026-11-05 UTC). Search results are a
 point-in-time sample, not a reproducible Google ranking or a search-volume study.
 No search-volume, traffic-uplift, or conversion estimates have been invented.
 
