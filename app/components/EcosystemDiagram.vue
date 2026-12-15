@@ -47,11 +47,16 @@ useResizeObserver(surface, resize)
 useIntersectionObserver(surface, ([entry]) => {
   inView.value = !!entry?.isIntersecting
 })
-onMounted(() => {
+function loseContext() {
+  ctx = null
+  ready.value = false
+}
+function initialize() {
   if (typeof Path2D === 'undefined') return
   ctx = surface.value?.getContext('2d') ?? null
   resize()
-})
+}
+onMounted(initialize)
 watch(reduced, () => {
   playing.value = undefined
 })
@@ -109,8 +114,8 @@ function drag(event: PointerEvent) {
       ref="surface"
       aria-hidden="true"
       :class="{ ready, dragging }"
-      @contextlost="ready = false"
-      @contextrestored="resize"
+      @contextlost="loseContext"
+      @contextrestored="initialize"
       @pointerdown="start"
       @pointermove="drag"
       @lostpointercapture="dragging = false"
