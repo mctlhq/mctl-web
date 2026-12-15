@@ -13,21 +13,21 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   app: {
     head: {
-      title: 'MCTL — A platform for AI apps',
+      title: 'MCTL — AI & MCP Apps for Claude and ChatGPT',
       htmlAttrs: { lang: 'en' },
       meta: [
         { name: 'robots', content: 'max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
-        { name: 'description', content: 'Use ready-made apps for AI assistants like Claude and ChatGPT.' },
+        { name: 'description', content: 'Official MCTL hub: connect Telegram, Alice smart home, Job Feed, and Academy to Claude or ChatGPT via MCP, or run apps on MCTL Kubernetes.' },
         { property: 'og:type', content: 'website' },
-        { property: 'og:title', content: 'MCTL — A platform for AI apps' },
-        { property: 'og:description', content: 'Use ready-made apps for AI assistants like Claude and ChatGPT.' },
+        { property: 'og:title', content: 'MCTL — AI & MCP Apps for Claude and ChatGPT' },
+        { property: 'og:description', content: 'Official MCTL hub: connect Telegram, Alice smart home, Job Feed, and Academy to Claude or ChatGPT via MCP, or run apps on MCTL Kubernetes.' },
         { property: 'og:image', content: 'https://mctl.ai/img/og-image.png?v=2' },
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },
         { property: 'og:image:type', content: 'image/png' },
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:title', content: 'MCTL — A platform for AI apps' },
-        { name: 'twitter:description', content: 'Use ready-made apps for AI assistants like Claude and ChatGPT.' },
+        { name: 'twitter:title', content: 'MCTL — AI & MCP Apps for Claude and ChatGPT' },
+        { name: 'twitter:description', content: 'Official MCTL hub: connect Telegram, Alice smart home, Job Feed, and Academy to Claude or ChatGPT via MCP, or run apps on MCTL Kubernetes.' },
         { name: 'twitter:image', content: 'https://mctl.ai/img/og-image.png?v=2' },
       ],
       link: [

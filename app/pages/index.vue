@@ -1,7 +1,7 @@
 <script setup lang="ts">
-const title = 'AI apps for life and work · MCTL'
+const title = 'MCTL — AI & MCP Apps for Claude and ChatGPT'
 const description =
-  'Catch up on Telegram, control your smart home, browse sample IT jobs or study for an AI exam.'
+  'Official MCTL hub: connect Telegram, Alice smart home, Job Feed, and Academy to Claude or ChatGPT via MCP, or run apps on MCTL Kubernetes.'
 useSeoMeta({
   title,
   ogTitle: title,

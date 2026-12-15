@@ -1,7 +1,7 @@
 <script setup lang="ts">
-const title = 'Platform for developers · MCTL'
+const title = 'MCTL Platform — Run Apps on Kubernetes'
 const description =
-  'Run a GitHub project on the MCTL platform. Learn how to request access and verify a deployment.'
+  'Deploy a GitHub repository to your team Kubernetes workspace on the MCTL platform. Request access by invitation and follow rollouts.'
 useSeoMeta({
   title,
   ogTitle: title,
