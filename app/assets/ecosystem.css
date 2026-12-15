@@ -21,17 +21,6 @@
   --amber: #b55a10;
   --green: #087862;
   --shadow: #40312009;
-  --tileTop: #fff;
-  --tileBase: #fbfaf6;
-  --rim1: #ece8e2;
-  --rim2: #dbd7d1;
-  --rim3: #e8e6e1;
-  --mesh: #dcdad5;
-  --rail: #acaba5;
-  --outline: #c1bcb5;
-  --wire: #e16a47;
-  --gleam: 1;
-  --depth: #3825113a;
   scrollbar-gutter: stable;
   scroll-padding-top: 6.5rem;
 }
@@ -52,17 +41,6 @@ html[data-theme='dark'] {
   --amber: #ffad5e;
   --green: #5cd3b4;
   --shadow: #0002;
-  --tileTop: #373c42;
-  --tileBase: #24282f;
-  --rim1: #22252b;
-  --rim2: #111317;
-  --rim3: #191c20;
-  --mesh: #383c40;
-  --rail: #767980;
-  --outline: #50555c;
-  --wire: #ff8260;
-  --gleam: 0.07;
-  --depth: #000b;
 }
 * {
   box-sizing: border-box;
@@ -185,8 +163,7 @@ h3 {
 [data-theme='dark'] .brand span {
   color: #e25a3c;
 }
-.ico,
-.diagram svg {
+.ico {
   display: block;
   flex: none;
 }
@@ -409,7 +386,7 @@ kbd {
 }
 .app-hero {
   display: grid;
-  grid-template-columns: 51% 49%;
+  grid-template-columns: 45% 55%;
   align-items: center;
   padding: 2.1rem 0 1.75rem;
 }
@@ -426,19 +403,24 @@ kbd {
   max-width: 56ch;
 }
 .app-hero .lead {
-  max-width: 43ch;
+  max-width: 40ch;
 }
-.diagram {
-  width: 106%;
-  margin-left: -1%;
-  pointer-events: none;
+.up-next {
+  margin-top: 1.35rem;
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-size: .95rem;
 }
-.diagram svg:not(.ico) {
-  width: 100%;
+.up-next svg {
+  color: var(--accent);
 }
-.shade {
-  fill: var(--depth);
-  stroke: none;
+.up-next span {
+  font-weight: 620;
+  color: var(--ink);
+  padding-right: .65rem;
+  border-right: 1px solid var(--edge);
+  line-height: 1;
 }
 .tg {
   --hue: var(--blue);
@@ -451,9 +433,6 @@ kbd {
 }
 .academy {
   --hue: var(--green);
-}
-.node {
-  color: var(--hue);
 }
 .glyph {
   width: 3.25rem;
@@ -742,10 +721,6 @@ dialog p {
     max-width: 43ch;
     margin-top: 1.1rem;
   }
-  .diagram {
-    width: min(100%, 25rem);
-    margin: 0.8rem auto 0;
-  }
   .developer {
     align-items: start;
     flex-direction: column;
@@ -801,9 +776,6 @@ dialog p {
   #explain {
     font-size: 0.875rem;
     gap: 0.35rem;
-  }
-  .diagram {
-    width: min(95%, 20rem);
   }
   .bar {
     height: 4.15rem;
@@ -1347,10 +1319,6 @@ body::before {
 @media (min-width: 961px) and (max-height: 1117px) {
   .apps-home .app-hero {
     padding: 1rem 0 0.65rem;
-  }
-  .apps-home .diagram {
-    width: 92%;
-    margin-left: 0;
   }
   .apps-home .cards {
     margin-top: 0.7rem;

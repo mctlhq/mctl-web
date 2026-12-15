@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { homeApps, type AppId } from '~/lib/homeApps'
+
+const highlighted = ref<AppId>()
 const title = 'MCTL — AI & MCP Apps for Claude and ChatGPT'
 const description =
   'Official MCTL hub: connect Telegram, Alice smart home, Job Feed, and Academy to Claude or ChatGPT via MCP, or run apps on MCTL Kubernetes.'
@@ -59,12 +62,28 @@ onMounted(() => {
       />
       <section class="app-hero">
         <div>
-          <h1>AI apps for <br >life and work<span class="period">.</span></h1>
+          <h1>Connect your <br >world to AI<span class="period">.</span></h1>
           <p class="lead">
-            Catch up on Telegram, control your smart home, browse sample IT jobs or study for an AI exam.
+            Catch up on Telegram, control your smart home, browse sample IT jobs or prepare for an AI exam.
+          </p>
+          <p class="up-next">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M5 7h14l1 12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2ZM8 10V6a4 4 0 1 1 8 0v4" />
+            </svg>
+            <span>Up next</span> Food delivery with Glovo
           </p>
         </div>
-        <EcosystemDiagram />
+        <EcosystemDiagram :highlighted="highlighted" />
       </section>
       <section id="apps" class="collection" aria-labelledby="directory-title">
         <div class="row-title">
@@ -88,13 +107,23 @@ onMounted(() => {
           </button>
         </div>
         <div class="cards">
-          <a class="appcard" href="https://tg.mctl.ai/"
-            ><div class="art">
-              <span class="glyph tg"
-                ><svg
+          <a
+            v-for="app in homeApps"
+            :key="app.id"
+            class="appcard"
+            :href="app.href"
+            @mouseenter="highlighted = app.id"
+            @mouseleave="highlighted = undefined"
+            @focus="highlighted = app.id"
+            @blur="highlighted = undefined"
+          >
+            <div class="art">
+              <span class="glyph" :class="app.id">
+                <svg
                   width="28"
                   height="28"
-                  class="ico i-tg"
+                  class="ico"
+                  :class="'i-' + app.id"
                   viewBox="0 0 24 24"
                   fill="none"
                   aria-hidden="true"
@@ -104,80 +133,28 @@ onMounted(() => {
                   stroke-linecap="round"
                 >
                   <path
+                    v-if="app.id === 'tg'"
                     d="M21.8 3.2c-.4-.3-1-.2-1.8.1L2.9 10.1c-1.3.5-1.2 1.3-.2 1.6l4.5 1.4 10.6-6.6c.5-.3.9-.1.5.3l-8.6 7.8-.3 4.5c.5 0 .7-.2 1-.5l2.2-2.2 4.5 3.3c.9.6 1.6.3 1.8-.9l3.2-14.2q.2-1-.3-1.4Z"
                     stroke="none"
                     fill="currentColor"
-                  /></svg></span
-              >
+                  />
+                  <path
+                    v-else-if="app.id === 'alice'"
+                    d="M2 10v4m5-8v12m5-15v18m5-15v12m5-8v4"
+                    stroke-width="2.6"
+                  />
+                  <g v-else-if="app.id === 'gm'">
+                    <rect x="2" y="6.8" width="20" height="14.2" rx="2.8" />
+                    <path d="M8 6.8V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1.8M2 11q10 5 20 0m-10 1.5v3" />
+                  </g>
+                  <path v-else d="m1 9 11-5 11 5-11 5ZM5.5 11.3V17q6.5 5 13 0v-5.7M22.6 9v7" />
+                </svg>
+              </span>
             </div>
-            <h3>Telegram</h3>
-            <p>Search your chats, catch up on a thread or draft a reply.</p>
-            <span class="go">Connect Telegram</span></a
-          ><a class="appcard" href="https://alice.mctl.ai/en/"
-            ><div class="art">
-              <span class="glyph alice"
-                ><svg
-                  width="28"
-                  height="28"
-                  class="ico i-alice"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden="true"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                >
-                  <path d="M2 10v4m5-8v12m5-15v18m5-15v12m5-8v4" stroke-width="2.6" /></svg></span
-              >
-            </div>
-            <h3>Alice</h3>
-            <p>Control your Yandex Station and run smart home routines.</p>
-            <span class="go">Set up Alice</span></a
-          ><a class="appcard" href="https://jf.mctl.ai/"
-            ><div class="art">
-              <span class="glyph gm"
-                ><svg
-                  width="28"
-                  height="28"
-                  class="ico i-gm"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden="true"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                >
-                  <rect x="2" y="6.8" width="20" height="14.2" rx="2.8" />
-                  <path d="M8 6.8V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1.8M2 11q10 5 20 0m-10 1.5v3" /></svg></span
-              >
-            </div>
-            <h3>Job Feed</h3>
-            <p>Compare IT jobs with your skills and location preferences.</p>
-            <span class="go">Browse jobs</span></a
-          ><a class="appcard" href="https://academy.mctl.ai/"
-            ><div class="art">
-              <span class="glyph academy"
-                ><svg
-                  width="28"
-                  height="28"
-                  class="ico i-academy"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden="true"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                >
-                  <path d="m1 9 11-5 11 5-11 5ZM5.5 11.3V17q6.5 5 13 0v-5.7M22.6 9v7" /></svg
-              ></span>
-            </div>
-            <h3>Academy</h3>
-            <p>Practice for AI certifications with questions that cite their sources.</p>
-            <span class="go">Start practicing</span></a
-          >
+            <h3>{{ app.name }}</h3>
+            <p>{{ app.description }}</p>
+            <span class="go">{{ app.action }}</span>
+          </a>
         </div>
       </section>
       <section class="developer">
