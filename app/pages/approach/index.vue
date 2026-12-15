@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { mountReleaseDemo } from '~/utils/releaseDemo'
 
-const title = 'From prompt to release · MCTL'
+const title = 'MCTL Approach — From Prompt to Release'
 const description =
   'Run a local demo, watch an AI agent call MCTL tools and review a simulated release. No live services are changed.'
 
