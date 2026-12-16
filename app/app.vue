@@ -27,3 +27,4 @@ useHead({
 @use "~/assets/scss/base.scss";
 </style>
 <style src="~/assets/ecosystem.css"></style>
+<style src="~/assets/day.css"></style>

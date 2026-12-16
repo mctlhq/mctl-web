@@ -1,7 +1,7 @@
 {
   "name": "MCTL",
   "home": "https://mctl.ai/",
-  "docs": "https://docs.mctl.ai/",
+  "docs": "https://mctl.ai/#apps",
   "index": "https://mctl.ai/llms.txt",
   "connections": [
     {
@@ -46,14 +46,6 @@
       "endpoint": "https://academy.mctl.ai/mcp/me",
       "access": "Personal data. Requires sign-in and consent.",
       "guide": "https://academy.mctl.ai/"
-    },
-    {
-      "service": "platform",
-      "name": "MCTL Platform",
-      "task": "Check a workspace, inspect builds or manage services.",
-      "endpoint": "https://api.mctl.ai/mcp",
-      "access": "Invitation and MCTL sign-in required. Workspace permissions apply. Changes can affect live services.",
-      "guide": "https://docs.mctl.ai/mcp/connecting"
     }
   ]
 }

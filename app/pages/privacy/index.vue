@@ -97,7 +97,7 @@ useHead({
         </p>
         <p>
           Signing in does not grant access to your code. Deploying from GitHub requires a separate step to
-          <a href="https://docs.mctl.ai/guides/deploy-first-app">authorize repository access</a>.
+          authorize repository access.
         </p>
 
         <h3>2.2 Platform Activity</h3>

@@ -1,6 +1,6 @@
 # MCTL — AI apps for life and work
 
-> Catch up on Telegram, control your smart home, browse sample IT jobs or study for an AI exam. MCTL runs these apps on its own Kubernetes platform.
+> Catch up on Telegram, control your smart home, browse sample IT jobs or study for an AI exam.
 
 ## Apps
 
@@ -9,11 +9,9 @@
 - [MCTL Academy](https://academy.mctl.ai/practice) — AI course practice.
 - [Job Feed](https://jf.mctl.ai/) — explore a sample of getmatch listings.
 
-## Key Resources
+## Connect an app
 
-- [Interactive agent walkthrough](https://mctl.ai/approach/) uses sample data. Its approval and deployment are simulated.
-- [Connection directory](https://mctl.ai/agents.json) lists the endpoint, access requirements and guide for each app.
+- [Choose an app and review access](https://mctl.ai/#apps)
+- [Public MCP directory](https://mctl.ai/agents.json)
 - [Contact MCTL](https://mctl.ai/contact/)
-- [Documentation](https://docs.mctl.ai/): Getting started, guides, and tool catalog.
-- [MCP Connecting Guide](https://docs.mctl.ai/mcp/connecting): Step-by-step assistant setup.
-- [GitHub Organization](https://github.com/mctlhq): Open-source repositories and ecosystem.
+- [Privacy](https://mctl.ai/privacy/)

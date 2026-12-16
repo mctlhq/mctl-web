@@ -1,12 +1,29 @@
+import catalog from './public/agents.json'
+import { stories } from './app/lib/day/stories'
 import svgLoader from 'vite-svg-loader';
+
+// Existing setup links now point to the corresponding row on the homepage.
+const setupLinks = Object.fromEntries([
+  ['/connect', { redirect: '/#apps' }],
+  ...stories.map(({ id }) => [`/connect/${id}`, { redirect: `/#connect-${id}` }]),
+])
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   ssr: true,
+  appConfig: { catalog },
+  // The internal platform and its release walkthrough have no public routes.
+  hooks: {
+    'pages:extend'(pages) {
+      for (const page of [...pages]) {
+        if (['/platform', '/approach'].includes(page.path)) pages.splice(pages.indexOf(page), 1)
+      }
+    },
+  },
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/privacy', '/contact', '/approach', '/platform'],
+      routes: ['/', '/privacy', '/contact', ...Object.keys(setupLinks)],
     },
   },
   compatibilityDate: '2025-07-15',
@@ -17,17 +34,17 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'en' },
       meta: [
         { name: 'robots', content: 'max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
-        { name: 'description', content: 'Official MCTL hub: connect Telegram, Alice smart home, Job Feed, and Academy to Claude or ChatGPT via MCP, or run apps on MCTL Kubernetes.' },
+        { name: 'description', content: 'Connect Telegram, Alice smart home, Job Feed and Academy to your AI assistant through MCP. Explore a day with Claude or ChatGPT.' },
         { property: 'og:type', content: 'website' },
         { property: 'og:title', content: 'MCTL — AI & MCP Apps for Claude and ChatGPT' },
-        { property: 'og:description', content: 'Official MCTL hub: connect Telegram, Alice smart home, Job Feed, and Academy to Claude or ChatGPT via MCP, or run apps on MCTL Kubernetes.' },
+        { property: 'og:description', content: 'Connect Telegram, Alice smart home, Job Feed and Academy to your AI assistant through MCP. Explore a day with Claude or ChatGPT.' },
         { property: 'og:image', content: 'https://mctl.ai/img/og-image.png?v=2' },
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },
         { property: 'og:image:type', content: 'image/png' },
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:title', content: 'MCTL — AI & MCP Apps for Claude and ChatGPT' },
-        { name: 'twitter:description', content: 'Official MCTL hub: connect Telegram, Alice smart home, Job Feed, and Academy to Claude or ChatGPT via MCP, or run apps on MCTL Kubernetes.' },
+        { name: 'twitter:description', content: 'Connect Telegram, Alice smart home, Job Feed and Academy to your AI assistant through MCP. Explore a day with Claude or ChatGPT.' },
         { name: 'twitter:image', content: 'https://mctl.ai/img/og-image.png?v=2' },
       ],
       link: [
@@ -37,13 +54,13 @@ export default defineNuxtConfig({
         { rel:'preload', href:'/fonts/syne-latin-wght-normal.woff2', as:'font',type:'font/woff2',crossorigin:'anonymous' },
         { rel:'alternate',href:'/agents.json',type:'application/json',title:'MCTL connections and access' },
         { rel:'alternate',href:'/llms.txt',type:'text/plain',title:'MCTL site index' },
-        { rel:'help',href:'https://docs.mctl.ai/' },
+        { rel:'help',href:'/#apps' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         { rel: 'preconnect', href: 'https://ui.mctl.ai' },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap',
+          href: 'https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap',
         },
         // Pinned: the unversioned URL is a moving target, so a design-system
         // release could restyle the site without a change here. Bump on purpose,
@@ -80,12 +97,8 @@ export default defineNuxtConfig({
                   'https://github.com/mctlhq',
                   'https://alice.mctl.ai',
                   'https://tg.mctl.ai',
-                  'https://docs.mctl.ai',
                   'https://academy.mctl.ai',
                   'https://jf.mctl.ai',
-                  'https://gm.mctl.ai',
-                  'https://seerrsense.mctl.ai',
-                  'https://coolify.mctl.ai',
                 ],
               },
               {
@@ -95,19 +108,6 @@ export default defineNuxtConfig({
                 name: 'MCTL',
                 alternateName: ['mctl', 'MCTL Platform'],
                 publisher: { '@id': 'https://mctl.ai/#organization' },
-              },
-              {
-                '@type': 'SoftwareApplication',
-                '@id': 'https://mctl.ai/#software',
-                name: 'MCTL',
-                alternateName: ['mctl', 'MCTL Platform'],
-                url: 'https://mctl.ai',
-                applicationCategory: 'DeveloperApplication',
-                operatingSystem: 'Web, Kubernetes',
-                description:
-                  'The Kubernetes platform that runs MCTL apps, with ArgoCD GitOps delivery, Vault secrets and tenant isolation.',
-                publisher: { '@id': 'https://mctl.ai/#organization' },
-                sameAs: ['https://docs.mctl.ai', 'https://github.com/mctlhq'],
               },
             ],
           }),
@@ -135,6 +135,7 @@ export default defineNuxtConfig({
     },
   },
   routeRules: {
+    ...setupLinks,
     '/api/**': { prerender: false },
     '/docs': { redirect: { to: 'https://docs.mctl.ai/', statusCode: 301 } },
     '/docs/**': { redirect: { to: 'https://docs.mctl.ai/', statusCode: 301 } },
