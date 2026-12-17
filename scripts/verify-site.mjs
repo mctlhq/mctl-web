@@ -23,8 +23,8 @@ function byId(root, tag, id) {
   return matches[0]
 }
 const document = parse(home)
-for (const path of ['', 'privacy/', 'contact/']) {
-  const page = parse(read(path + 'index.html'), { scriptingEnabled: false })
+function verifyPage(path, scriptingEnabled) {
+  const page = parse(read(path + 'index.html'), { scriptingEnabled })
   assert.equal(elements(page, "base").length, 0, "Unexpected base URL")
   const tags = elements(page, 'meta').map(node => {
     assert.equal(node.parentNode.tagName, 'head', 'Unexpected metadata outside the head')
@@ -61,6 +61,18 @@ for (const path of ['', 'privacy/', 'contact/']) {
   assert.equal(meta('og:image:width'), '1200')
   assert.equal(meta('og:image:height'), '630')
   assert.equal(meta('og:image:type'), 'image/jpeg')
+  if (path === 'privacy/') {
+    assert.deepEqual(elements(page, 'h1').map(node => node.childNodes[0]?.value), ['Privacy Policy'])
+    assert.deepEqual(elements(page, 'h2').map(node => attrs(node).id), [
+      'overview', 'data-we-collect', 'how-we-use-your-data', 'data-retention', 'third-party-services',
+      'security', 'your-rights', 'contact', 'changes-to-this-policy',
+    ])
+    assert.ok(elements(page, 'a').some(node => attrs(node).href === 'mailto:privacy@mctl.ai'))
+  }
+}
+for (const path of ['', 'privacy/', 'contact/']) {
+  verifyPage(path, true)
+  verifyPage(path, false)
 }
 const jpeg = readFileSync('.output/public/img/mctl-room-v2.jpg')
 // Pin the reviewed card, including the compressed scan past its dimensions.
@@ -88,9 +100,9 @@ for (const id of ids) {
   assert.ok(dialog.parentNode === portal, id + ' needs a dialog in the portal')
   const setup = byId(document, 'div', 'connect-' + id)
   assert.equal(setup.parentNode.tagName, 'details')
-  const redirects = elements(parse(read('connect/' + id + '/index.html'), { scriptingEnabled: false }), 'meta').map(attrs)
-    .filter(tag => tag['http-equiv']?.toLowerCase() === 'refresh')
-  assert.deepEqual(redirects.map(tag => tag.content), ['0; url=/#connect-' + id], id)
+  // Nitro generates a single refresh. No base, script or noscript may override its destination.
+  assert.equal(read('connect/' + id + '/index.html').trim(),
+    '<!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=/#connect-' + id + '"></head></html>')
   // A service homepage is not a setup guide. Keep support in the site footer.
   const { guide, testPrompt, endpoint } = connections.find(item => item.service === id)
   assert.deepEqual(elements(setup, 'q').map(node => node.childNodes[0]?.value), [testPrompt])
