@@ -12,9 +12,14 @@ const props = defineProps<{
   selected: number
   paused: boolean
   still: boolean
+  discovered: boolean
   scrub?: number
 }>()
-const emit = defineEmits<{ choose: [index: number]; orbit: [active: boolean] }>()
+const emit = defineEmits<{
+  choose: [index: number]
+  orbit: [active: boolean]
+  inspect: [active: boolean]
+}>()
 const canvas = useTemplateRef<HTMLCanvasElement>('viewport')
 const markers = useTemplateRef<HTMLButtonElement[]>('pins')
 const compact = useMediaQuery('(max-width: 600px), (max-aspect-ratio: 9/10)')
@@ -24,6 +29,23 @@ const visible = ref(false)
 const ready = ref(false)
 const pinsReady = ref(false)
 const failed = ref(false)
+const overview = computed(() => props.selected < 0 && (failed.value || pinsReady.value))
+const hovered = ref(-1)
+const focused = ref(-1)
+const inspected = computed(() => focused.value >= 0 ? focused.value : hovered.value)
+const introduced = ref(false)
+
+// Start the sequence only after projection. Keep the class through subsequent
+// camera flights so returning to the overview never restarts the animation.
+watchEffect(() => {
+  if (overview.value && visible.value && visibility.value === 'visible' && !props.paused)
+    introduced.value = true
+})
+watch(() => inspected.value >= 0, (active) => emit('inspect', active))
+watch(() => props.selected, () => {
+  hovered.value = focused.value = -1
+})
+
 let world: ReturnType<typeof studio> | undefined
 let drag: { x: number; y: number; id: number; moved: boolean } | undefined
 let raf = 0,
@@ -82,6 +104,13 @@ function lost() {
   stop()
   world?.dispose()
   world = undefined
+  if (drag) {
+    drag = undefined
+    dx = dy = 0
+    emit('orbit', false)
+  }
+  for (const button of markers.value ?? []) button.style.removeProperty('transform')
+  pinsReady.value = false
   ready.value = false
   failed.value = true
 }
@@ -113,6 +142,7 @@ function pick(e: PointerEvent) {
 }
 function start(e: PointerEvent) {
   if (!e.isPrimary || e.button !== 0 || !world) return
+  hovered.value = -1
   canvas.value!.setPointerCapture(e.pointerId)
   drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false }
   emit('orbit', true)
@@ -126,7 +156,7 @@ function move(e: PointerEvent) {
     dx = -Math.tanh(x / Math.min(270, canvas.value!.clientWidth * 0.28)) * 0.58
     dy = Math.tanh(y / 170) * 0.34
     paint()
-  } else if (e.pointerType === 'mouse') canvas.value!.style.cursor = pick(e) === -1 ? 'grab' : 'pointer'
+  } else if (e.pointerType !== 'touch' && !drag) hovered.value = pick(e)
 }
 function end(e: PointerEvent) {
   if (!drag || e.pointerId !== drag.id) return
@@ -162,24 +192,34 @@ onBeforeUnmount(() => {
     <canvas
       ref="viewport"
       aria-hidden="true"
+      :class="{ actionable: hovered >= 0 }"
       @pointerdown="start"
       @pointermove="move"
+      @pointerleave="hovered = -1"
       @pointerup="end"
+      @pointercancel="end"
       @lostpointercapture="end"
       @webglcontextlost.prevent="lost"
       @webglcontextrestored="mount"
     />
-    <div class="anchors" :inert="selected >= 0 || !ready || !pinsReady">
+    <div class="anchors" :class="{ introduce: introduced && !discovered }" :inert="!overview">
       <button
         v-for="(s, i) in roomStories"
         :key="s.id"
         ref="pins"
         type="button"
         class="room-hotspot"
+        :class="{ inspected: inspected === i }"
+        :style="{ '--order': i }"
         :data-service="s.id"
         :aria-label="'Explore ' + s.name + ('status' in s ? ', ' + s.status : '')"
+        @pointerenter="hovered = $event.pointerType === 'touch' ? -1 : i"
+        @pointerleave="hovered = -1"
+        @focus="focused = i"
+        @blur="focused = -1"
         @click="emit('choose', i)"
       >
+        <span v-if="failed" class="poster-target" aria-hidden="true" />
         <span class="marker"
           ><ServiceMark :service="s.id" /><span>{{ s.name }}</span></span
         >
@@ -203,9 +243,12 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
 }
-.room img {
+.room img,
+.failed .anchors {
   width: min(57.9cqw, 114cqh);
   height: auto;
+  aspect-ratio: 1600 / 1360;
+  inset: auto;
   top: 53.5%;
   left: 69%;
   transform: translate(-50%, -57.5%);
@@ -221,6 +264,9 @@ onBeforeUnmount(() => {
   cursor: grab;
   touch-action: pan-y;
   opacity: 0;
+}
+.room canvas.actionable {
+  cursor: pointer;
 }
 .room canvas:active {
   cursor: grabbing !important;
@@ -245,25 +291,34 @@ onBeforeUnmount(() => {
   opacity: 0;
   pointer-events: none;
 }
-.ready .anchors:not([inert]) {
+.anchors:not([inert]) {
   opacity: 1;
 }
+/* The static poster and its fallback hit targets share the same crop. */
+.failed [data-service='telegram'] { left: 28.4%; top: 61.5% }
+.failed [data-service='job-feed'] { left: 41%; top: 49.5% }
+.failed [data-service='academy'] { left: 51.5%; top: 72% }
+.failed [data-service='alice'] { left: 75%; top: 62% }
+.failed [data-service='glovo'] { left: 35.5%; top: 77% }
 .room-hotspot {
+  --shift: 0px;
+  --rise: calc(18px + clamp(41px, 6vh, 75px));
   position: absolute;
   left: 0;
   top: 0;
   width: 44px;
   height: 44px;
-  margin-left: -22px;
-  margin-top: calc(-1 * clamp(41px, 6vh, 75px) - 44px);
+  margin-left: calc(var(--shift) - 22px);
+  margin-top: calc(-22px - var(--rise));
+  border-radius: 50%;
   color: white;
 }
 .marker {
   display: flex;
   position: absolute;
-  bottom: 0;
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   border: 1px solid #ffffff54;
   background: #101421ed;
   border-radius: 40px;
@@ -284,30 +339,53 @@ onBeforeUnmount(() => {
 .anchors:not([inert]) .marker {
   pointer-events: auto;
 }
-.marker::before,
-.marker::after {
+.room-hotspot::before,
+.room-hotspot::after {
   content: '';
   position: absolute;
-  top: 100%;
-  left: 50%;
-  height: clamp(41px, 6vh, 75px);
-  width: 1px;
-  background: linear-gradient(#ffffffa1, #fffffff0);
+  pointer-events: none;
 }
-.marker::after {
-  top: calc(100% + clamp(41px, 6vh, 75px));
+.room-hotspot::before {
+  top: 50%;
+  left: 50%;
+  height: hypot(var(--shift), var(--rise));
+  width: 1px;
+  transform-origin: top left;
+  transform: rotate(atan2(var(--shift), var(--rise)));
+  background: linear-gradient(#ffffff67, #ffffffde);
+}
+.room-hotspot::after,
+.poster-target {
+  position: absolute;
+  top: calc(50% + var(--rise));
+  left: calc(50% - var(--shift));
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.poster-target {
+  width: max(40px, 10%);
+  height: 40px;
+}
+.room-hotspot::after {
   width: 5px;
   height: 5px;
-  border-radius: 50%;
   background: white;
-  transform: translate(-2px, -3px);
   box-shadow: 0 0 0 4px #fff2;
 }
-.room-hotspot:focus-visible .marker,
-.marker:hover {
-  background: #fff;
-  color: #080e17;
-  border-color: white;
+.room-hotspot.inspected {
+  z-index: 1;
+}
+.inspected .marker {
+  background: #101421;
+  border-color: var(--app-color);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--app-color) 35%, transparent);
+}
+.inspected::before {
+  background: var(--app-color);
+}
+.inspected::after {
+  background: var(--app-color);
+  box-shadow: 0 0 0 5px #fff3, 0 0 16px 6px var(--app-color);
 }
 @media (prefers-reduced-motion: no-preference) {
   .room::after {
@@ -316,13 +394,25 @@ onBeforeUnmount(() => {
   .anchors {
     transition: opacity 0.15s;
   }
-  .ready .anchors:not([inert]) {
+  .anchors:not([inert]) {
     transition: opacity 0.28s;
   }
   .marker {
     transition:
       background 0.2s,
-      color 0.2s;
+      box-shadow 0.2s,
+      border-color 0.2s;
+  }
+  .introduce .room-hotspot::after {
+    animation: room-cue 1.25s ease-in-out calc(0.4s + var(--order) * 0.72s);
+  }
+  @keyframes room-cue {
+    45% {
+      background: var(--app-color);
+      box-shadow:
+        0 0 0 9px color-mix(in srgb, var(--app-color) 24%, transparent),
+        0 0 22px 8px var(--app-color);
+    }
   }
 }
 @media (max-width: 600px), (max-aspect-ratio: 9/10) {
@@ -333,7 +423,8 @@ onBeforeUnmount(() => {
     align-self: stretch;
     mask-image: linear-gradient(black 93%, transparent);
   }
-  .room img {
+  .room img,
+  .failed .anchors {
     width: min(100cqw, 115cqh);
     top: 50%;
     transform: translate(-50%, -50%);
@@ -345,7 +436,7 @@ onBeforeUnmount(() => {
 }
 @media (max-width: 1140px), (max-aspect-ratio: 9/10), (max-height: 620px) {
   .room-hotspot {
-    margin-top: -76px;
+    --rise: 50px;
   }
   .marker {
     height: 36px;
@@ -357,11 +448,36 @@ onBeforeUnmount(() => {
   .marker span {
     display: none;
   }
-  .marker::before {
-    height: 32px;
+  .inspected .marker span {
+    display: block;
+    position: absolute;
+    left: calc(100% + 6px);
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #101421;
+    pointer-events: none;
   }
-  .marker::after {
-    top: calc(100% + 32px);
+  [data-service='alice'] .marker span {
+    left: auto;
+    right: calc(100% + 6px);
+  }
+}
+/* Fan out the five pins on phones without shifting their object anchors. */
+@container (max-height: 360px) or (max-width: 480px) {
+  .room-hotspot {
+    --spread: clamp(16px, 82px - 19cqh, 50px);
+    --rise: clamp(30px, 20cqh, 50px);
+  }
+  [data-service='telegram'] { --shift: calc(-1 * var(--spread)) }
+  [data-service='job-feed'] {
+    --shift: calc(-0.23 * var(--spread));
+    --rise: clamp(21px, 41cqh - 28px, 57px);
+  }
+  [data-service='academy'] { --shift: calc(0.37 * var(--spread)) }
+  [data-service='alice'] { --shift: calc(0.88 * var(--spread)) }
+  [data-service='glovo'] {
+    --shift: calc(-0.95 * var(--spread));
+    --rise: clamp(-38px, 29px - 32cqh, -8px);
   }
 }
 </style>

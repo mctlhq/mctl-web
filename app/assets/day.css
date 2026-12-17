@@ -122,7 +122,7 @@ body .app {
   padding-top: 86px;
 }
 .day-layout :is(a, button),
-.moment {
+.intro-copy > :is(h1, p, .example, .answer) {
   pointer-events: auto;
 }
 .moment {
@@ -167,13 +167,16 @@ body .app {
   display: flex;
   align-items: flex-start;
   gap: 0.7em;
+  padding-left: .95em;
+  border-left: 2px solid color-mix(in srgb, var(--app-color) 66%, transparent);
+  color: #e6e8ef;
 }
 .reply svg {
   flex-shrink: 0;
   margin-top: 0.18em;
   width: 1.1em;
   height: 1.1em;
-  color: var(--ivory);
+  color: var(--app-color);
 }
 .try-link {
   background: var(--ivory);
@@ -199,6 +202,10 @@ body .app {
   min-height: 51px;
   margin-bottom: 12px;
 }
+/* The seek rail extends 12px above the line on short screens. */
+.track-head button {
+  z-index: 2;
+}
 .track-head > span,
 .small-label,
 .clock {
@@ -211,6 +218,9 @@ body .app {
 }
 .track-head > span {
   margin-right: auto;
+}
+.track-head .tap-help {
+  display: none;
 }
 .motion-key {
   border-radius: 40px;
@@ -242,7 +252,7 @@ body .app {
 .scrub-dot {
   position: absolute;
   top: 50%;
-  background: var(--ember);
+  background: var(--app-color, var(--ember));
   pointer-events: none;
 }
 .day-progress {
@@ -250,23 +260,23 @@ body .app {
   height: 2px;
   margin-top: -1px;
   transform-origin: left;
-  animation: read-story 6.6s linear both paused;
+  animation: read-story 10s linear both paused;
 }
 .scrub-dot {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  margin: -4.5px 0 0 -1px;
-  box-shadow: 0 0 13px var(--ember);
+  margin: -4.5px 0 0 -4.5px;
+  box-shadow: 0 0 13px var(--app-color);
 }
 .playing .day-progress {
   animation-play-state: running;
 }
-.day-stage:has(.intro-copy :focus-visible, .hours :focus-visible, .room-hotspot:focus-visible) .day-progress {
+.day-stage:has(.intro-copy :focus-visible, .hours :focus-visible, .room-hotspot:focus-visible, .view-room:focus-visible) .day-progress {
   animation-play-state: paused;
 }
 @media (hover: hover) {
-  .day-stage:has(.try-link:hover, .room-hotspot:hover) .day-progress {
+  .day-stage:has(.intro-copy:hover, .hours:hover, .view-room:hover, .room-hotspot:hover) .day-progress {
     animation-play-state: paused;
   }
 }
@@ -287,7 +297,7 @@ body .app {
   position: relative;
   text-align: left;
   padding: 19px 0 0;
-  color: #b0b2b6;
+  color: #d6d8df;
   border-top: 1px solid #ffffff42;
 }
 .hours button::before {
@@ -300,34 +310,49 @@ body .app {
   border-radius: 50%;
   background: #8a8986;
 }
-.hours button[aria-pressed='true'],
 .hours button:hover {
   color: var(--ivory);
 }
-.hours button[aria-pressed='true']::before {
-  background: var(--ember);
-  box-shadow:
-    0 0 0 5px color-mix(in srgb, var(--ember) 14%, transparent),
-    0 0 20px var(--ember);
+.hours button[aria-pressed='true'] {
+  color: var(--app-color);
 }
-.hours button[aria-pressed='true'] .clock,
+.hours button[aria-pressed='true']::before {
+  background: var(--app-color);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--app-color) 14%, transparent),
+    0 0 20px var(--app-color);
+}
+.hours .clock {
+  display: block;
+  margin-top: 0.4em;
+  letter-spacing: 0.055em;
+  color: #abadb9;
+}
 .small-label {
   color: var(--ember);
 }
-.telegram.service-mark {
-  color: #70beff;
+.telegram.service-mark,
+[data-service='telegram'] {
+  --app-color: #70beff;
 }
-.alice.service-mark {
-  color: #ba9aff;
+.alice.service-mark,
+[data-service='alice'] {
+  --app-color: #ba9aff;
 }
-.job-feed.service-mark {
-  color: #ffb665;
+.job-feed.service-mark,
+[data-service='job-feed'] {
+  --app-color: #ffb665;
 }
-.academy.service-mark {
-  color: #77dabd;
+.academy.service-mark,
+[data-service='academy'] {
+  --app-color: #77dabd;
 }
-.glovo.service-mark {
-  color: #ffc04c;
+.glovo.service-mark,
+[data-service='glovo'] {
+  --app-color: #ffc04c;
+}
+.service-mark {
+  color: var(--app-color);
 }
 /* The widest/tallest story sizes each slot, even when a shorter story is visible. */
 .story-stack {
@@ -430,16 +455,13 @@ body .app {
   display: flex;
   align-items: center;
   gap: 0.45em;
-  font: 450 clamp(1.25rem, 1.85vw, 2rem) / 1.2 var(--story-font);
+  font: 500 clamp(1.13rem, 1.85vw, 2rem) / 1.2 var(--story-font);
   letter-spacing: -0.04em;
-  margin-top: 0.32em;
+  white-space: nowrap;
 }
 .hour-app svg {
   width: 0.85em;
   height: 0.85em;
-}
-.hours button:not([aria-pressed='true'], :hover) .service-mark {
-  opacity: 0.74;
 }
 .no-script {
   display: none;
@@ -531,9 +553,6 @@ body .app {
   }
   .day-head .connect-link {
     min-height: 40px;
-  }
-  .hours .hour-app svg {
-    display: none;
   }
   .apps-intro {
     flex-direction: column;
@@ -641,7 +660,8 @@ body .app {
   margin-bottom: clamp(20px, 3.4vh, 36px);
 }
 .introduction p {
-  width: min(100%, 22em);
+  width: min(100%, 18em);
+  text-wrap: balance;
   color: #c6c9d3;
   font-size: clamp(1.03rem, 1.38vw, 1.4rem);
   line-height: 1.5;
@@ -673,9 +693,6 @@ body .app {
 }
 .overview .hours button {
   color: var(--ivory);
-}
-.day-layout .introduction a {
-  pointer-events: auto;
 }
 @media (prefers-reduced-motion: no-preference) {
   .story-motion .introduction,
@@ -773,7 +790,7 @@ body .app {
   .introduction { padding-bottom: 0 }
   .moment h1 { font-size: clamp(1.55rem, min(9vw, 5dvh), 4rem); margin-block: .24em }
   .day-track { margin-top: 6px; padding-bottom: max(10px, env(safe-area-inset-bottom)) }
-  .day-track .hour-app { font-size: clamp(.71rem, 3.4vw, 1.25rem) }
+  .day-track .hour-app { font-size: clamp(.75rem, 3.48vw, 1.1rem) }
   .track-head { margin-bottom: 5px }
   .day-layout .try-link { min-height: 44px; margin-top: 10px }
 }
@@ -816,7 +833,13 @@ body .app {
     text-wrap: balance;
   }
   /* Include the sparkle in the first line without indenting every line below. */
-  .day-layout .reply { display: block; white-space: pre-line }
+  .day-layout .reply {
+    display: block;
+    white-space: pre-line;
+    border: 0;
+    padding: 0;
+    color: #d8dbe6;
+  }
   .day-layout .reply svg {
     display: inline-block;
     vertical-align: -0.17em;
@@ -824,6 +847,50 @@ body .app {
   }
   .day-layout .try-link { grid-area: 5 / 2; justify-self: center; margin-top: 0 }
   .day-layout .day-track { grid-area: 6 / 2 }
+  .day-track .hours button {
+    text-align: center;
+    padding-top: clamp(7px, 1.25dvh, 14px);
+  }
+  .hours button::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .day-track .hour-app {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .day-track .hour-app svg {
+    width: 1.27em;
+    height: 1.27em;
+  }
+  .hours .clock {
+    margin-top: .18em;
+    letter-spacing: .015em;
+    font-size: clamp(.625rem, 2.78vw, .75rem);
+  }
+  .day-track .scrub-dot {
+    transform: translateX(calc(45vw / var(--chapters)));
+  }
+  .day-track .tap-help {
+    display: inline;
+    margin-right: 0;
+    font: 450 clamp(.75rem, 3.25vw, .89rem) / 1.2 var(--day-body);
+    text-transform: none;
+    letter-spacing: -.02em;
+    color: #d2d5df;
+  }
+  .tap-help + .orbit-help { display: none }
+  .track-head { gap: clamp(6px, 2.5vw, 12px) }
+  .track-head > span:first-child { letter-spacing: .065em }
+  .motion-key { flex: none }
+}
+@media (max-width: 355px) {
+  .day-track .track-head:has(.tap-help) > span:first-child { display: none }
+  .day-track .track-head .tap-help { margin-right: auto }
+}
+@media (max-height: 670px) and (max-width: 600px) {
+  .day-track .hour-app { gap: 2px }
+  .day-track .hour-app svg { height: 1.08em; width: 1.08em }
 }
 
 /* Keep the timeline reachable on short landscape screens. */

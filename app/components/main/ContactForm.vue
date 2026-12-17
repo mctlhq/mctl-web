@@ -3,15 +3,21 @@ import { useForm } from 'vee-validate';
 import * as yup from 'yup';
 
 import type { ContactFormData } from '@/types';
+import { contactPrefix, type ContactTopic } from '~/lib/contactTopic';
 
+const props = defineProps<{ topic?: ContactTopic }>();
 const { t, locale } = useI18n();
 const runtimeConfig = useRuntimeConfig();
 
-const schema = yup.object({
+const prefix = computed(() => contactPrefix(props.topic));
+const schema = computed(() => yup.object({
   name: yup.string().required().max(50),
   email: yup.string().required().email(),
-  message: yup.string().required().max(500),
-});
+  // Validate the user's own text against the Worker's minimum before adding the topic.
+  message: yup.string().trim().required(t('validation.required'))
+    .min(10, 'Enter at least 10 characters.')
+    .max(500 - prefix.value.length, 'Use at most ${max} characters.'),
+}));
 
 const { defineField, errors, handleSubmit, resetForm } = useForm<ContactFormData>({ validationSchema: schema });
 
@@ -92,7 +98,7 @@ const onSubmit = handleSubmit(async (formData) => {
 
   try {
     const ok = await submitContactForm(
-      { ...formData, turnstile_token: turnstileToken.value },
+      { ...formData, message: prefix.value + formData.message, turnstile_token: turnstileToken.value },
       { failed: t('js.contact.send_failed'), network: t('js.contact.network_error') },
     );
     if (ok) {
@@ -122,33 +128,33 @@ const onSubmit = handleSubmit(async (formData) => {
     @submit="onSubmit"
   >
     <BaseFormField
+      id="user-name"
       v-model.trim="name"
       v-bind="nameProps"
       :label="t('contact.label.name')"
       :placeholder="t('contact.placeholder.name')"
       :error="errors.name"
-      id="user-name"
     />
 
     <BaseFormField
+      id="user-email"
       v-model.trim="email"
       v-bind="emailProps"
       :label="t('contact.label.email')"
       :placeholder="t('contact.placeholder.email')"
       :error="errors.email"
-      id="user-email"
     />
 
     <BaseFormField
+      id="user-message"
       :label="t('contact.label.message')"
       :error="errors.message"
-      id="user-message"
     >
       <BaseTextarea
+        id="user-message"
         v-model.trim="message"
         v-bind="messageProps"
-        :placeholder="t('contact.placeholder.message')"
-        id="user-message"
+        :placeholder="topic ? `How can we help with ${topic.name}?` : t('contact.placeholder.message')"
       />
     </BaseFormField>
 

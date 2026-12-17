@@ -11,6 +11,10 @@ const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
 const mounted = useMounted()
 const motion = computed(() => mounted.value && !reduced.value)
 const paused = ref(false)
+const inspecting = ref(false)
+const discovered = ref(false)
+const contactApp = useState<string | null>('day-contact-app', () => null)
+const hintKey = 'mctl.room.explored'
 const stage = useTemplateRef('stage')
 const visible = ref(false)
 const visibility = useDocumentVisibility()
@@ -24,14 +28,15 @@ const playing = computed(
     !setupOpen.value &&
     motion.value &&
     scrubbing.value === undefined &&
-    !orbiting.value,
+    !orbiting.value &&
+    !inspecting.value,
 )
 useIntersectionObserver(
   stage,
   ([entry]) => {
-    visible.value = (entry?.intersectionRatio ?? 0) >= 0.35
+    visible.value = (entry?.intersectionRatio ?? 0) >= 0.65
   },
-  { threshold: 0.35 },
+  { threshold: 0.65 },
 )
 const available = computed(() => 'link' in story.value)
 const connectHref = computed(() => (available.value ? '#connect-' + story.value.id : '#apps'))
@@ -43,19 +48,45 @@ function changeStory(i: number) {
   if (i >= 0) selected.value = i
   cycle.value++
 }
-function choose(i: number) {
+// A deliberate selection is sticky. Only the play button starts the tour again.
+function interact() {
   paused.value = true
+  if (discovered.value) return
+  discovered.value = true
+  try {
+    localStorage.setItem(hintKey, '1')
+  } catch {
+    // Keep the hint dismissed in memory when storage is unavailable.
+  }
+}
+function choose(i: number) {
+  interact()
+  contactApp.value = roomStories[i]?.id ?? null
   changeStory(i)
 }
-function tour() {
-  paused.value = false
-  changeStory(0)
+function orbit(active: boolean) {
+  orbiting.value = active
+  if (active) interact()
+}
+function togglePlayback() {
+  if (paused.value) {
+    contactApp.value = null
+    paused.value = false
+  } else {
+    interact()
+    if (!overview.value) contactApp.value = story.value.id
+  }
+}
+function expanded(id: string) {
+  interact()
+  contactApp.value = id
 }
 function advance() {
   if (playing.value)
     changeStory(overview.value ? 0 : selected.value === roomStories.length - 1 ? -1 : selected.value + 1)
 }
 function connect(event: MouseEvent) {
+  expanded(story.value.id)
   if (
     !available.value ||
     event.defaultPrevented ||
@@ -76,19 +107,27 @@ function seek(e: PointerEvent) {
   if (e.type === 'pointerdown' && e.button === 0 && e.isPrimary) rail.setPointerCapture(e.pointerId)
   if (!rail.hasPointerCapture(e.pointerId)) return
   const { left, width } = rail.getBoundingClientRect()
+  const first = rail.parentElement!.querySelector('button')!
+  // The desktop markers sit on the left edge. Phone labels sit at cell centres.
+  const offset = getComputedStyle(first).textAlign === 'center' ? 0.5 : 0
   const position = Math.max(
     0,
-    Math.min(roomStories.length - 1, ((e.clientX - left) * roomStories.length) / width),
+    Math.min(roomStories.length - 1, ((e.clientX - left) * roomStories.length) / width - offset),
   )
   scrubbing.value = position
-  paused.value = true
-  if (overview.value || Math.round(position) !== selected.value) changeStory(Math.round(position))
+  const next = Math.round(position)
+  if (e.type === 'pointerdown' || overview.value || next !== selected.value) choose(next)
 }
 function release() {
   scrubbing.value = undefined
   cycle.value++
 }
 onMounted(() => {
+  try {
+    discovered.value = localStorage.getItem(hintKey) === '1'
+  } catch {
+    // The room works without storage.
+  }
   if (route.hash === '#contact') void navigateTo('/contact/', { replace: true })
 })
 </script>
@@ -98,27 +137,32 @@ onMounted(() => {
     :class="{ 'story-motion': motion }"
     :style="{ '--scene-time': sceneDurationMs + 'ms' }"
   >
-    <section id="day" ref="stage" class="day-stage" :class="[story.id, { playing, overview }]">
+    <section
+      id="day"
+      ref="stage"
+      class="day-stage"
+      :class="[story.id, { playing, overview }]"
+      :data-service="overview ? undefined : story.id"
+    >
       <SpatialRoom
         :selected="overview ? -1 : selected"
         :paused="setupOpen"
         :still="paused"
         :scrub="scrubbing"
-        @orbit="orbiting = $event"
+        :discovered="discovered"
+        @inspect="inspecting = $event"
+        @orbit="orbit"
         @choose="choose"
       />
       <div class="day-wrap day-layout">
-        <div v-if="overview" class="intro-copy introduction">
+        <div v-if="overview" class="intro-copy introduction" @pointerdown="interact">
           <h1>Your world,<br >connected.</h1>
-          <p>Ask your AI to catch up on messages, find a job, help you study or dim the lights.</p>
-          <a class="try-link" href="#apps" @click.prevent="tour">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M4 2 14 8 4 14Z" />
-            </svg>
-            Explore the room
+          <p>Connect your AI to the apps you use every day.</p>
+          <a class="try-link" href="#apps" @click.prevent="choose(0)">
+            Explore apps <DayArrow direction="forward" />
           </a>
         </div>
-        <div v-else class="intro-copy moment" :aria-live="playing ? 'off' : 'polite'">
+        <div v-else class="intro-copy moment" :aria-live="playing ? 'off' : 'polite'" @pointerdown="interact">
           <div class="story-stack example">
             <span v-for="(s, i) of roomStories" :key="s.id" :aria-hidden="i !== selected">
               <ServiceMark :service="s.id" />{{ s.name
@@ -139,7 +183,7 @@ onMounted(() => {
                     d="M10 3Q11 12 20 13Q11 14 10 23Q9 14 0 13Q9 12 10 3M19 0Q19.5 4.5 24 5Q19.5 5.5 19 10Q18.5 5.5 14 5Q18.5 4.5 19 0"
                   />
                 </svg>
-                <span><span class="sr-only">Example reply. </span>{{ s.result }}</span>
+                <span><span class="sr-only">AI reply. </span>{{ s.result }}</span>
               </span>
             </span>
           </div>
@@ -156,6 +200,7 @@ onMounted(() => {
         <div class="day-track">
           <div class="track-head">
             <span>A day with AI</span>
+            <span v-if="overview && mounted && !discovered" class="tap-help">Tap an object to explore</span>
             <span v-if="overview" class="orbit-help">
               <svg
                 viewBox="0 0 24 24"
@@ -189,7 +234,7 @@ onMounted(() => {
               class="motion-key"
               type="button"
               :aria-label="paused ? 'Play timeline' : 'Pause timeline'"
-              @click="paused = !paused"
+              @click="togglePlayback"
             >
               <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                 <path v-if="paused" d="M4 2 14 8 4 14Z" />
@@ -201,7 +246,7 @@ onMounted(() => {
             class="hours"
             :style="{ '--chapters': roomStories.length }"
             role="group"
-            aria-label="Choose a time of day"
+            aria-label="Explore apps by time of day"
           >
             <div
               class="day-rail"
@@ -226,14 +271,15 @@ onMounted(() => {
             <button
               v-for="(s, i) of roomStories"
               :key="s.id"
+              :data-service="s.id"
               :aria-pressed="!overview && i === selected"
               type="button"
               @click="choose(i)"
             >
+              <strong class="hour-app"><ServiceMark :service="s.id" />{{ s.name }}</strong>
               <span class="clock"
                 >{{ s.time }}<span v-if="'status' in s" class="timeline-status"> · {{ s.status }}</span></span
               >
-              <strong class="hour-app"><ServiceMark :service="s.id" />{{ s.name }}</strong>
             </button>
           </div>
         </div>
@@ -253,6 +299,7 @@ onMounted(() => {
           :key="s.id"
           ref="connections"
           :story="s"
+          @expanded="expanded(s.id)"
           @closed="setupOpen = false"
         />
         <div class="app-line upcoming">

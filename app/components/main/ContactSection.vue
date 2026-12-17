@@ -1,5 +1,18 @@
 <script setup lang="ts">
+import { useMounted } from '@vueuse/core'
+import { contactTopic } from '~/lib/contactTopic'
+
 const { t } = useI18n()
+const route = useRoute()
+// The shared static /contact/ page is generated without a query string.
+const mounted = useMounted()
+const topic = computed(() => mounted.value ? contactTopic(route.query.app) : undefined)
+
+function removeTopic() {
+  const query = { ...route.query }
+  delete query.app
+  return navigateTo({ path: route.path, query, hash: route.hash }, { replace: true })
+}
 </script>
 
 <template>
@@ -9,8 +22,23 @@ const { t } = useI18n()
     band
   >
     <h1 class="mctl-site-section__title">{{ t('contact.title') }}</h1>
-    <p class="contact-section__intro mctl-site-section__lede">{{ t('contact.intro') }}</p>
-    <ContactForm class="contact-section__form mctl-site-section__narrow" />
+    <p class="contact-section__intro mctl-site-section__lede" aria-live="polite">
+      <button
+        v-if="topic"
+        type="button"
+        class="contact-section__topic"
+        :aria-label="`${topic.label}. Remove this topic from your message`"
+        @click="removeTopic"
+      >
+        <ServiceMark :service="topic.id" />
+        {{ topic.label }}
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M3 3l8 8M3 11l8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+      <template v-else>{{ t('contact.intro') }}</template>
+    </p>
+    <ContactForm :topic="topic" class="contact-section__form mctl-site-section__narrow" />
   </BaseSection>
 </template>
 
@@ -22,6 +50,41 @@ const { t } = useI18n()
 
   &__intro {
     margin-bottom: 48px;
+  }
+
+  &__topic {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    vertical-align: middle;
+    padding: 6px 12px;
+    border: 1px solid var(--edge);
+    border-radius: 2rem;
+    background: var(--card);
+    color: var(--ink);
+    font-size: .9rem;
+    line-height: 1.25;
+    font-weight: 500;
+
+    .service-mark {
+      width: 18px;
+      height: 18px;
+      color: inherit;
+    }
+
+    &:hover {
+      background: var(--soft);
+      border-color: var(--muted);
+    }
+
+    @media (pointer: coarse) {
+      &::after {
+        content: '';
+        position: absolute;
+        inset: -7px 0;
+      }
+    }
   }
 }
 </style>

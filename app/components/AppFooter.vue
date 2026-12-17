@@ -1,10 +1,21 @@
+<script setup lang="ts">
+import { contactTopic } from '~/lib/contactTopic'
+
+const selected = useState<string | null>('day-contact-app', () => null)
+const route = useRoute()
+const contactHref = computed(() => {
+  const topic = route.path === '/' ? contactTopic(selected.value) : undefined
+  return topic?.href ?? '/contact/'
+})
+</script>
+
 <template>
   <footer class="day-footer">
     <div class="day-wrap">
       <a class="day-logo" href="/" aria-label="MCTL home"><span>M</span>CTL</a>
       <nav aria-label="Footer">
         <a v-if="$route.path === '/privacy/'" href="/#apps">Connect an app</a>
-        <a v-if="$route.path !== '/contact/'" href="/contact/">Contact</a>
+        <a v-if="$route.path !== '/contact/'" :href="contactHref">Contact</a>
         <a v-if="$route.path !== '/privacy/'" href="/privacy/">Privacy</a>
       </nav>
     </div>

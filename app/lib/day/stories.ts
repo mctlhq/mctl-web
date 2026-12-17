@@ -56,7 +56,7 @@ export const glovo = {
   headline: ['Get groceries', 'for breakfast.'],
   result: 'Bread, eggs, tomatoes and oranges.\nWant them delivered tomorrow at 8\u00a0am?',
   summary: 'Grocery delivery',
-  status: 'In development',
+  status: 'Coming soon',
 } as const
 
 export const roomStories = [...stories, glovo] as const

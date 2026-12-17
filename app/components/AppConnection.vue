@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import { useMediaQuery, useMounted } from '@vueuse/core'
+import { contactTopic } from '~/lib/contactTopic'
 import type { stories } from '~/lib/day/stories'
 
 const props = defineProps<{ story: (typeof stories)[number] }>()
-const emit = defineEmits<{ closed: [] }>()
+const emit = defineEmits<{ expanded: []; closed: [] }>()
 const { catalog } = useAppConfig()
 const choices = catalog.connections.filter((item) => item.service === props.story.id)
 const scope = ref(0)
@@ -10,40 +12,58 @@ const entry = computed(() => choices[scope.value])
 const field = useTemplateRef<HTMLInputElement>('field')
 const row = useTemplateRef<HTMLDetailsElement>('row')
 const dialog = useTemplateRef<HTMLDialogElement>('dialog')
+const mounted = useMounted()
+const compact = useMediaQuery('(max-width: 730px), (max-aspect-ratio: 9/10)')
 const inDialog = ref(false)
-const status = ref('')
+const status = ref<'idle' | 'copying' | 'copied' | 'manual'>('idle')
+const copied = computed(() => status.value === 'copied')
 const anchor = 'connect-' + props.story.id
+const contactHref = contactTopic(props.story.id)?.href ?? '/contact/'
+let attempt = 0
+
+// Clipboard permission prompts can outlive a dialog or an Academy scope switch.
+function resetCopy() {
+  attempt++
+  status.value = 'idle'
+}
+watch(entry, resetCopy, { flush: 'sync' })
 
 function openSetup() {
   if (!dialog.value?.showModal) return false
-  status.value = ''
+  resetCopy()
   dialog.value.showModal()
+  dialog.value.scrollTop = 0
   inDialog.value = true
+  emit('expanded')
   return true
 }
 function onClose() {
+  if (dialog.value?.open) return
   inDialog.value = false
-  status.value = ''
+  resetCopy()
   emit('closed')
 }
 defineExpose({ id: props.story.id, openSetup })
 
-watch(entry, () => (status.value = ''))
 async function copy() {
   const value = entry.value?.endpoint
-  if (!value) return
+  if (!value || status.value === 'copying') return
+  const id = ++attempt
+  status.value = 'copying'
   try {
     await navigator.clipboard.writeText(value)
-    if (entry.value?.endpoint === value) status.value = 'Copied'
+    if (attempt === id) status.value = 'copied'
   } catch {
-    if (entry.value?.endpoint !== value) return
+    if (attempt !== id) return
+    field.value?.focus({ preventScroll: true })
     field.value?.select()
-    status.value = 'Select and copy the address'
+    status.value = 'manual'
   }
 }
 
 function showSetup(event: MouseEvent) {
-  if (window.matchMedia('(max-width: 730px), (max-aspect-ratio: 9/10)').matches && openSetup()) {
+  if (row.value?.open) return
+  if (compact.value && openSetup()) {
     event.preventDefault()
   }
 }
@@ -51,9 +71,10 @@ function showSetup(event: MouseEvent) {
 function onToggle() {
   const el = row.value
   if (!el?.open) {
-    status.value = ''
+    if (!inDialog.value) resetCopy()
     return
   }
+  emit('expanded')
   // Opening a lower row can close a taller row above it.
   el.scrollIntoView({ block: 'nearest' })
 }
@@ -66,6 +87,7 @@ function onToggle() {
       ref="dialog"
       class="setup-dialog"
       :aria-labelledby="anchor + '-title'"
+      :aria-describedby="anchor + '-intro'"
       @click.self="dialog?.close()"
       @close="onClose"
     >
@@ -79,55 +101,84 @@ function onToggle() {
             </svg>
           </button>
         </div>
+        <p :id="anchor + '-intro'" class="setup-intro">
+          {{ story.id === 'telegram' ? 'Read your chats and draft replies with your AI assistant.' : story.summary }}
+        </p>
       </div>
     </dialog>
   </Teleport>
   <details ref="row" class="app-connection" name="connections" @toggle="onToggle">
-    <summary class="app-line" @click="showSetup">
+    <summary class="app-line" :aria-haspopup="mounted && compact ? 'dialog' : undefined" @click="showSetup">
       <ServiceMark :service="story.id" />
       <strong>{{ story.name }}</strong>
       <span>{{ story.summary }}</span>
-      <b aria-hidden="true" />
+      <b class="setup-action">
+        <span class="action-open">Connect</span><span class="action-close">Close</span>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </b>
     </summary>
     <!-- Keep the setup inline for native fragment navigation, including without JavaScript. -->
     <Teleport defer :to="'#' + anchor + '-panel'" :disabled="!inDialog">
-      <div :id="anchor" class="setup">
+      <div :id="anchor" class="setup" :data-service="story.id">
         <template v-if="entry">
           <div v-if="choices.length > 1" class="scope-switch" role="group" aria-label="Academy access">
             <button type="button" :aria-pressed="scope === 0" @click="scope = 0">Catalog</button>
             <button type="button" :aria-pressed="scope === 1" @click="scope = 1">My progress</button>
           </div>
-          <div class="access" aria-live="polite">
-            <div class="small-label">
-              Access<template v-if="entry.status"> · {{ entry.status }}</template>
-            </div>
-            <p>{{ entry.access }}</p>
-            <div class="guides">
-              <a v-if="entry.guide !== story.link" :href="entry.guide">Setup guide <DayArrow direction="external" /></a>
-              <a :href="story.link">Open {{ story.name }} <DayArrow direction="external" /></a>
-            </div>
-          </div>
-          <div class="address">
-            <label class="small-label" :for="anchor + '-url'">MCP address</label>
-            <div class="endpoint">
-              <input
-                :id="anchor + '-url'"
-                ref="field"
-                :value="entry.endpoint"
-                readonly
-                @focus="field?.select()"
-              >
-              <button
-                type="button"
-                :aria-label="status === 'Copied' ? 'Copied' : 'Copy MCP address'"
-                aria-live="polite"
-                @click="copy"
-              >
-                {{ status === 'Copied' ? '✓' : 'Copy' }}
-              </button>
-            </div>
-            <p v-if="status && status !== 'Copied'" role="status">{{ status }}</p>
-            <p>Add this MCP server address to your AI assistant. Review the permissions before connecting.</p>
+          <ol class="setup-steps" role="list" aria-label="Setup steps">
+            <li :aria-current="copied ? undefined : 'step'">
+              <div class="step-title" role="status" aria-atomic="true">
+                <span v-if="copied" class="success">✓ Address copied</span>
+                <template v-else-if="status === 'manual'">Copy the address manually</template>
+                <template v-else-if="status === 'copying'">Copying address…</template>
+                <template v-else>Copy the connection address</template>
+              </div>
+              <div class="endpoint">
+                <input
+                  :id="anchor + '-url'"
+                  ref="field"
+                  :value="entry.endpoint"
+                  :aria-label="entry.name + ' MCP address'"
+                  readonly
+                  @focus="field?.select()"
+                >
+                <button
+                  type="button"
+                  :aria-label="'Copy ' + entry.name + ' address'"
+                  :aria-disabled="status === 'copying'"
+                  @click="copy"
+                >
+                  Copy
+                </button>
+              </div>
+              <p v-if="status === 'manual'">Clipboard access failed. Use your device’s Copy command.</p>
+            </li>
+            <li :aria-current="copied ? 'step' : undefined">
+              <strong class="step-title">Add it to your AI assistant</strong>
+              <p>Open your assistant’s connector settings and paste the address.</p>
+            </li>
+            <li aria-live="polite" aria-atomic="true">
+              <strong class="step-title">
+                Review permissions <small v-if="entry.status">{{ entry.status }}</small>
+              </strong>
+              <p>{{ entry.access }}</p>
+            </li>
+          </ol>
+          <div class="guides">
+            <a
+              v-if="entry.guide && entry.guide !== story.link"
+              :href="entry.guide"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View setup guide <DayArrow direction="external" />
+            </a>
+            <a :href="story.link" target="_blank" rel="noopener noreferrer">
+              Open {{ story.name }} <DayArrow direction="external" />
+            </a>
+            <a :href="contactHref">Contact</a>
           </div>
         </template>
         <a v-else :href="story.link">Continue to {{ story.name }} <DayArrow direction="external" /></a>
@@ -141,10 +192,11 @@ function onToggle() {
 }
 .setup-dialog {
   font-family: var(--day-body);
-  width: min(92%, 32rem);
+  width: min(94%, 34rem);
   margin: auto;
   border-radius: 1.25rem;
-  max-height: calc(100dvh - 2rem);
+  max-height: calc(100dvh - 1.5rem);
+  overflow: auto;
   overscroll-behavior: contain;
   padding: 0;
   color: var(--ivory);
@@ -156,18 +208,27 @@ function onToggle() {
   background: #050608b8;
   backdrop-filter: blur(6px);
 }
-.setup-panel {
-  padding: clamp(1rem, 4vw, 1.75rem);
+.setup-dialog :focus-visible {
+  outline-color: var(--ivory);
 }
-.setup-heading {
+.setup-panel {
+  padding: clamp(0.875rem, 4vw, 1.75rem);
+}
+.setup-heading,
+.setup-action,
+.endpoint,
+.guides,
+.guides a,
+.scope-switch {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
+}
+.setup-heading {
+  gap: 0.7rem;
 }
 .setup-heading h2 {
   margin: 0;
-  font: 450 clamp(1.3rem, 6vw, 2rem) / 1.1 var(--story-font);
+  font: 450 clamp(1.2rem, 6vw, 1.95rem) / 1.1 var(--story-font);
   letter-spacing: -0.045em;
 }
 .setup-heading button {
@@ -183,11 +244,17 @@ function onToggle() {
   background: #ffffff12;
 }
 .setup-dialog .setup {
-  grid-template-columns: minmax(0, 1fr);
   padding: 0;
 }
-.setup-dialog .setup p {
-  margin-bottom: 0;
+.setup-intro,
+.setup p {
+  color: #c2c3c9;
+  font-size: clamp(0.9rem, 3.7vw, 0.97rem);
+  line-height: 1.45;
+  margin: 0.3rem 0 0;
+}
+.setup-intro {
+  margin-bottom: 1.25rem;
 }
 .app-connection {
   scroll-margin-block: 2rem;
@@ -198,116 +265,230 @@ summary {
 summary::-webkit-details-marker {
   display: none;
 }
-summary b {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
+.setup-action {
+  justify-content: center;
+  gap: 0.45em;
+  border: 1px solid #ffffff50;
+  border-radius: 2em;
+  min-width: 7.35em;
+  padding: 0.38em 0.7em;
+  transition: background 0.18s, border-color 0.18s;
 }
-summary b::before,
-summary b::after {
-  content: '';
-  grid-area: 1 / 1;
-  width: 19px;
-  height: 2px;
-  background: currentColor;
+.setup-action span {
+  font: inherit;
+  color: inherit;
 }
-summary b::after {
-  transform: rotate(90deg);
+.setup-action .chevron {
+  width: 1em;
+  height: 1em;
 }
-details[open] summary b::after {
+details[open] .chevron {
+  transform: rotate(180deg);
+}
+details[open] .action-open,
+details:not([open]) .action-close {
   display: none;
+}
+summary:hover .setup-action,
+summary:focus-visible .setup-action {
+  background: #ffffff10;
+  border-color: var(--ivory);
 }
 summary:hover span {
   color: var(--ivory);
 }
-.guides a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
-}
-.setup .small-label {
-  display: block;
-}
 .setup {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-  gap: 1.25rem 6%;
-  padding: 0 calc(26px + 2.4vw) 2.25rem calc(34px + 2.4vw);
+  container-type: inline-size;
+  padding: 0 0 1.5rem calc(34px + 2.4vw);
   scroll-margin-top: 10rem;
 }
-.setup p {
-  color: #c2c3c6;
-  line-height: 1.5;
-  margin-top: 0.65rem;
+.setup-steps {
+  --indent: 2.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  list-style: none;
 }
-.guides,
-.endpoint,
-.scope-switch {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+.setup-steps li {
+  position: relative;
+  padding-left: var(--indent);
+}
+.setup-steps li::before {
+  content: counter(list-item);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  font: 500 0.8rem/1 'JetBrains Mono', monospace;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--rule);
+  color: #c2c3c9;
+}
+.setup-steps [aria-current]::before {
+  background: var(--ivory);
+  color: var(--night);
+}
+.step-title {
+  font-weight: 550;
+  line-height: 1.6rem;
+  display: block;
+  letter-spacing: -0.015em;
+}
+.step-title small {
+  margin-left: 0.35em;
+  color: #bec0c7;
+  font-weight: 400;
+}
+.success {
+  color: #84dfc0;
+}
+.setup-steps li:nth-child(2)[aria-current]::before {
+  background: var(--app-color);
+}
+.setup-steps li:nth-child(2)[aria-current] .step-title {
+  color: var(--app-color);
 }
 .guides {
   flex-wrap: wrap;
-  gap: 0.5rem 1.4rem;
-  margin-top: 1rem;
+  gap: 0 1.25rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.55rem;
+  margin-top: 1.25rem;
+}
+.guides a {
+  gap: 0.35em;
+  min-height: 44px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.guides a:last-child {
+  color: #c2c3c9;
+  margin-left: auto;
+}
+.guides a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 .endpoint {
-  margin-top: 0.65rem;
-  gap: 8px;
+  margin-top: 0.6rem;
+  gap: 6px;
   background: var(--night);
   border: 1px solid var(--rule);
-  padding: 6px 6px 6px 16px;
+  padding: 5px 5px 5px 10px;
   border-radius: 12px;
+  max-width: 30rem;
 }
 .endpoint input {
   flex: 1;
   min-width: 0;
-  font: clamp(0.84rem, 1.3vw, 0.94rem) 'JetBrains Mono', monospace;
+  width: 100%;
+  font: 0.88rem/1.5 'JetBrains Mono', monospace;
   background: none;
   border: none;
 }
 .endpoint button,
 .scope-switch button {
-  min-height: 42px;
-  border: 1px solid #ffffff66;
+  min-height: 44px;
   border-radius: 8px;
-  padding-inline: 1.1rem;
+  padding-inline: 0.9rem;
+  font-weight: 550;
+  font-size: 0.9rem;
 }
 .endpoint button {
-  width: 5rem;
-}
-.endpoint button:hover,
-.scope-switch button[aria-pressed='true'] {
-  background: var(--ivory);
   color: var(--night);
+  background: var(--ivory);
+}
+.endpoint button:hover {
+  background: white;
+  box-shadow: 0 0 0 3px #ffffff24;
 }
 .scope-switch {
-  grid-column: 1 / -1;
-  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  background: var(--night);
+  padding: 4px;
+  border-radius: 12px;
+  max-width: 25rem;
+}
+.scope-switch button {
+  flex: 1;
+  padding-inline: 0.35rem;
+  color: #b8bac1;
+}
+.scope-switch button[aria-pressed='true'] {
+  background: #303238;
+  color: var(--ivory);
+}
+@container (min-width: 54rem) {
+  .setup-steps {
+    grid-template-columns: minmax(22rem, 1.44fr) 1fr 1.1fr;
+    gap: clamp(1rem, 2.5cqi, 2.5rem);
+  }
+  .endpoint input {
+    font-size: clamp(0.75rem, 1.28cqi, 0.88rem);
+  }
+  .guides {
+    border: 0;
+    margin-top: 0.5rem;
+    padding: 0;
+  }
+  .guides a:last-child {
+    margin-left: 0;
+  }
 }
 @media (max-width: 960px) {
   .setup {
-    grid-template-columns: minmax(0, 1fr);
     padding-inline: 0;
   }
+}
+@container (max-width: 25rem) {
+  .setup-steps {
+    --indent: 2rem;
+    gap: 1rem;
+  }
+  .step-title {
+    font-size: 0.93rem;
+  }
   .endpoint {
-    padding-left: 9px;
-    gap: 6px;
+    margin-left: calc(-1 * var(--indent));
   }
   .endpoint input {
-    font-size: clamp(0.7rem, 3.25vw, 0.94rem);
+    font-size: clamp(0.75rem, 3.95cqi, 0.88rem);
   }
   .endpoint button {
-    width: 3.5rem;
-    padding: 0 8px;
-    font-size: 0.875rem;
+    padding-inline: 0.6rem;
+  }
+  .guides {
+    gap: 0 0.8rem;
+  }
+  .guides a {
+    font-size: 0.85rem;
   }
 }
-@media (max-width: 360px) {
-  .setup-heading { gap: 0.45rem }
-  .setup-heading h2 { font-size: 1.15rem }
-  .setup-heading .service-mark { width: 1.25rem }
-  .guides { gap: 0.6rem; font-size: 0.9rem }
+@container (max-width: 19rem) {
+  .endpoint {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 6px;
+  }
+  .endpoint input {
+    min-height: 26px;
+    text-align: center;
+  }
+}
+@media (max-height: 680px) {
+  .setup-intro,
+  .scope-switch {
+    margin-bottom: 0.75rem;
+  }
+  .setup-steps {
+    gap: 0.8rem;
+  }
+  .guides {
+    margin-top: 0.75rem;
+    padding-top: 0.3rem;
+  }
 }
 </style>
