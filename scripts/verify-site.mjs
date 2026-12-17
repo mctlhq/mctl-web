@@ -134,6 +134,13 @@ for (const id of ids) {
   assert.ok(visibleText(setup).includes(access), id + ' setup permissions')
   assert.deepEqual(elements(setup, 'q').map(node => node.childNodes[0]?.value), [testPrompt])
   assert.deepEqual(elements(setup, 'input').map(node => attrs(node).value), [endpoint])
+  const controls = elements(setup, 'button')
+  const scopes = controls.filter(node => 'aria-pressed' in attrs(node))
+  assert.deepEqual(scopes.map(node => [visibleText(node), attrs(node)['aria-pressed']]),
+    id === 'academy' ? [['Catalog', 'true'], ['My progress', 'false']] : [])
+  assert.deepEqual(controls.filter(node => !scopes.includes(node)).map(node => attrs(node)['aria-label']),
+    ['address', 'test prompt'].map(item => 'Copy ' + connections.find(entry => entry.service === id).name + ' ' + item))
+  for (const control of controls) checkControl(control)
   const links = elements(setup, 'a').map(node => attrs(node).href)
   assert.deepEqual(links, guide && guide !== new URL(guide).origin + '/' ? [guide] : [], id + ' setup links')
 }
@@ -143,10 +150,12 @@ const fields = [byId(form, 'input', 'user-name'), byId(form, 'input', 'user-emai
   byId(form, 'textarea', 'user-message')]
 const submit = elements(form, 'button').filter(node => attrs(node).type === 'submit')
 assert.equal(submit.length, 1)
-for (const field of [...fields, ...submit]) {
+assert.ok(visibleText(submit[0]).trim())
+for (const field of [...fields, ...submit]) checkControl(field)
+function checkControl(field) {
   for (let parent = field; parent?.tagName; parent = parent.parentNode) {
     const attributes = attrs(parent)
-    assert.ok(!('inert' in attributes) && !('hidden' in attributes) && !('disabled' in attributes) && attributes.type !== 'hidden')
+    assert.ok(!('readonly' in attributes) && !('inert' in attributes) && !('hidden' in attributes) && !('disabled' in attributes) && attributes.type !== 'hidden')
   }
 }
 assert.ok(elements(form, 'a').some(node => attrs(node).href === '/privacy/'))
