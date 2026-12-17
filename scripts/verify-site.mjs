@@ -24,7 +24,9 @@ function byId(root, tag, id) {
 }
 const document = parse(home)
 function verifyPage(path, scriptingEnabled) {
-  const page = parse(read(path + 'index.html'), { scriptingEnabled })
+  const source = read(path + 'index.html')
+  assert.ok(source.trimEnd().endsWith('</body></html>'), 'Incomplete page ' + path)
+  const page = parse(source, { scriptingEnabled })
   assert.equal(elements(page, "base").length, 0, "Unexpected base URL")
   const tags = elements(page, 'meta').map(node => {
     assert.equal(node.parentNode.tagName, 'head', 'Unexpected metadata outside the head')
@@ -62,6 +64,13 @@ function verifyPage(path, scriptingEnabled) {
   assert.equal(meta('og:image:height'), '630')
   assert.equal(meta('og:image:type'), 'image/jpeg')
   if (path === 'privacy/') {
+    const article = elements(page, 'article')[0]
+    const sections = elements(article, 'h2')
+    for (const heading of sections) {
+      const siblings = heading.parentNode.childNodes
+      const next = siblings.slice(siblings.indexOf(heading) + 1).find(node => node.tagName)
+      assert.ok(next && next.tagName !== 'h2' && next.childNodes.length, attrs(heading).id)
+    }
     assert.deepEqual(elements(page, 'h1').map(node => node.childNodes[0]?.value), ['Privacy Policy'])
     assert.deepEqual(elements(page, 'h2').map(node => attrs(node).id), [
       'overview', 'data-we-collect', 'how-we-use-your-data', 'data-retention', 'third-party-services',
@@ -85,6 +94,13 @@ assert.ok(frame > 0, 'Missing JPEG frame')
 assert.equal(jpeg.readUInt16BE(frame + 5), 630)
 assert.equal(jpeg.readUInt16BE(frame + 7), 1200)
 const { connections, resources } = JSON.parse(read('agents.json'))
+assert.deepEqual(JSON.parse(read('agents.json')), JSON.parse(readFileSync('public/agents.json', 'utf8')))
+assert.equal(connections.length, 5)
+for (const entry of connections) {
+  for (const key of ['name', 'service', 'task', 'endpoint', 'guide', 'access', 'testPrompt']) {
+    assert.ok(entry[key]?.trim(), entry.name + ' needs ' + key)
+  }
+}
 const ids = new Set(connections.map(item => item.service))
 assert.deepEqual(connections.filter(item => item.service === 'academy').map(item => item.endpoint),
   ['https://academy.mctl.ai/mcp', 'https://academy.mctl.ai/mcp/me'])
@@ -112,6 +128,14 @@ for (const id of ids) {
 }
 const contact = parse(read('contact/index.html'))
 const [form] = elements(contact, 'form')
+const fields = [byId(form, 'input', 'user-name'), byId(form, 'input', 'user-email'),
+  byId(form, 'textarea', 'user-message')]
+const submit = elements(form, 'button').filter(node => attrs(node).type === 'submit')
+assert.equal(submit.length, 1)
+for (const field of [...fields, ...submit]) {
+  const attributes = attrs(field)
+  assert.ok(!('hidden' in attributes) && !('disabled' in attributes) && attributes.type !== 'hidden')
+}
 assert.ok(elements(form, 'a').some(node => attrs(node).href === '/privacy/'))
 const footer = elements(contact, 'footer').find(node => attrs(node).class === 'day-footer contact-footer')
 assert.equal(attrs(footer)['aria-hidden'], 'true')
