@@ -24,7 +24,7 @@ function byId(root, tag, id) {
 }
 const document = parse(home)
 for (const path of ['', 'privacy/', 'contact/']) {
-  const page = path ? parse(read(path + 'index.html')) : document
+  const page = parse(read(path + 'index.html'), { scriptingEnabled: false })
   assert.equal(elements(page, "base").length, 0, "Unexpected base URL")
   const tags = elements(page, 'meta').map(node => {
     assert.equal(node.parentNode.tagName, 'head', 'Unexpected metadata outside the head')
@@ -88,7 +88,7 @@ for (const id of ids) {
   assert.ok(dialog.parentNode === portal, id + ' needs a dialog in the portal')
   const setup = byId(document, 'div', 'connect-' + id)
   assert.equal(setup.parentNode.tagName, 'details')
-  const redirects = elements(parse(read('connect/' + id + '/index.html')), 'meta').map(attrs)
+  const redirects = elements(parse(read('connect/' + id + '/index.html'), { scriptingEnabled: false }), 'meta').map(attrs)
     .filter(tag => tag['http-equiv']?.toLowerCase() === 'refresh')
   assert.deepEqual(redirects.map(tag => tag.content), ['0; url=/#connect-' + id], id)
   // A service homepage is not a setup guide. Keep support in the site footer.
