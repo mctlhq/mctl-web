@@ -27,7 +27,7 @@ const { t } = useI18n()
 </style>
 
 <style scoped>
-@media (max-width: 730px), (max-height: 1000px) {
+@media (max-width: 730px), (max-height: 1200px) {
   #contact {
     padding-block: clamp(8px, 10dvh - 50px, 44px);
     --space: clamp(6px, 8dvh - 38px, 28px);
@@ -49,7 +49,7 @@ const { t } = useI18n()
   #contact :deep(.form-notice p), #contact :deep(.contact-form__turnstile) { margin: 0 }
   #contact :deep(.base-button) { padding-block: 10px; min-height: 44px }
 }
-@media (min-width: 731px) and (max-height: 1000px) {
+@media (min-width: 731px) and (max-height: 1200px) {
   #contact { --space: clamp(6px, 6dvh - 28px, 24px) }
   #contact :deep(textarea) { height: clamp(68px, 50dvh - 255px, 245px) }
 }
