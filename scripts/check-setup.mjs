@@ -2,6 +2,32 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 
+// Playwright treats opacity: 0 as visible, and innerText keeps text that sits
+// in a transparent child. A label or disclosure counts only when the element
+// and every ancestor up to it are actually opaque.
+function shownText(root) {
+  const options = { opacityProperty: true, visibilityProperty: true }
+  const concealed = (el) => {
+    for (let node = el; node; node = node.parentElement) {
+      if (Number(getComputedStyle(node).opacity) === 0) return true
+      if (!node.checkVisibility(options)) return true
+      if (node === root) return false
+    }
+    return true
+  }
+  if (concealed(root)) return ''
+  let text = ''
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+  while (walker.nextNode()) {
+    const value = walker.currentNode.textContent
+    if (!value.trim()) continue
+    const parent = walker.currentNode.parentElement
+    if (!parent || concealed(parent)) return ''
+    text += value
+  }
+  return text.trim()
+}
+
 const url = new URL(process.argv[2] || 'http://127.0.0.1:45193/')
 const browser = await chromium.launch({ channel: 'chrome', args: ['--disable-webgl'] })
 try {
@@ -47,16 +73,16 @@ try {
       await field.fill(value)
       assert.equal(await field.inputValue(), value)
     }
-    await page.locator('form button[type="submit"]').click({ trial: true })
+    const submit = page.locator('form button[type="submit"]')
+    await submit.click({ trial: true })
+    assert.ok(await submit.evaluate(shownText))
     await page.goto(new URL('/privacy/', url).href)
     const headings = page.locator('article h2')
     assert.equal(await headings.count(), 9)
     for (const heading of await headings.all()) {
-      assert.ok(await heading.isVisible())
+      assert.ok(await heading.evaluate(shownText))
       const content = heading.locator('xpath=following-sibling::*[1]')
-      assert.ok(await content.isVisible())
-      assert.ok((await content.innerText()).trim())
-      assert.ok(await content.evaluate(el => el.checkVisibility({ opacityProperty: true, visibilityProperty: true })))
+      assert.ok(await content.evaluate(shownText))
     }
     await page.close()
     console.log('Setup and contact passed at width', width)
