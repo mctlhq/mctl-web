@@ -39,6 +39,8 @@ assert.equal(jpeg.readUInt16BE(frame + 5), 630)
 assert.equal(jpeg.readUInt16BE(frame + 7), 1200)
 const { connections, resources } = JSON.parse(read('agents.json'))
 const ids = new Set(connections.map(item => item.service))
+assert.deepEqual(connections.filter(item => item.service === 'academy').map(item => item.endpoint),
+  ['https://academy.mctl.ai/mcp', 'https://academy.mctl.ai/mcp/me'])
 assert.deepEqual(ids, new Set(['telegram', 'alice', 'job-feed', 'academy']))
 const prompts = connections.map(item => item.testPrompt?.trim())
 assert.ok(prompts.every(Boolean), 'Each connection needs a test prompt')

@@ -120,7 +120,10 @@ function onToggle() {
     <summary class="app-line" :aria-haspopup="mounted && compact ? 'dialog' : undefined" @click="showSetup">
       <ServiceMark :service="story.id" />
       <strong>{{ story.name }}</strong>
-      <span>{{ story.summary }}</span>
+      <span v-if="story.id === 'job-feed'">
+        <a :href="story.link" class="browse-jobs" @click.stop>Browse sample jobs ↗</a>
+      </span>
+      <span v-else>{{ story.summary }}</span>
       <b class="setup-action">
         <span class="action-open">Connect</span><span class="action-close">Close</span>
         <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -295,6 +298,10 @@ summary {
 }
 summary::-webkit-details-marker {
   display: none;
+}
+.browse-jobs {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 .setup-action {
   justify-content: center;

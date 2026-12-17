@@ -128,7 +128,11 @@ onMounted(() => {
   } catch {
     // The room works without storage.
   }
-  if (route.hash === '#contact') void navigateTo('/contact/', { replace: true })
+  watch(() => route.hash, (hash) => {
+    if (route.path !== '/') return
+    if (hash === '#contact') void navigateTo('/contact/', { replace: true })
+    if (hash === '#why-section' || hash === '#audience') void navigateTo('/#apps', { replace: true })
+  }, { immediate: true })
 })
 </script>
 <template>
@@ -290,7 +294,9 @@ onMounted(() => {
     </section>
     <section id="apps" class="apps-index" aria-labelledby="apps-heading">
       <div class="day-wrap">
-        <a id="contact" class="legacy-contact" href="/contact/">Contact us</a>
+        <a id="contact" class="legacy-bookmark" href="/contact/">Contact us</a>
+        <a id="why-section" class="legacy-bookmark" href="#apps">Browse apps</a>
+        <a id="audience" class="legacy-bookmark" href="#apps">Browse apps</a>
         <!-- Keep existing #how bookmarks pointing at the MCP explanation. -->
         <div id="how" class="apps-intro">
           <h2 id="apps-heading">Connect an app<span>.</span></h2>

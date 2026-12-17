@@ -1,4 +1,4 @@
 .motion-key,.room-hotspot,.hours,.track-head,.scope-switch,.endpoint button{display:none!important}
 .no-script{display:block;margin-top:1rem;text-decoration:underline}
-#contact:target{display:block;scroll-margin-top:7rem;padding:1rem 0;text-decoration:underline}
+.legacy-bookmark:target{display:block;scroll-margin-top:7rem;padding:1rem 0;text-decoration:underline}
 .test-prompt button{display:none}
