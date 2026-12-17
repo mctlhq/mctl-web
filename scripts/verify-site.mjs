@@ -13,6 +13,13 @@ function elements(node, tag) {
     ...(child.tagName && (!tag || child.tagName === tag) ? [child] : []), ...elements(child, tag),
   ])
 }
+function visibleText(node) {
+  if (node.nodeName === '#text') return node.value
+  if (!node.tagName || ['script', 'style', 'template'].includes(node.tagName)) return ''
+  const a = attrs(node)
+  if ('hidden' in a || 'inert' in a || a['aria-hidden'] === 'true') return ''
+  return node.childNodes.map(visibleText).join('')
+}
 function attrs(node) {
   return Object.fromEntries(node.attrs.map(attr => [attr.name, attr.value]))
 }
@@ -26,7 +33,10 @@ const document = parse(home)
 function verifyPage(path, scriptingEnabled) {
   const source = read(path + 'index.html')
   assert.ok(source.trimEnd().endsWith('</body></html>'), 'Incomplete page ' + path)
-  const page = parse(source, { scriptingEnabled })
+  const page = parse(source, {
+    scriptingEnabled,
+    onParseError: error => assert.fail(path + ' invalid HTML ' + error.code),
+  })
   assert.equal(elements(page, "base").length, 0, "Unexpected base URL")
   const tags = elements(page, 'meta').map(node => {
     assert.equal(node.parentNode.tagName, 'head', 'Unexpected metadata outside the head')
@@ -120,7 +130,8 @@ for (const id of ids) {
   assert.equal(read('connect/' + id + '/index.html').trim(),
     '<!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=/#connect-' + id + '"></head></html>')
   // A service homepage is not a setup guide. Keep support in the site footer.
-  const { guide, testPrompt, endpoint } = connections.find(item => item.service === id)
+  const { guide, testPrompt, endpoint, access } = connections.find(item => item.service === id)
+  assert.ok(visibleText(setup).includes(access), id + ' setup permissions')
   assert.deepEqual(elements(setup, 'q').map(node => node.childNodes[0]?.value), [testPrompt])
   assert.deepEqual(elements(setup, 'input').map(node => attrs(node).value), [endpoint])
   const links = elements(setup, 'a').map(node => attrs(node).href)
@@ -133,8 +144,10 @@ const fields = [byId(form, 'input', 'user-name'), byId(form, 'input', 'user-emai
 const submit = elements(form, 'button').filter(node => attrs(node).type === 'submit')
 assert.equal(submit.length, 1)
 for (const field of [...fields, ...submit]) {
-  const attributes = attrs(field)
-  assert.ok(!('hidden' in attributes) && !('disabled' in attributes) && attributes.type !== 'hidden')
+  for (let parent = field; parent?.tagName; parent = parent.parentNode) {
+    const attributes = attrs(parent)
+    assert.ok(!('inert' in attributes) && !('hidden' in attributes) && !('disabled' in attributes) && attributes.type !== 'hidden')
+  }
 }
 assert.ok(elements(form, 'a').some(node => attrs(node).href === '/privacy/'))
 const footer = elements(contact, 'footer').find(node => attrs(node).class === 'day-footer contact-footer')
