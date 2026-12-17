@@ -25,6 +25,7 @@ function byId(root, tag, id) {
 const document = parse(home)
 for (const path of ['', 'privacy/', 'contact/']) {
   const page = path ? parse(read(path + 'index.html')) : document
+  assert.equal(elements(page, "base").length, 0, "Unexpected base URL")
   const tags = elements(page, 'meta').map(node => {
     assert.equal(node.parentNode.tagName, 'head', 'Unexpected metadata outside the head')
     return attrs(node)
@@ -33,6 +34,7 @@ for (const path of ['', 'privacy/', 'contact/']) {
   const allowedNames = new Set(['viewport', 'robots', 'description', 'twitter:card', 'twitter:title',
     'twitter:description', 'twitter:image', 'twitter:image:alt'])
   for (const tag of tags) {
+    assert.equal(tag["http-equiv"], undefined, "Unexpected HTTP metadata on " + path)
     if (tag.name !== undefined) assert.ok(allowedNames.has(tag.name), 'Unexpected metadata name ' + tag.name)
     if (tag.property !== undefined) assert.ok(tag.property.startsWith('og:') && !tag.name)
   }
