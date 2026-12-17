@@ -27,7 +27,7 @@ const { t } = useI18n()
 </style>
 
 <style scoped>
-@media (max-width: 730px), (max-height: 850px) {
+@media (max-width: 730px), (max-height: 1000px) {
   #contact {
     padding-block: clamp(8px, 10dvh - 50px, 44px);
     --space: clamp(6px, 8dvh - 38px, 28px);
@@ -49,6 +49,10 @@ const { t } = useI18n()
   #contact :deep(.form-notice p), #contact :deep(.contact-form__turnstile) { margin: 0 }
   #contact :deep(.base-button) { padding-block: 10px; min-height: 44px }
 }
+@media (min-width: 731px) and (max-height: 1000px) {
+  #contact { --space: clamp(6px, 6dvh - 28px, 24px) }
+  #contact :deep(textarea) { height: clamp(68px, 50dvh - 255px, 245px) }
+}
 @media (max-width: 730px) {
   :global(.app .main:has(> #contact)) { display: flex; flex-direction: column }
   #contact, #contact :deep(.base-container), #contact :deep(.contact-form),
@@ -59,5 +63,17 @@ const { t } = useI18n()
   }
   #contact :deep(.contact-form) { width: 100% }
   #contact :deep(textarea) { flex: 1 0 auto; height: 68px; max-height: 36dvh }
+}
+@media (min-width: 731px) and (max-height: 540px) {
+  #contact :deep(.contact-form) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+  #contact :deep(.base-form-field:has(textarea)) { grid-area: 1 / 2 / 3 / 3 }
+  #contact :deep(textarea) { height: 117px }
+  #contact :deep(.form-notice) { align-self: center; margin: 0 }
+  #contact :deep(.base-form__footer) { grid-area: 3 / 2 }
+  #contact :deep(.contact-form__turnstile), #contact :deep(.contact-form > [role]) { grid-column: 1 / -1 }
 }
 </style>

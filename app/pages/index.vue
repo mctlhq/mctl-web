@@ -150,7 +150,7 @@ onMounted(() => {
             @click="connect"
           >
             <DayServiceName :selected="selected" />
-            <span aria-hidden="true">{{ available ? '↗' : '↓' }}</span>
+            <DayArrow :direction="available ? 'external' : 'down'" />
           </a>
         </div>
         <div class="day-track">

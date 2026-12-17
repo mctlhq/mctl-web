@@ -5,7 +5,7 @@
       <nav aria-label="Footer">
         <a v-if="$route.path === '/privacy/'" href="/#apps">Connect an app</a>
         <a v-if="$route.path !== '/contact/'" href="/contact/">Contact</a>
-        <a href="/privacy/">Privacy</a>
+        <a v-if="$route.path !== '/privacy/'" href="/privacy/">Privacy</a>
       </nav>
     </div>
   </footer>

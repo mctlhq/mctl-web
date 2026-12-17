@@ -100,8 +100,8 @@ function onToggle() {
             </div>
             <p>{{ entry.access }}</p>
             <div class="guides">
-              <a v-if="entry.guide !== story.link" :href="entry.guide">Setup guide ↗</a>
-              <a :href="story.link">Open {{ story.name }} ↗</a>
+              <a v-if="entry.guide !== story.link" :href="entry.guide">Setup guide <DayArrow direction="external" /></a>
+              <a :href="story.link">Open {{ story.name }} <DayArrow direction="external" /></a>
             </div>
           </div>
           <div class="address">
@@ -127,7 +127,7 @@ function onToggle() {
             <p>Add this MCP server address to your AI assistant. Review the permissions before connecting.</p>
           </div>
         </template>
-        <a v-else :href="story.link">Continue to {{ story.name }} ↗</a>
+        <a v-else :href="story.link">Continue to {{ story.name }} <DayArrow direction="external" /></a>
       </div>
     </Teleport>
   </details>
@@ -299,5 +299,11 @@ summary:hover span {
     padding: 0 8px;
     font-size: 0.875rem;
   }
+}
+@media (max-width: 360px) {
+  .setup-heading { gap: 0.45rem }
+  .setup-heading h2 { font-size: 1.15rem }
+  .setup-heading .service-mark { width: 1.25rem }
+  .guides { gap: 0.6rem; font-size: 0.9rem }
 }
 </style>

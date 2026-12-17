@@ -100,8 +100,8 @@ body .app {
   border-color: var(--ivory);
   background: #ffffff12;
 }
-.connect-link span,
-.try-link > span[aria-hidden='true'] {
+.connect-link .day-arrow,
+.try-link .day-arrow {
   font-size: 1.22rem;
 }
 .app:has(.day-home) .day-head {
@@ -810,7 +810,34 @@ body .app {
     grid-area: 3 / 2;
     justify-self: center;
   }
-  .day-layout .introduction p { text-align: center; text-wrap: balance }
+  .day-layout .introduction p,
+  .day-layout .reply {
+    text-align: center;
+    text-wrap: balance;
+  }
+  /* Include the sparkle in the first line without indenting every line below. */
+  .day-layout .reply { display: block; white-space: pre-line }
+  .day-layout .reply svg {
+    display: inline-block;
+    vertical-align: -0.17em;
+    margin: 0 0.4em 0 0;
+  }
   .day-layout .try-link { grid-area: 5 / 2; justify-self: center; margin-top: 0 }
   .day-layout .day-track { grid-area: 6 / 2 }
+}
+
+/* Keep the timeline reachable on short landscape screens. */
+@media (min-width: 601px) and (min-aspect-ratio: 10/9) and (max-height: 660px) {
+  .app .day-head .day-wrap, .app .day-footer .day-wrap { height: 54px }
+  .day-head .connect-link, .day-layout .try-link { min-height: 40px }
+  .day-layout { min-height: 100dvh; padding-top: 54px }
+  .day-layout .introduction, .day-layout .moment { padding-block: 4px; width: 44vw }
+  .introduction h1, .moment h1 { font-size: min(5vw, 8.5dvh); margin: 6px 0 }
+  .introduction p, .moment .answer { font-size: .9rem; line-height: 1.3; text-wrap: balance }
+  .day-layout .try-link { margin-top: 8px }
+  .day-layout .day-track { padding-bottom: 6px; margin-top: 0 }
+  .track-head { min-height: 40px; margin-bottom: 4px }
+  .hours button { padding-top: 9px }
+  .hours .hour-app { font-size: .9rem }
+  .day-stage .room { bottom: 90px }
 }
