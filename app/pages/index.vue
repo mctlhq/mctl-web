@@ -157,9 +157,9 @@ onMounted(() => {
       <div class="day-wrap day-layout">
         <div v-if="overview" class="intro-copy introduction" @pointerdown="interact">
           <h1>Your world,<br >connected.</h1>
-          <p>Connect your AI to the apps you use every day.</p>
+          <p>Ask AI to summarize chats, find jobs or dim the lights.</p>
           <a class="try-link" href="#apps" @click.prevent="choose(0)">
-            Explore apps <DayArrow direction="forward" />
+            See it in action <DayArrow direction="forward" />
           </a>
         </div>
         <div v-else class="intro-copy moment" :aria-live="playing ? 'off' : 'polite'" @pointerdown="interact">
@@ -177,12 +177,14 @@ onMounted(() => {
           </h1>
           <div class="story-stack answer">
             <span v-for="(s, i) of roomStories" :key="s.id" :aria-hidden="i !== selected">
-              <span class="reply">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M10 3Q11 12 20 13Q11 14 10 23Q9 14 0 13Q9 12 10 3M19 0Q19.5 4.5 24 5Q19.5 5.5 19 10Q18.5 5.5 14 5Q18.5 4.5 19 0"
-                  />
-                </svg>
+              <span class="reply" :data-service="s.id">
+                <span class="reply-mark" aria-hidden="true">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M10 3Q11 12 20 13Q11 14 10 23Q9 14 0 13Q9 12 10 3M19 0Q19.5 4.5 24 5Q19.5 5.5 19 10Q18.5 5.5 14 5Q18.5 4.5 19 0"
+                    />
+                  </svg>
+                </span>
                 <span><span class="sr-only">AI reply. </span>{{ s.result }}</span>
               </span>
             </span>
@@ -277,9 +279,10 @@ onMounted(() => {
               @click="choose(i)"
             >
               <strong class="hour-app"><ServiceMark :service="s.id" />{{ s.name }}</strong>
-              <span class="clock"
-                >{{ s.time }}<span v-if="'status' in s" class="timeline-status"> · {{ s.status }}</span></span
-              >
+              <span class="clock">
+                <span>{{ s.time }}</span>
+                <span v-if="'status' in s" class="timeline-status">{{ s.status }}</span>
+              </span>
             </button>
           </div>
         </div>

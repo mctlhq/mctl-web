@@ -13,6 +13,7 @@
       "name": "Telegram",
       "task": "Search chats, summarize threads or draft replies.",
       "endpoint": "https://tg.mctl.ai/mcp",
+      "testPrompt": "Which Telegram account is connected?",
       "access": "Sign in with Telegram. Read only by default. Sending requires separate permission.",
       "guide": "https://tg.mctl.ai/docs#setup",
       "status": "Unofficial"
@@ -22,6 +23,7 @@
       "name": "Alice",
       "task": "Check devices, control a Yandex Station or run a routine.",
       "endpoint": "https://alice.mctl.ai/mcp",
+      "testPrompt": "Which smart home devices can Alice see?",
       "access": "Yandex ID. Device control requires permission. Speech and custom commands use the optional, unofficial Quasar connection.",
       "guide": "https://alice.mctl.ai/en/setup",
       "status": "Beta"
@@ -31,6 +33,7 @@
       "name": "Job Feed",
       "task": "Find IT jobs in a sample of getmatch listings.",
       "endpoint": "https://jf.mctl.ai/mcp",
+      "testPrompt": "Show the 3 newest jobs in the Job Feed sample.",
       "access": "Public MCP feed. Choose No authentication. Website sign-in is separate.",
       "guide": "https://jf.mctl.ai/",
       "status": "Demo"
@@ -40,6 +43,7 @@
       "name": "Academy catalog",
       "task": "Find AI certification courses.",
       "endpoint": "https://academy.mctl.ai/mcp",
+      "testPrompt": "List the courses in MCTL Academy.",
       "access": "Read-only, no sign-in. In the guide, choose “Use public connection”.",
       "guide": "https://academy.mctl.ai/mcp-guide"
     },
@@ -48,6 +52,7 @@
       "name": "Academy progress",
       "task": "Read personal practice statistics.",
       "endpoint": "https://academy.mctl.ai/mcp/me",
+      "testPrompt": "Show my progress in AI CloudOps Engineer.",
       "access": "Personal data. Requires sign-in and consent.",
       "guide": "https://academy.mctl.ai/mcp-guide"
     }

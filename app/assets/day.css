@@ -171,12 +171,15 @@ body .app {
   border-left: 2px solid color-mix(in srgb, var(--app-color) 66%, transparent);
   color: #e6e8ef;
 }
-.reply svg {
+.reply-mark {
+  display: flex;
   flex-shrink: 0;
   margin-top: 0.18em;
+  color: var(--app-color);
+}
+.reply-mark svg {
   width: 1.1em;
   height: 1.1em;
-  color: var(--app-color);
 }
 .try-link {
   background: var(--ivory);
@@ -288,10 +291,8 @@ body .app {
     transform: scaleX(1);
   }
 }
-@media (max-width: 1199px) {
-  .timeline-status {
-    display: none;
-  }
+.timeline-status::before {
+  content: ' · ';
 }
 .hours button {
   position: relative;
@@ -327,6 +328,20 @@ body .app {
   margin-top: 0.4em;
   letter-spacing: 0.055em;
   color: #abadb9;
+}
+@media (max-width: 1199px), (max-aspect-ratio: 9/10) {
+  .clock:has(.timeline-status) > span:first-child,
+  .timeline-status::before {
+    display: none;
+  }
+  .timeline-status {
+    color: var(--app-color);
+    font-family: var(--day-body);
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
 }
 .small-label {
   color: var(--ember);
@@ -837,7 +852,6 @@ body .app {
     text-align: center;
     text-wrap: balance;
   }
-  /* Include the sparkle in the first line without indenting every line below. */
   .day-layout .reply {
     display: block;
     white-space: pre-line;
@@ -845,10 +859,22 @@ body .app {
     padding: 0;
     color: #d8dbe6;
   }
-  .day-layout .reply svg {
-    display: inline-block;
-    vertical-align: -0.17em;
-    margin: 0 0.4em 0 0;
+  .day-layout .reply-mark {
+    align-items: center;
+    justify-content: center;
+    gap: .6em;
+    margin: 0 0 .35em;
+  }
+  .day-layout .reply-mark::before,
+  .day-layout .reply-mark::after {
+    content: '';
+    width: 4.5em;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, currentColor);
+    opacity: .5;
+  }
+  .day-layout .reply-mark::after {
+    transform: scaleX(-1);
   }
   .day-layout .try-link { grid-area: 5 / 2; justify-self: center; margin-top: 0 }
   .day-layout .day-track { grid-area: 6 / 2 }
@@ -873,8 +899,11 @@ body .app {
     letter-spacing: .015em;
     font-size: clamp(.625rem, 2.78vw, .75rem);
   }
+  .hours .timeline-status {
+    font-size: clamp(.625rem, 2.85vw, .75rem);
+  }
   .day-track .scrub-dot {
-    transform: translateX(calc(45vw / var(--chapters)));
+    margin-left: calc(50% / var(--chapters) - 4.5px);
   }
   .day-track .tap-help {
     display: inline;
@@ -890,6 +919,8 @@ body .app {
   .motion-key { flex: none }
 }
 @media (max-width: 355px) {
+  .day-track .hours { margin-inline: -3vw }
+  .hours .timeline-status { letter-spacing: -.04em }
   .day-track .track-head:has(.tap-help) > span:first-child { display: none }
   .day-track .track-head .tap-help { margin-right: auto }
 }

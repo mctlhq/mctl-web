@@ -9,19 +9,25 @@ const choices = catalog.connections.filter((item) => item.service === props.stor
 const scope = ref(0)
 const entry = computed(() => choices[scope.value])
 const field = useTemplateRef<HTMLInputElement>('field')
+const promptField = useTemplateRef<HTMLElement>('promptField')
 const row = useTemplateRef<HTMLDetailsElement>('row')
 const dialog = useTemplateRef<HTMLDialogElement>('dialog')
 const mounted = useMounted()
 const compact = useMediaQuery('(max-width: 730px), (max-aspect-ratio: 9/10)')
 const inDialog = ref(false)
+type CopyTarget = 'address' | 'prompt'
+const target = ref<CopyTarget>('address')
 const status = ref<'idle' | 'copying' | 'copied' | 'manual'>('idle')
-const copied = computed(() => status.value === 'copied')
+const addressCopied = computed(() => target.value === 'address' && status.value === 'copied')
+const promptCopied = computed(() => target.value === 'prompt' && status.value === 'copied')
+const manual = computed(() => status.value === 'manual' ? target.value : undefined)
 const anchor = 'connect-' + props.story.id
 let attempt = 0
 
 // Clipboard permission prompts can outlive a dialog or an Academy scope switch.
 function resetCopy() {
   attempt++
+  target.value = 'address'
   status.value = 'idle'
 }
 watch(entry, resetCopy, { flush: 'sync' })
@@ -43,18 +49,23 @@ function onClose() {
 }
 defineExpose({ id: props.story.id, openSetup })
 
-async function copy() {
-  const value = entry.value?.endpoint
+async function copy(item: CopyTarget) {
+  const value = item === 'address' ? entry.value?.endpoint : entry.value?.testPrompt
   if (!value || status.value === 'copying') return
   const id = ++attempt
+  target.value = item
   status.value = 'copying'
   try {
     await navigator.clipboard.writeText(value)
     if (attempt === id) status.value = 'copied'
   } catch {
     if (attempt !== id) return
-    field.value?.focus({ preventScroll: true })
-    field.value?.select()
+    if (item === 'address') {
+      field.value?.focus({ preventScroll: true })
+      field.value?.select()
+    } else if (promptField.value) {
+      window.getSelection()?.selectAllChildren(promptField.value)
+    }
     status.value = 'manual'
   }
 }
@@ -126,11 +137,11 @@ function onToggle() {
             <button type="button" :aria-pressed="scope === 1" @click="scope = 1">My progress</button>
           </div>
           <ol class="setup-steps" role="list" aria-label="Setup steps">
-            <li :aria-current="copied ? undefined : 'step'">
+            <li :aria-current="target === 'address' && !addressCopied ? 'step' : undefined">
               <div class="step-title" role="status" aria-atomic="true">
-                <span v-if="copied" class="success">✓ Address copied</span>
-                <template v-else-if="status === 'manual'">Copy the address manually</template>
-                <template v-else-if="status === 'copying'">Copying address…</template>
+                <span v-if="addressCopied" class="success">✓ Address copied</span>
+                <template v-else-if="manual === 'address'">Copy the address manually</template>
+                <template v-else-if="target === 'address' && status === 'copying'">Copying address…</template>
                 <template v-else>Copy the connection address</template>
               </div>
               <div class="endpoint">
@@ -146,14 +157,14 @@ function onToggle() {
                   type="button"
                   :aria-label="'Copy ' + entry.name + ' address'"
                   :aria-disabled="status === 'copying'"
-                  @click="copy"
+                  @click="copy('address')"
                 >
                   Copy
                 </button>
               </div>
-              <p v-if="status === 'manual'">Clipboard access failed. Use your device’s Copy command.</p>
+              <p v-if="manual === 'address'">Clipboard access failed. Use your device’s Copy command.</p>
             </li>
-            <li :aria-current="copied ? 'step' : undefined">
+            <li :aria-current="addressCopied ? 'step' : undefined">
               <strong class="step-title">Add it to your AI assistant</strong>
               <p>Open your assistant’s connector settings and paste the address.</p>
             </li>
@@ -164,15 +175,43 @@ function onToggle() {
               <p>{{ entry.access }}</p>
             </li>
           </ol>
-          <a
-            v-if="entry.guide && entry.guide !== story.link"
-            class="setup-guide"
-            :href="entry.guide"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            View setup guide <DayArrow direction="external" />
-          </a>
+          <div class="setup-finish">
+            <div class="test-prompt">
+              <div>
+                <div class="step-title" role="status" aria-atomic="true">
+                  <span v-if="promptCopied" class="success">✓ Prompt copied</span>
+                  <template v-else-if="manual === 'prompt'">Copy the prompt manually</template>
+                  <template v-else-if="target === 'prompt' && status === 'copying'">Copying prompt…</template>
+                  <template v-else>Try it out</template>
+                </div>
+                <p><q ref="promptField">{{ entry.testPrompt }}</q></p>
+              </div>
+              <button
+                type="button"
+                :aria-label="'Copy ' + entry.name + ' test prompt'"
+                title="Copy prompt"
+                :aria-disabled="status === 'copying'"
+                @click="copy('prompt')"
+              >
+                <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true">
+                  <path v-if="promptCopied" class="success" d="m4 12 5 5L20 6" />
+                  <g v-else>
+                    <rect x="8" y="8" width="13" height="13" rx="2" />
+                    <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2" />
+                  </g>
+                </svg>
+              </button>
+            </div>
+            <a
+              v-if="entry.guide && entry.guide !== story.link"
+              class="setup-guide"
+              :href="entry.guide"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View setup guide <DayArrow direction="external" />
+            </a>
+          </div>
         </template>
         <a v-else :href="story.link">Continue to {{ story.name }} <DayArrow direction="external" /></a>
       </div>
@@ -343,6 +382,33 @@ summary:hover span {
 .setup-steps li:nth-child(2)[aria-current] .step-title {
   color: var(--app-color);
 }
+.setup-finish {
+  border-top: 1px solid var(--rule);
+  margin-top: 1.15rem;
+  padding-top: 0.85rem;
+}
+.test-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 30rem;
+}
+.test-prompt q {
+  user-select: all;
+  -webkit-user-select: all;
+}
+.test-prompt button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: 0.6rem;
+  border: 1px solid var(--rule);
+}
+.test-prompt button:hover {
+  background: #ffffff12;
+}
 .setup-guide {
   width: fit-content;
   margin-top: 0.75rem;
@@ -411,6 +477,24 @@ summary:hover span {
   }
   .endpoint input {
     font-size: clamp(0.75rem, 1.28cqi, 0.88rem);
+  }
+  .setup-finish,
+  .test-prompt > div {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .test-prompt {
+    max-width: none;
+  }
+  .test-prompt .step-title {
+    min-width: 8.75rem;
+  }
+  .test-prompt p {
+    margin: 0;
+  }
+  .setup-guide {
+    margin: 0 0 0 auto;
   }
 }
 @media (max-width: 960px) {

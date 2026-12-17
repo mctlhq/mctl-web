@@ -35,6 +35,9 @@ assert.equal(jpeg.readUInt16BE(frame + 7), 1200)
 const { connections, resources } = JSON.parse(read('agents.json'))
 const ids = new Set(connections.map(item => item.service))
 assert.deepEqual(ids, new Set(['telegram', 'alice', 'job-feed', 'academy']))
+const prompts = connections.map(item => item.testPrompt?.trim())
+assert.ok(prompts.every(Boolean), 'Each connection needs a test prompt')
+assert.equal(new Set(prompts).size, connections.length, 'Use a distinct prompt for each access scope')
 const portal = home.slice(home.indexOf('id="teleports"'))
 for (const id of ids) {
   // A modal inside the hidden mobile app list would leave the room inert.
@@ -43,7 +46,8 @@ for (const id of ids) {
   assert.ok(read('connect/' + id + '/index.html').includes('url=/#connect-' + id), id)
   // A service homepage is not a setup guide. Keep support in the site footer.
   const setup = home.split('id="connect-' + id + '"')[1].split('</details>')[0]
-  const guide = connections.find(item => item.service === id).guide
+  const { guide, testPrompt } = connections.find(item => item.service === id)
+  assert.ok(setup.includes(testPrompt), id + ' must show its default test prompt before hydration')
   const links = [...setup.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(match => match[1])
   assert.deepEqual(links, guide && guide !== new URL(guide).origin + '/' ? [guide] : [], id + ' setup links')
 }
