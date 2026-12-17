@@ -482,6 +482,7 @@ body .app {
   width: 0.85em;
   height: 0.85em;
 }
+.legacy-contact,
 .no-script {
   display: none;
 }

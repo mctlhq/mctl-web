@@ -290,6 +290,7 @@ onMounted(() => {
     </section>
     <section id="apps" class="apps-index" aria-labelledby="apps-heading">
       <div class="day-wrap">
+        <a id="contact" class="legacy-contact" href="/contact/">Contact us</a>
         <!-- Keep existing #how bookmarks pointing at the MCP explanation. -->
         <div id="how" class="apps-intro">
           <h2 id="apps-heading">Connect an app<span>.</span></h2>

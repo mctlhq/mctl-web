@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 
 const read = path => readFileSync('.output/public/' + path, 'utf8')
@@ -27,6 +28,10 @@ for (const path of ['', 'privacy/', 'contact/']) {
   assert.equal(meta('og:image:type'), 'image/jpeg')
 }
 const jpeg = readFileSync('.output/public/img/mctl-room-v2.jpg')
+// Pin the reviewed card, including the compressed scan past its dimensions.
+assert.equal(createHash('sha256').update(jpeg).digest('hex'),
+  '51ead31ceeb3941e4b36a3bd71ec95cd7ad12d72d8ae76b776f1eb40f89e6b69', 'Unexpected or incomplete social card')
+assert.match(home, /<a\b[^>]*id="contact"[^>]*href="\/contact\/"/, 'Legacy contact bookmark')
 assert.equal(jpeg.readUInt16BE(0), 0xffd8)
 const frame = Math.max(...[0xc0, 0xc2].map(marker => jpeg.indexOf(Buffer.from([0xff, marker]))))
 assert.ok(frame > 0, 'Missing JPEG frame')
