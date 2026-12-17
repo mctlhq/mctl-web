@@ -8,15 +8,26 @@ const host = process.env.MCTL_PREVIEW_HOST || 'mctl.ai'
 const image = 'https://' + host + '/img/mctl-room-v2.jpg'
 const home = read('index.html')
 assert.doesNotMatch(home, /\b(?:Claude|ChatGPT)\b/i, 'Keep the homepage assistant-neutral')
-function headTags(html, tag) {
-  const root = parse(html).childNodes.find(node => node.tagName === 'html')
-  const head = root.childNodes.find(node => node.tagName === 'head')
-  return head.childNodes.filter(node => node.tagName === tag)
-    .map(node => Object.fromEntries(node.attrs.map(attr => [attr.name, attr.value])))
+function elements(node, tag) {
+  return (node.childNodes || []).flatMap(child => [
+    ...(child.tagName === tag ? [child] : []), ...elements(child, tag),
+  ])
 }
+function attrs(node) {
+  return Object.fromEntries(node.attrs.map(attr => [attr.name, attr.value]))
+}
+function byId(root, tag, id) {
+  const matches = elements(root, tag).filter(node => attrs(node).id === id)
+  assert.equal(matches.length, 1, id)
+  return matches[0]
+}
+const document = parse(home)
 for (const path of ['', 'privacy/', 'contact/']) {
-  const html = read(path + 'index.html')
-  const tags = headTags(html, 'meta')
+  const page = path ? parse(read(path + 'index.html')) : document
+  const tags = elements(page, 'meta').map(node => {
+    assert.equal(node.parentNode.tagName, 'head', 'Unexpected metadata outside the head')
+    return attrs(node)
+  })
   // The site uses one generic robots policy and no crawler-specific overrides.
   const allowedNames = new Set(['viewport', 'robots', 'description', 'twitter:card', 'twitter:title',
     'twitter:description', 'twitter:image', 'twitter:image:alt'])
@@ -31,8 +42,10 @@ for (const path of ['', 'privacy/', 'contact/']) {
     assert.ok(matches[0].content?.trim())
     return matches[0].content
   }
-  const canonical = headTags(html, 'link').filter(tag => tag.rel === 'canonical')
-  assert.deepEqual(canonical.map(tag => tag.href), ['https://mctl.ai/' + path])
+  const canonical = elements(page, 'link').filter(node =>
+    attrs(node).rel?.toLowerCase().split(/\s+/).includes('canonical'))
+  assert.equal(canonical[0]?.parentNode.tagName, 'head')
+  assert.deepEqual(canonical.map(node => attrs(node).href), ['https://mctl.ai/' + path])
   assert.equal(meta('og:url'), 'https://mctl.ai/' + path)
   assert.equal(meta('robots'), host !== 'mctl.ai' || path === 'privacy/'
     ? 'noindex, follow' : 'max-image-preview:large, max-snippet:-1, max-video-preview:-1')
@@ -50,7 +63,7 @@ const jpeg = readFileSync('.output/public/img/mctl-room-v2.jpg')
 // Pin the reviewed card, including the compressed scan past its dimensions.
 assert.equal(createHash('sha256').update(jpeg).digest('hex'),
   '51ead31ceeb3941e4b36a3bd71ec95cd7ad12d72d8ae76b776f1eb40f89e6b69', 'Unexpected or incomplete social card')
-assert.match(home, /<a\b[^>]*id="contact"[^>]*href="\/contact\/"/, 'Legacy contact bookmark')
+assert.equal(attrs(byId(document, 'a', 'contact')).href, '/contact/')
 assert.equal(jpeg.readUInt16BE(0), 0xffd8)
 const frame = Math.max(...[0xc0, 0xc2].map(marker => jpeg.indexOf(Buffer.from([0xff, marker]))))
 assert.ok(frame > 0, 'Missing JPEG frame')
@@ -64,24 +77,30 @@ assert.deepEqual(ids, new Set(['telegram', 'alice', 'job-feed', 'academy']))
 const prompts = connections.map(item => item.testPrompt?.trim())
 assert.ok(prompts.every(Boolean), 'Each connection needs a test prompt')
 assert.equal(new Set(prompts).size, connections.length, 'Use a distinct prompt for each access scope')
-const portal = home.slice(home.indexOf('id="teleports"'))
+const portal = byId(document, 'div', 'teleports')
+assert.equal(portal.parentNode.tagName, 'body')
 for (const id of ids) {
   // A modal inside the hidden mobile app list would leave the room inert.
-  assert.ok(portal.includes('id="connect-' + id + '-dialog"'), id + ' needs a dialog outside the app list')
-  assert.ok(home.includes('id="connect-' + id + '"'), id)
-  const redirects = headTags(read('connect/' + id + '/index.html'), 'meta')
+  const dialog = byId(document, 'dialog', 'connect-' + id + '-dialog')
+  assert.ok(dialog.parentNode === portal, id + ' needs a dialog in the portal')
+  const setup = byId(document, 'div', 'connect-' + id)
+  assert.equal(setup.parentNode.tagName, 'details')
+  const redirects = elements(parse(read('connect/' + id + '/index.html')), 'meta').map(attrs)
     .filter(tag => tag['http-equiv']?.toLowerCase() === 'refresh')
   assert.deepEqual(redirects.map(tag => tag.content), ['0; url=/#connect-' + id], id)
   // A service homepage is not a setup guide. Keep support in the site footer.
-  const setup = home.split('id="connect-' + id + '"')[1].split('</details>')[0]
-  const { guide, testPrompt } = connections.find(item => item.service === id)
-  assert.ok(setup.includes(testPrompt), id + ' must show its default test prompt before hydration')
-  const links = [...setup.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(match => match[1])
+  const { guide, testPrompt, endpoint } = connections.find(item => item.service === id)
+  assert.deepEqual(elements(setup, 'q').map(node => node.childNodes[0]?.value), [testPrompt])
+  assert.deepEqual(elements(setup, 'input').map(node => attrs(node).value), [endpoint])
+  const links = elements(setup, 'a').map(node => attrs(node).href)
   assert.deepEqual(links, guide && guide !== new URL(guide).origin + '/' ? [guide] : [], id + ' setup links')
 }
-const contact = read('contact/index.html')
-assert.match(contact, /<form\b[\s\S]*?href="\/privacy\/"[\s\S]*?<\/form>/, 'Keep Privacy accessible in the contact form')
-assert.match(contact, /<footer class="day-footer contact-footer" aria-hidden="true">\s*<\/footer>/, 'Keep the Contact footer decorative')
+const contact = parse(read('contact/index.html'))
+const [form] = elements(contact, 'form')
+assert.ok(elements(form, 'a').some(node => attrs(node).href === '/privacy/'))
+const footer = elements(contact, 'footer').find(node => attrs(node).class === 'day-footer contact-footer')
+assert.equal(attrs(footer)['aria-hidden'], 'true')
+assert.equal(footer.childNodes.length, 0)
 console.log('Verified social cards, canonical URLs, robots directives and setup links for ' + host)
 for (const key of ['platform', 'approach']) {
   assert.equal(resources[key], 'https://mctl.ai/agents/' + key + '.json')
