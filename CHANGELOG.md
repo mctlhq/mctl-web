@@ -1,5 +1,44 @@
 # Changelog
 
+## [7.35.0](https://github.com/mctlhq/mctl-web/compare/7.34.2...7.35.0) (2026-12-17)
+
+
+### Features
+
+* **web:** clarify room examples and add copyable setup prompts ([517754c](https://github.com/mctlhq/mctl-web/commit/517754c68c0ae64a269cd301496bdbb610cf48f0))
+* **web:** explore MCP apps in an interactive 3D room ([63d6263](https://github.com/mctlhq/mctl-web/commit/63d6263528e67d7f24d7ee8304056ed8f5db6f3a))
+* **web:** make room controls and MCP setup easier to discover ([2fc8700](https://github.com/mctlhq/mctl-web/commit/2fc87001ee8df26a6d19fe0535d8b497b690c449))
+* **web:** prepare the interactive MCTL room and social previews for release ([b19e4a8](https://github.com/mctlhq/mctl-web/commit/b19e4a8bcd6cffa4dfeb15c8ce58af8893ac8b4f))
+* **web:** prepare the interactive room, social cards and fallback for release ([6a4192b](https://github.com/mctlhq/mctl-web/commit/6a4192b80869b0d8a2a708a34f3a90ed3a6abf9e))
+* **web:** simplify setup links, Contact and the privacy policy ([d227d56](https://github.com/mctlhq/mctl-web/commit/d227d56ef3db7d9331c612a058d4ae2152c54570))
+* **web:** weave the MCTL room mark from translucent 3D particles ([c4d3278](https://github.com/mctlhq/mctl-web/commit/c4d32788766af8b2eecbd6ee00cecdea27501e54))
+
+
+### Bug Fixes
+
+* **deps:** resolve Vite 8.3.7 for CVE-2026-140097 ([106942a](https://github.com/mctlhq/mctl-web/commit/106942ab8487a966fdb5933792ccd9ad45917589))
+* **privacy:** keep one email and response window in Contact ([cd12f19](https://github.com/mctlhq/mctl-web/commit/cd12f19d62e45293247766af6074a7cd70fe399d))
+* **web:** balance scene replies and refine setup, navigation and contact layouts ([14633b2](https://github.com/mctlhq/mctl-web/commit/14633b213bf2dd49548a6293454d1408927bf5db))
+* **web:** check contact editability, both scope controls and copy actions ([d6fdb13](https://github.com/mctlhq/mctl-web/commit/d6fdb13dc364bcd30945af5ef531d70e7a28ac38))
+* **web:** check generated page completeness, contact controls and access descriptions ([addb5be](https://github.com/mctlhq/mctl-web/commit/addb5be5176528f144b9a21a413656924feaf3e1))
+* **web:** enforce named robots policy and reject per-crawler overrides ([7be7fa5](https://github.com/mctlhq/mctl-web/commit/7be7fa592f48f2357d5d1f5d871ce6762e758a63))
+* **web:** fit mobile room, apps and contact screens and serve preview-local cards ([de395c6](https://github.com/mctlhq/mctl-web/commit/de395c621a10af889f45d6a7a18ebd1a662cdb70))
+* **web:** handle keyboard hotspot selection and parse the generated document head ([b8ae0c3](https://github.com/mctlhq/mctl-web/commit/b8ae0c3223cdb423f8e2c77dfae9266411a24e4d))
+* **web:** inspect noscript metadata for redirects during static validation ([4504cf2](https://github.com/mctlhq/mctl-web/commit/4504cf2ac08d2ef320d42a1c433b813860bd0cc0))
+* **web:** invalidate pending scene initialization on context loss and check unique DOM targets ([d6482af](https://github.com/mctlhq/mctl-web/commit/d6482afa66fb1a780b6cf6edb96ca3cd5d0ca38d))
+* **web:** keep contact footer in view on tall laptops ([4e627e9](https://github.com/mctlhq/mctl-web/commit/4e627e9f1a7c2be8ada591696cf25e79b2dc0eed))
+* **web:** keep setup dialogs visible from the mobile room ([b2dc990](https://github.com/mctlhq/mctl-web/commit/b2dc99020c8f24752a0a243df70f6f7f80573cf9))
+* **web:** lead with the mobile headline and keep app copy assistant-neutral ([4c899ee](https://github.com/mctlhq/mctl-web/commit/4c899ee17ac706fec9e73e895785f5bb1e9507cd))
+* **web:** match contact controls to the neutral palette and keep privacy in the footer ([142b020](https://github.com/mctlhq/mctl-web/commit/142b020e4feeaf5f4df63e7a536501a2a528d718))
+* **web:** preserve legacy contact navigation and verify the full social card ([03a57a4](https://github.com/mctlhq/mctl-web/commit/03a57a49f8df55d1bdbbe8e58d598add1d0aef63))
+* **web:** reject unintended page refreshes and hide inert copy controls without JS ([6a39ab7](https://github.com/mctlhq/mctl-web/commit/6a39ab7a95371660c81c37bb5649a50ab8ff7a84))
+* **web:** resolve cards at runtime and preserve public bookmark destinations ([e087470](https://github.com/mctlhq/mctl-web/commit/e087470ca611ccb5d15f50c8ed7a0978ab1d5092))
+* **web:** retain directory bookmarks and job browsing and check both Academy scopes ([3df294c](https://github.com/mctlhq/mctl-web/commit/3df294c88dd9b49859eeb80cd490b7f3b3d106cc))
+* **web:** retain keyboard focus across room views and verify robots directives ([ca7fccc](https://github.com/mctlhq/mctl-web/commit/ca7fccc5285c02c77821aa0e482fe04b991763a2))
+* **web:** validate both browser modes, exact static redirects and privacy sections ([c3a316b](https://github.com/mctlhq/mctl-web/commit/c3a316b2ff704c47fa8cb18496a51b7b168d29e2))
+* **web:** validate HTML parsing, inherited form state and visible permissions ([a82697e](https://github.com/mctlhq/mctl-web/commit/a82697e46529619c9a08b7853d9af0b98704f9b9))
+* **web:** verify rendered page structure, canonical links and dialog placement ([e8855ce](https://github.com/mctlhq/mctl-web/commit/e8855ce46c7a3f0c806a946935debf69ce5e5a87))
+
 ## [7.34.2](https://github.com/mctlhq/mctl-web/compare/7.34.1...7.34.2) (2026-12-15)
 
 
