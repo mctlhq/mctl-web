@@ -28,18 +28,16 @@ useEventListener('scroll', updateChapter, { passive: true })
 useEventListener('hashchange', updateChapter)
 onMounted(updateChapter)
 
-useHead({
-  title: 'Privacy Policy — MCTL',
-  meta: [
-    { name: 'robots', content: 'noindex, follow' },
-    {
-      name: 'description',
-      content:
-        'Privacy Policy for the MCTL platform. Learn what data we collect, how we use it, and how to request deletion.',
-    },
-    { property: 'og:title', content: 'Privacy Policy — MCTL' },
-    { property: 'og:url', content: 'https://mctl.ai/privacy/' },
-  ],
+const title = 'Privacy Policy — MCTL'
+const description = 'Learn what data MCTL collects, how we use it, and how to request deletion.'
+useSeoMeta({
+  title,
+  ogTitle: title,
+  twitterTitle: title,
+  description,
+  ogDescription: description,
+  twitterDescription: description,
+  robots: 'noindex, follow',
 })
 </script>
 
@@ -97,7 +95,7 @@ useHead({
         </p>
         <p>
           Signing in does not grant access to your code. Deploying from GitHub requires a separate step to
-          <a href="https://docs.mctl.ai/guides/deploy-first-app">authorize repository access</a>.
+          authorize repository access.
         </p>
 
         <h3>2.2 Platform Activity</h3>

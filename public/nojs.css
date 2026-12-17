@@ -1,9 +1,2 @@
-.site-head .burger, .site-head .theme, #apps-button, #explain { display: none !important; }
-.site-head #nav { display:flex; position:static; flex-wrap:wrap; padding:0; border:none; gap:1rem }
-.site-head .bar { flex-wrap:wrap; height:auto; padding-block:.7rem; gap:.8rem }
-.site-head #picker { display:none }
-.site-head { position:relative }
-#release-demo #composer { display:none }
-.legacy-link { display: none; }
-.legacy-link:target { display: block !important; padding-block: 1.5rem; }
-.legacy-link::after { content: attr(aria-label); }
+.motion-key,.room-hotspot,.hours,.track-head,.scope-switch,.endpoint button{display:none!important}
+.no-script{display:block;margin-top:1rem;text-decoration:underline}

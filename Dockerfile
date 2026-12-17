@@ -17,11 +17,13 @@ COPY . .
 # build.yml's, which passes none) an empty sitekey. `render()` then returns
 # at `if (!sitekey)`, the widget never appears, and both gated forms reject
 # every submission with no way for the user to proceed.
+ARG MCTL_PREVIEW_HOST
 ARG NUXT_PUBLIC_TURNSTILE_SITE_KEY
 RUN if [ -z "$NUXT_PUBLIC_TURNSTILE_SITE_KEY" ]; then \
       unset NUXT_PUBLIC_TURNSTILE_SITE_KEY; \
     fi; \
     npm run generate
+RUN node scripts/verify-site.mjs
 # Hash every inline executable script in the built HTML and write the two CSP
 # includes: security-headers.conf with the enforced script-src carrying those
 # hashes instead of 'unsafe-inline', and the Report-Only header. `verify` then

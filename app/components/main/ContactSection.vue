@@ -16,6 +16,10 @@ const { t } = useI18n()
 
 <style lang="scss" scoped>
 .contact-section {
+  --accent: var(--ink);
+  --color-accent: var(--accent);
+  --control-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+
   &__intro {
     margin-bottom: 48px;
   }

@@ -1,23 +1,25 @@
 # mctl-web
 
-Landing page for the mctl.ai platform.
+MCTL connects Telegram, Alice, Job Feed and Academy to AI assistants through MCP.
 
-## What It Does
+## Public routes
 
-mctl-web serves the public-facing website for mctl.ai — an app directory, a developer onboarding page and an interactive walkthrough. MCP connector setup is at docs.mctl.ai/mcp/connecting; MCP clients sign in through api.mctl.ai's own OAuth, not through this site. The Nuxt 4 SPA runs in an nginx container while a Cloudflare Worker handles the serverless API (OAuth, form submissions, team checks).
+The homepage shows sample conversations and a desk scene with a static fallback. Glovo is in development. Setup instructions at `/#apps` use the same directory as the read-only WebMCP tool and `/agents.json`. The contact form lives at `/contact/`. The platform and walkthrough pages are excluded from this build.
 
-The contact and invitation forms use the existing Worker. The invitation form now lives at `/platform/#request-access`. Bookmarks to `/#request-access` and sign-in callbacks still enter through the homepage. Existing account state stays in memory when the router navigates to the form.
+## Social preview
 
-The `/approach/` walkthrough runs in the browser using fixed samples. It pauses for human review after six simulated MCP calls. Reviewers can try the preview before choosing to hold or approve. No production call is made by the walkthrough. The optional WebMCP tools read the public `/agents.json` directory and the simulated transcript only.
+For preview builds set `MCTL_PREVIEW_HOST` to the preview hostname without a scheme, e.g. `mctl-web-d5fd53.mctl.ai`. Pass it as a Docker build argument or export it before generation and verification. This selects the local card and marks preview pages noindex. Production builds omit the variable. Canonical URLs always point to mctl.ai.
+
+Run `npm run generate` and `node scripts/verify-site.mjs`. When replacing the room card, version its filename and update the corresponding check. Verify the image URL returns the new image before sharing a fresh link.
 
 ## Architecture
 
 ```
                         ┌─────────────────────────────────┐
-                        │      Nuxt SPA Layer (nginx)      │
+                        │      Nuxt SSG Layer (nginx)      │
                         │                                  │
-  Browser ─(HTTPS)────► │  /           → SPA (index.html)  │
-                        │  /platform/  → Access form       │
+  Browser ─(HTTPS)────► │  /           → SSG (index.html)  │
+                        │  /contact/   → Contact form       │
                         │  /_nuxt/*    → immutable assets   │
                         │  /healthz    → 200 OK            │
                         └─────────────────────────────────┘
@@ -85,14 +87,14 @@ mctl-web/
 │   └── pages/
 │       ├── index.vue               # landing page (assembles all sections)
 │       ├── docs/index.vue          # platform documentation
-│       └── mcp/index.vue           # MCP connector (auth + client configs)
+│       └── contact/index.vue       # public contact form
 ├── public/
 │   └── img/                        # SVG icons, og-image, favicon
 ├── cloudflare-worker/
 │   ├── index.js                    # Worker logic (OAuth, forms, proxy)
 │   ├── wrangler.toml               # Routes, env vars
 │   └── README.md                   # Worker setup guide
-├── nuxt.config.ts                  # ssr:false, prerender crawlLinks, head meta
+├── nuxt.config.ts                  # ssr:true, prerender crawlLinks, head meta
 ├── Dockerfile                      # multi-stage: node builder → nginx:alpine
 ├── nginx.conf                      # Prerendered routes, 404 page, /_nuxt/ cache, headers
 ├── .env.example

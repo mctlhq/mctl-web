@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+
+const read = path => readFileSync('.output/public/' + path, 'utf8')
+const host = process.env.MCTL_PREVIEW_HOST || 'mctl.ai'
+const image = 'https://' + host + '/img/mctl-room-v1.jpg'
+const home = read('index.html')
+for (const path of ['', 'privacy/', 'contact/']) {
+  const html = read(path + 'index.html')
+  function meta(key) {
+    const matches = [...html.matchAll(new RegExp('<meta (?:name|property)="' + key + '" content="([^"]+)"', 'g'))]
+    assert.equal(matches.length, 1, path + ' ' + key)
+    return matches[0][1]
+  }
+  assert.ok(html.includes('<link rel="canonical" href="https://mctl.ai/' + path + '">'))
+  assert.equal(meta('og:url'), 'https://mctl.ai/' + path)
+  assert.equal(meta('robots').includes('noindex'), host !== 'mctl.ai' || path === 'privacy/')
+  assert.equal(meta('og:title'), meta('twitter:title'))
+  assert.equal(meta('og:description'), meta('description'))
+  assert.equal(meta('twitter:description'), meta('description'))
+  assert.equal(meta('og:image'), image)
+  assert.equal(meta('twitter:image'), image)
+  assert.equal(meta('og:image:alt'), meta('twitter:image:alt'))
+  assert.equal(meta('og:image:width'), '1200')
+  assert.equal(meta('og:image:height'), '630')
+  assert.equal(meta('og:image:type'), 'image/jpeg')
+}
+const jpeg = readFileSync('.output/public/img/mctl-room-v1.jpg')
+assert.equal(jpeg.readUInt16BE(0), 0xffd8)
+const frame = Math.max(...[0xc0, 0xc2].map(marker => jpeg.indexOf(Buffer.from([0xff, marker]))))
+assert.ok(frame > 0, 'Missing JPEG frame')
+assert.equal(jpeg.readUInt16BE(frame + 5), 630)
+assert.equal(jpeg.readUInt16BE(frame + 7), 1200)
+const ids = new Set(JSON.parse(read('agents.json')).connections.map(item => item.service))
+assert.deepEqual(ids, new Set(['telegram', 'alice', 'job-feed', 'academy']))
+for (const id of ids) {
+  assert.ok(home.includes('id="connect-' + id + '"'), id)
+  assert.ok(read('connect/' + id + '/index.html').includes('url=/#connect-' + id), id)
+}
+console.log('Verified social cards, canonical URLs, robots directives and setup links for ' + host)
