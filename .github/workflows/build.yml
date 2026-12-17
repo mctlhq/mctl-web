@@ -109,14 +109,14 @@ jobs:
           cache-to: type=gha,mode=max
           build-args: APP_VERSION=pr-${{ github.event.pull_request.number }}
 
-      - name: Check Academy scopes and contact fields in Chrome
+      - name: Check connection scopes and contact fields in Chrome
         if: steps.scope.outputs.needed == 'true'
         env:
           IMAGE: ${{ steps.meta.outputs.tags }}
         run: |
           container=$(docker run -d -p 127.0.0.1:45193:8080 "$IMAGE")
           trap 'docker rm -f "$container"' EXIT
-          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:45193/readyz
+          curl --retry 10 --retry-all-errors --max-time 3 --retry-delay 1 -fsS http://127.0.0.1:45193/readyz
           node scripts/check-setup.mjs
 
       - name: Notify Telegram on failure
