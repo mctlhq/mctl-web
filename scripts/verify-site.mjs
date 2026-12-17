@@ -17,8 +17,16 @@ function headTags(html, tag) {
 for (const path of ['', 'privacy/', 'contact/']) {
   const html = read(path + 'index.html')
   const tags = headTags(html, 'meta')
+  // The site uses one generic robots policy and no crawler-specific overrides.
+  const allowedNames = new Set(['viewport', 'robots', 'description', 'twitter:card', 'twitter:title',
+    'twitter:description', 'twitter:image', 'twitter:image:alt'])
+  for (const tag of tags) {
+    if (tag.name !== undefined) assert.ok(allowedNames.has(tag.name), 'Unexpected metadata name ' + tag.name)
+    if (tag.property !== undefined) assert.ok(tag.property.startsWith('og:') && !tag.name)
+  }
   function meta(key) {
-    const matches = tags.filter(tag => (tag.name || tag.property)?.toLowerCase() === key)
+    const attr = key.startsWith('og:') ? 'property' : 'name'
+    const matches = tags.filter(tag => tag[attr]?.toLowerCase() === key)
     assert.equal(matches.length, 1, path + ' ' + key)
     assert.ok(matches[0].content?.trim())
     return matches[0].content
