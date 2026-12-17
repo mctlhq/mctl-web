@@ -16,7 +16,8 @@ for (const path of ['', 'privacy/', 'contact/']) {
   }
   assert.ok(html.includes('<link rel="canonical" href="https://mctl.ai/' + path + '">'))
   assert.equal(meta('og:url'), 'https://mctl.ai/' + path)
-  assert.equal(meta('robots').includes('noindex'), host !== 'mctl.ai' || path === 'privacy/')
+  const directives = meta('robots').toLowerCase().split(',').map(value => value.trim())
+  assert.equal(directives.includes('noindex'), host !== 'mctl.ai' || path === 'privacy/')
   assert.equal(meta('og:title'), meta('twitter:title'))
   assert.equal(meta('og:description'), meta('description'))
   assert.equal(meta('twitter:description'), meta('description'))
