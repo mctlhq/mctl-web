@@ -984,24 +984,28 @@ body::before {
 .fold[open] summary svg {
   transform: rotate(45deg);
 }
+.privacy-page {
+  --accent: var(--ink);
+}
 .policy-width {
   max-width: 1140px;
 }
 .policy-banner {
   border-bottom: 1px solid var(--line);
-  padding-block: clamp(42px, 5vw, 74px) clamp(28px, 3vw, 46px);
+  padding-block: clamp(24px, 3vw, 46px);
 }
 .policy-banner h1 {
-  font-size: clamp(2.6rem, 5.2vw, 4.75rem);
+  font: 400 clamp(2.4rem, 4.4vw, 4.25rem) / 1.08 var(--story-font);
   letter-spacing: -0.055em;
-  line-height: 1.08;
-  margin: 16px 0;
+  margin: 0 0 12px;
 }
 .policy-date {
   display: flex;
   align-items: center;
   gap: 8px 28px;
   flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.91rem;
 }
 .policy-date p {
   margin: 0;
@@ -1011,7 +1015,7 @@ body::before {
   grid-template-columns: minmax(230px, 1fr) minmax(0, var(--mctl-layout-prose-width));
   align-items: start;
   gap: clamp(32px, 5vw, 84px);
-  padding-block: clamp(32px, 4.3vw, 68px) 80px;
+  padding-block: clamp(24px, 3vw, 46px) 56px;
 }
 .contents {
   position: sticky;
@@ -1062,26 +1066,26 @@ body::before {
 }
 .policy-text {
   font-size: 1.0625rem;
-  line-height: 1.72;
+  line-height: 1.58;
   color: var(--muted);
   width: 100%;
   min-width: 0;
 }
 .policy-text p {
   line-height: inherit;
-  margin: 0 0 16px;
+  margin: 0 0 0.75em;
 }
 .policy-text h2,
 .policy-text h3,
-.policy-text strong {
+.policy-text strong,
+.retention dt {
   color: var(--surface-fg);
 }
 .policy-text h2 {
-  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  font: 500 clamp(1.45rem, 2.1vw, 1.8rem) / 1.2 var(--story-font);
   letter-spacing: -0.04em;
-  line-height: 1.15;
-  margin: 46px 0 20px;
-  padding-top: 42px;
+  margin: 28px 0 12px;
+  padding-top: 24px;
   border-top: 1px solid var(--line);
   scroll-margin-top: calc(var(--site-header-height) + 20px);
 }
@@ -1090,12 +1094,21 @@ body::before {
   margin-top: 0;
   padding: 0;
 }
-.policy-text h2:focus {
-  outline: none;
-}
 .policy-text h3 {
-  font-size: 1.32rem;
-  margin: 30px 0 12px;
+  font-size: 1.16rem;
+  margin: 1.2em 0 0.35em;
+}
+.retention {
+  display: grid;
+  grid-template-columns: minmax(8rem, 25%) 1fr;
+  gap: 0.75em 1.25em;
+  margin: 0;
+}
+.retention dt {
+  font-weight: 550;
+}
+.retention dd {
+  margin: 0;
 }
 .policy-text ul {
   list-style: disc;
@@ -1114,7 +1127,7 @@ body::before {
   text-decoration-color: var(--accent);
 }
 .policy-text a:hover {
-  color: var(--accent);
+  text-decoration-thickness: 2px;
 }
 .policy-text code {
   font: 500 0.91em var(--font-mono);
@@ -1130,7 +1143,7 @@ body::before {
   }
   .policy-layout {
     grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
+    gap: 20px;
     padding-block: 20px 44px;
   }
   .contents {
@@ -1151,9 +1164,14 @@ body::before {
   .policy-text {
     font-size: 1rem;
   }
-  .policy-text h2 {
-    margin: 32px 0 16px;
-    padding-top: 32px;
+}
+@media (max-width: 580px) {
+  .retention {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .retention dd + dt {
+    margin-top: 0.75em;
   }
 }
 .form-notice {

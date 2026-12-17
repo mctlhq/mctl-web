@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { useMediaQuery, useMounted } from '@vueuse/core'
-import { contactTopic } from '~/lib/contactTopic'
 import type { stories } from '~/lib/day/stories'
 
 const props = defineProps<{ story: (typeof stories)[number] }>()
@@ -18,7 +17,6 @@ const inDialog = ref(false)
 const status = ref<'idle' | 'copying' | 'copied' | 'manual'>('idle')
 const copied = computed(() => status.value === 'copied')
 const anchor = 'connect-' + props.story.id
-const contactHref = contactTopic(props.story.id)?.href ?? '/contact/'
 let attempt = 0
 
 // Clipboard permission prompts can outlive a dialog or an Academy scope switch.
@@ -166,20 +164,15 @@ function onToggle() {
               <p>{{ entry.access }}</p>
             </li>
           </ol>
-          <div class="guides">
-            <a
-              v-if="entry.guide && entry.guide !== story.link"
-              :href="entry.guide"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View setup guide <DayArrow direction="external" />
-            </a>
-            <a :href="story.link" target="_blank" rel="noopener noreferrer">
-              Open {{ story.name }} <DayArrow direction="external" />
-            </a>
-            <a :href="contactHref">Contact</a>
-          </div>
+          <a
+            v-if="entry.guide && entry.guide !== story.link"
+            class="setup-guide"
+            :href="entry.guide"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View setup guide <DayArrow direction="external" />
+          </a>
         </template>
         <a v-else :href="story.link">Continue to {{ story.name }} <DayArrow direction="external" /></a>
       </div>
@@ -217,8 +210,7 @@ function onToggle() {
 .setup-heading,
 .setup-action,
 .endpoint,
-.guides,
-.guides a,
+.setup-guide,
 .scope-switch {
   display: flex;
   align-items: center;
@@ -351,24 +343,15 @@ summary:hover span {
 .setup-steps li:nth-child(2)[aria-current] .step-title {
   color: var(--app-color);
 }
-.guides {
-  flex-wrap: wrap;
-  gap: 0 1.25rem;
-  border-top: 1px solid var(--rule);
-  padding-top: 0.55rem;
-  margin-top: 1.25rem;
-}
-.guides a {
+.setup-guide {
+  width: fit-content;
+  margin-top: 0.75rem;
   gap: 0.35em;
   min-height: 44px;
   font-size: 0.92rem;
   font-weight: 500;
 }
-.guides a:last-child {
-  color: #c2c3c9;
-  margin-left: auto;
-}
-.guides a:hover {
+.setup-guide:hover {
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
@@ -429,14 +412,6 @@ summary:hover span {
   .endpoint input {
     font-size: clamp(0.75rem, 1.28cqi, 0.88rem);
   }
-  .guides {
-    border: 0;
-    margin-top: 0.5rem;
-    padding: 0;
-  }
-  .guides a:last-child {
-    margin-left: 0;
-  }
 }
 @media (max-width: 960px) {
   .setup {
@@ -460,12 +435,6 @@ summary:hover span {
   .endpoint button {
     padding-inline: 0.6rem;
   }
-  .guides {
-    gap: 0 0.8rem;
-  }
-  .guides a {
-    font-size: 0.85rem;
-  }
 }
 @container (max-width: 19rem) {
   .endpoint {
@@ -485,10 +454,6 @@ summary:hover span {
   }
   .setup-steps {
     gap: 0.8rem;
-  }
-  .guides {
-    margin-top: 0.75rem;
-    padding-top: 0.3rem;
   }
 }
 </style>

@@ -40,8 +40,8 @@
       "name": "Academy catalog",
       "task": "Find AI certification courses.",
       "endpoint": "https://academy.mctl.ai/mcp",
-      "access": "Public read-only catalog. No sign-in.",
-      "guide": "https://academy.mctl.ai/"
+      "access": "Read-only, no sign-in. In the guide, choose “Use public connection”.",
+      "guide": "https://academy.mctl.ai/mcp-guide"
     },
     {
       "service": "academy",
@@ -49,7 +49,7 @@
       "task": "Read personal practice statistics.",
       "endpoint": "https://academy.mctl.ai/mcp/me",
       "access": "Personal data. Requires sign-in and consent.",
-      "guide": "https://academy.mctl.ai/"
+      "guide": "https://academy.mctl.ai/mcp-guide"
     }
   ]
 }

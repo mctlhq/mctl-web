@@ -242,8 +242,8 @@ const translations: Record<string, Record<string, string>> = {
 
     // Contact
     'contact.tag': 'Contact',
-    'contact.title': 'Contact MCTL',
-    'contact.privacy': 'We’ll use your email to reply to your message.',
+    'contact.title': 'Contact us',
+    'contact.privacy': 'We’ll reply by email.',
     'contact.intro': 'Which app and assistant do you use?',
     'contact.label.name': 'Name',
     'contact.placeholder.name': 'Your name',

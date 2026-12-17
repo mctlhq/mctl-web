@@ -32,7 +32,8 @@ const frame = Math.max(...[0xc0, 0xc2].map(marker => jpeg.indexOf(Buffer.from([0
 assert.ok(frame > 0, 'Missing JPEG frame')
 assert.equal(jpeg.readUInt16BE(frame + 5), 630)
 assert.equal(jpeg.readUInt16BE(frame + 7), 1200)
-const ids = new Set(JSON.parse(read('agents.json')).connections.map(item => item.service))
+const { connections, resources } = JSON.parse(read('agents.json'))
+const ids = new Set(connections.map(item => item.service))
 assert.deepEqual(ids, new Set(['telegram', 'alice', 'job-feed', 'academy']))
 const portal = home.slice(home.indexOf('id="teleports"'))
 for (const id of ids) {
@@ -40,9 +41,16 @@ for (const id of ids) {
   assert.ok(portal.includes('id="connect-' + id + '-dialog"'), id + ' needs a dialog outside the app list')
   assert.ok(home.includes('id="connect-' + id + '"'), id)
   assert.ok(read('connect/' + id + '/index.html').includes('url=/#connect-' + id), id)
+  // A service homepage is not a setup guide. Keep support in the site footer.
+  const setup = home.split('id="connect-' + id + '"')[1].split('</details>')[0]
+  const guide = connections.find(item => item.service === id).guide
+  const links = [...setup.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(match => match[1])
+  assert.deepEqual(links, guide && guide !== new URL(guide).origin + '/' ? [guide] : [], id + ' setup links')
 }
+const contact = read('contact/index.html')
+assert.match(contact, /<form\b[\s\S]*?href="\/privacy\/"[\s\S]*?<\/form>/, 'Keep Privacy accessible in the contact form')
+assert.match(contact, /<footer class="day-footer contact-footer" aria-hidden="true">\s*<\/footer>/, 'Keep the Contact footer decorative')
 console.log('Verified social cards, canonical URLs, robots directives and setup links for ' + host)
-const { resources } = JSON.parse(read('agents.json'))
 for (const key of ['platform', 'approach']) {
   assert.equal(resources[key], 'https://mctl.ai/agents/' + key + '.json')
   assert.ok(JSON.parse(read('agents/' + key + '.json')).name)

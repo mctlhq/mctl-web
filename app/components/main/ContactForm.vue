@@ -159,7 +159,12 @@ const onSubmit = handleSubmit(async (formData) => {
     </BaseFormField>
 
     <div class="form-notice">
-      <p>{{ t('contact.privacy') }}</p>
+      <p>
+        {{ t('contact.privacy') }}
+        <a href="/privacy/" target="_blank" rel="noopener noreferrer">
+          {{ t('footer.privacy') }} <DayArrow direction="external" />
+        </a>
+      </p>
     </div>
     <div ref="turnstileEl" class="contact-form__turnstile" />
     <BaseTurnstileNotice
@@ -171,6 +176,17 @@ const onSubmit = handleSubmit(async (formData) => {
 
 <style lang="scss" scoped>
 .contact-form {
+  .form-notice p {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 0.5rem;
+    margin: 0;
+  }
+
+  .form-notice a { gap: 0.2em }
+
   &__turnstile {
     margin-top: 16px;
   }

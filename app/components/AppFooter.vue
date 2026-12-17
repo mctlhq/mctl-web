@@ -10,13 +10,14 @@ const contactHref = computed(() => {
 </script>
 
 <template>
-  <footer class="day-footer">
+  <footer v-if="route.name === 'contact'" class="day-footer contact-footer" aria-hidden="true" />
+  <footer v-else class="day-footer">
     <div class="day-wrap">
       <a class="day-logo" href="/" aria-label="MCTL home"><span>M</span>CTL</a>
       <nav aria-label="Footer">
-        <a v-if="$route.path === '/privacy/'" href="/#apps">Connect an app</a>
-        <a v-if="$route.path !== '/contact/'" :href="contactHref">Contact</a>
-        <a v-if="$route.path !== '/privacy/'" href="/privacy/">Privacy</a>
+        <a v-if="route.name === 'privacy'" href="/#apps">Connect an app</a>
+        <a :href="contactHref">Contact</a>
+        <a v-if="route.name !== 'privacy'" href="/privacy/">Privacy</a>
       </nav>
     </div>
   </footer>

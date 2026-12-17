@@ -90,6 +90,16 @@ function removeTopic() {
 </style>
 
 <style scoped>
+:global(.app .main:has(> #contact)) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#contact h1 {
+  font-family: var(--story-font);
+  font-weight: 450;
+  letter-spacing: -0.045em;
+}
 @media (max-width: 730px), (max-height: 1200px) {
   #contact {
     padding-block: clamp(8px, 10dvh - 50px, 44px);
@@ -117,7 +127,7 @@ function removeTopic() {
   #contact :deep(textarea) { height: clamp(68px, 50dvh - 255px, 245px) }
 }
 @media (max-width: 730px) {
-  :global(.app .main:has(> #contact)) { display: flex; flex-direction: column }
+  #contact { padding-bottom: max(12px, env(safe-area-inset-bottom)) }
   #contact, #contact :deep(.base-container), #contact :deep(.contact-form),
   #contact :deep(.base-form-field:has(textarea)), #contact :deep(.base-textarea) {
     display: flex;

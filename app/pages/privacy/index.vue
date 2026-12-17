@@ -43,239 +43,190 @@ useSeoMeta({
 
 <template>
   <div class="privacy-page">
-    <div class="ecosystem-field policy-banner">
+    <header class="policy-banner">
       <div class="base-container mctl-site-container policy-width">
-        <p class="mctl-site-hero__eyebrow">MCTL · Legal</p>
         <h1>Privacy Policy</h1>
         <div class="policy-date">
-          <p>Effective date: October 19, 2026</p>
-          <p>Sign-in details clarified on December 12, 2026</p>
+          <p>Effective <time datetime="2026-10-19">October 19, 2026</time></p>
+          <p>Sign-in details clarified <time datetime="2026-12-12">December 12, 2026</time></p>
         </div>
       </div>
-    </div>
+    </header>
     <div class="base-container mctl-site-container policy-width policy-layout">
       <details ref="contents" class="contents" open>
         <summary>On this page</summary>
         <nav aria-label="Privacy policy sections" @click.exact="syncContents">
           <ol>
-            <li><a href="#overview">Overview</a></li>
-            <li><a href="#data-we-collect">Data We Collect</a></li>
-            <li><a href="#how-we-use-your-data">How We Use Your Data</a></li>
-            <li><a href="#data-retention">Data Retention</a></li>
-            <li><a href="#third-party-services">Third-Party Services</a></li>
+            <li><a href="#overview">At a glance</a></li>
+            <li><a href="#data-we-collect">What we collect</a></li>
+            <li><a href="#how-we-use-your-data">How we use data</a></li>
+            <li><a href="#data-retention">How long we keep it</a></li>
+            <li><a href="#third-party-services">Service providers</a></li>
             <li><a href="#security">Security</a></li>
-            <li><a href="#your-rights">Your Rights</a></li>
-            <li><a href="#changes-to-this-policy">Changes to This Policy</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#your-rights">Your rights</a></li>
+            <li><a href="#contact">Privacy requests</a></li>
+            <li><a href="#changes-to-this-policy">Policy changes</a></li>
           </ol>
         </nav>
       </details>
       <article class="mctl-site-prose policy-text" aria-label="MCTL privacy policy">
-        <h2 id="overview" tabindex="-1">1. Overview</h2>
+        <h2 id="overview" tabindex="-1">At a glance</h2>
         <p>
-          MCTL ("we", "our", "us") operates the mctl.ai platform (the "Service"). This policy explains what data
-          we collect, why we collect it, how we use and protect it, and your rights over it. By using the
-          Service you agree to this policy.
-        </p>
-        <p><a href="#contact">Contact us about privacy or your data</a></p>
-
-        <h2 id="data-we-collect" tabindex="-1">2. Data We Collect</h2>
-
-        <h3>2.1 Account Sign-In</h3>
-        <p>
-          You can request an invitation without signing in (section 2.4). Invited users sign in with GitHub
-          through ZITADEL, the identity service we host at auth.mctl.ai. The website receives your account ID,
-          GitHub username and user ID, verified email address and display name, if supplied.
-        </p>
-        <p>
-          <strong>Direct GitHub OAuth.</strong> If you use the older sign-in flow, MCTL requests
-          <code>read:user</code> and <code>user:email</code> to read your GitHub profile (username, user ID,
-          display name and avatar URL) and email addresses. Sign-in requires a verified primary email address.
-          If GitHub does not return one, sign-in stops. A public profile email cannot substitute for it.
-        </p>
-        <p>
-          Signing in does not grant access to your code. Deploying from GitHub requires a separate step to
-          authorize repository access.
+          MCTL operates mctl.ai. By using the service you agree to this policy.
+          We never sell your data or use it for advertising.
+          <a href="#contact">Ask about your data or request deletion</a>.
         </p>
 
-        <h3>2.2 Platform Activity</h3>
-        <p>While you use the Service we record:</p>
-        <ul>
-          <li>Operations triggered through the API or MCP connector (deploy, scale, rollback, etc.)</li>
-          <li>Workflow execution results and status</li>
-          <li>API request timestamps and HTTP status codes (for security and debugging)</li>
-        </ul>
-        <p>We do not record the content of your source code or environment variable values.</p>
-
-        <h3>2.3 Sessions and Tokens</h3>
+        <h2 id="data-we-collect" tabindex="-1">What we collect</h2>
         <p>
-          For ZITADEL sign-in on mctl.ai, we store your identity and ID token on the server. An HttpOnly cookie
-          in your browser identifies your session. The session ends when the ID token expires or after eight
-          hours, whichever comes first. The developer portal at app.mctl.ai also uses a cookie to identify a
-          server-side session.
+          <strong>Contact form.</strong> The form sends your name, email, message, selected app (if any)
+          and submission time to our team via Telegram. We reply by email. Cloudflare Turnstile uses
+          your IP address to check for abuse.
         </p>
         <p>
-          Your browser can remember your sign-in method in <code>localStorage</code>. The direct
-          GitHub flow stores a signed profile there, including your username, user ID, name, email and avatar
-          URL. That profile is valid for up to eight hours to complete a workspace request.
+          <strong>Room hint.</strong> Your browser uses <code>localStorage</code> to hide the tip
+          once you’ve explored the room.
         </p>
         <p>
-          Your MCP client or the <code>mctl</code> CLI stores the API tokens it receives. Section 4 lists the
-          token lifetimes.
-        </p>
-
-        <h3>2.4 Invitation Requests</h3>
-        <p>
-          When you request an invitation, we save your name, contact email, optional GitHub username and project
-          description to review your request and reply to you. These details are provided by you, not verified
-          through GitHub. A request does not create an account or workspace and does not grant access.
+          <strong>Analytics.</strong> We measure visits and referrals on mctl.ai and docs.mctl.ai with
+          Umami, an open-source tool we host at stats.mctl.ai. It uses no cookies and shares no analytics with third parties.
         </p>
         <p>
-          Saved requests expire from our request store after 90 days. A copy is sent to our private Telegram
-          review channel; those messages follow the channel's retention settings and are not automatically
-          removed by expiry in the request store. <a href="#contact">Ask us to delete your invitation request</a>
-          and its notification copy.
+          Each page view records the URL (including campaign parameters like <code>utm_source</code>),
+          referrer, browser, operating system, device type, screen size and language. Umami derives your
+          country, region and city from your IP address. It uses your IP address and user agent to
+          create an anonymous visitor ID without storing the IP address.
         </p>
 
-        <h3>2.5 Website Analytics</h3>
+        <h3>Invitations and sign-in</h3>
         <p>
-          To learn how many people visit mctl.ai and the documentation at docs.mctl.ai, and where they come
-          from, both websites load Umami, an open-source analytics tool that we host ourselves at stats.mctl.ai.
-          No analytics data is sent to a third party. Umami sets no cookies. For each page view it records the
-          page address (including campaign parameters such as
-          <code>utm_source</code>), the referring site, browser, operating system, device type, screen size,
-          language, and country, region and city derived from your IP address. Your IP address and user agent
-          are used to compute an anonymous visitor identifier; the IP address itself is not stored.
+          <strong>Invitations.</strong> You can apply without signing in. We use your name, contact email,
+          optional GitHub username and project description to review and answer your request. GitHub
+          does not verify these details. Applying creates no account or workspace and grants no access.
         </p>
-
-        <h2 id="how-we-use-your-data" tabindex="-1">3. How We Use Your Data</h2>
-        <ul>
-          <li><strong>Authentication</strong> — verifying your identity on every API request</li>
-          <li>
-            <strong>Authorization</strong> — resolving your team memberships and scoping access to the correct
-            Kubernetes namespaces
-          </li>
-          <li>
-            <strong>Audit logging</strong> — maintaining an immutable record of platform operations for security
-            and compliance
-          </li>
-          <li><strong>Debugging</strong> — diagnosing failures in workflows and deployments</li>
-        </ul>
-        <p>We do not sell your data to third parties. We do not use your data for advertising.</p>
-
-        <h2 id="data-retention" tabindex="-1">4. Data Retention</h2>
-        <ul>
-          <li><strong>Access tokens</strong> — 1 hour by default; not stored server-side after validation</li>
-          <li>
-            <strong>Refresh tokens</strong> — up to 30 days; stored server-side as a hash until they expire or
-            are revoked
-          </li>
-          <li><strong>Audit logs</strong> — retained for 90 days, then automatically purged</li>
-          <li>
-            <strong>Website analytics</strong> — page-view records without IP addresses; deleted automatically
-            after 2 years
-          </li>
-          <li>
-            <strong>Profile data</strong> (username, email) — retained while your account is active; deleted
-            within 30 days of an account deletion request
-          </li>
-        </ul>
-
-        <h2 id="third-party-services" tabindex="-1">5. Third-Party Services</h2>
         <p>
-          We host ZITADEL ourselves. It handles account sign-in for the website, portal and API. Section 2.1
-          describes the separate direct GitHub OAuth flow. We also rely on the following providers to operate
-          the Service.
+          <strong>Invited users</strong> sign in with GitHub through ZITADEL, which we host at auth.mctl.ai
+          for the website, portal and API. We receive your account ID, GitHub username and user ID,
+          verified email and display name if provided.
+        </p>
+        <p>
+          <strong>Legacy GitHub OAuth</strong> uses <code>read:user</code> and <code>user:email</code>
+          to read your username, user ID, display name, avatar URL and email addresses. Sign-in stops
+          without a verified primary email, even if your profile lists a public email.
+        </p>
+        <p>Sign-in grants no code access. Deploying from GitHub requires separate repository authorization.</p>
+
+        <h3>Sessions and tokens</h3>
+        <p>
+          On mctl.ai, an HttpOnly cookie identifies your ZITADEL session. The server holds your
+          identity and ID token. The session ends at token expiry or after 8 hours, whichever comes first.
+          A separate cookie identifies your server session on app.mctl.ai.
+        </p>
+        <p>
+          Your browser may remember your sign-in method in <code>localStorage</code>. Direct GitHub
+          sign-in also saves a signed profile there (username, user ID, name, email and avatar URL),
+          valid for up to 8 hours to complete a workspace request.
+          Your MCP client or <code>mctl</code> CLI stores its API tokens.
         </p>
 
+        <h2 id="how-we-use-your-data" tabindex="-1">How we use data</h2>
+        <p>
+          We verify your identity and team membership on each API request to limit access
+          to your team’s Kubernetes namespaces.
+        </p>
+        <p>
+          For security, compliance and debugging, we keep an immutable audit of API and MCP operations
+          such as deployments, scaling and rollbacks. We record workflow results and status, API request
+          times and HTTP status codes. We never record source code or environment variable values.
+        </p>
+
+        <h2 id="data-retention" tabindex="-1">How long we keep it</h2>
+        <dl class="retention">
+          <dt>Access tokens</dt>
+          <dd>Valid for 1 hour by default. No server copy after validation.</dd>
+          <dt>Refresh tokens</dt>
+          <dd>Up to 30 days. We keep a server-side hash until expiry or revocation.</dd>
+          <dt>Audit logs</dt>
+          <dd>Automatically deleted after 90 days.</dd>
+          <dt>Invitation requests</dt>
+          <dd>
+            Our database deletes requests after 90 days. The copy in our private Telegram review channel
+            follows that channel’s separate retention rules. <a href="#contact">Request deletion of both copies</a>.
+          </dd>
+          <dt>Analytics</dt>
+          <dd>We automatically delete page views after 2 years.</dd>
+          <dt>Profile</dt>
+          <dd>
+            We keep profile data (username, email) while your account is active and delete it within
+            30 days of your account deletion request.
+          </dd>
+        </dl>
+
+        <h2 id="third-party-services" tabindex="-1">Service providers</h2>
+        <p>Each provider’s name links to its privacy policy.</p>
         <ul>
           <li>
-            <strong>GitHub</strong> — OAuth identity provider, git hosting, and GitHub Actions. Your use of
-            GitHub is governed by
             <a
               href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
               target="_blank"
               rel="noopener noreferrer"
-              >GitHub's Privacy Statement</a
-            >.
+            >GitHub</a>
+            provides OAuth identity, Git hosting and GitHub Actions. Its policy governs your use of GitHub.
           </li>
           <li>
-            <strong>Hetzner Cloud</strong> — compute, volumes, and network in Frankfurt. Platform and tenant
-            workloads at rest run here. See
-            <a href="https://www.hetzner.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer"
-              >Hetzner's Privacy Policy</a
-            >.
+            <a href="https://www.hetzner.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Hetzner Cloud</a>
+            hosts platform and tenant workloads, including data at rest, on compute, storage volumes and networks in Frankfurt.
           </li>
           <li>
-            <strong>Cloudflare</strong> — DNS, CDN, Workers (authentication and forms), Turnstile (automated
-            abuse checks on forms) and R2 object storage (backups, logs, Terraform state). Cloudflare may log IP
-            addresses and request metadata. See
-            <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer"
-              >Cloudflare's Privacy Policy</a
-            >.
+            <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare</a>
+            provides DNS, CDN, Workers for authentication and forms, Turnstile and R2 storage for backups,
+            logs and Terraform state. It may log IP addresses and request metadata.
           </li>
           <li>
-            <strong>Anthropic Claude</strong> — when you connect the mctl MCP connector in Claude.ai,
-            Anthropic's platform processes your tool invocations. See
-            <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer"
-              >Anthropic's Privacy Policy</a
-            >.
+            <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">Anthropic</a>
+            processes tool calls when you connect MCTL via MCP in Claude.ai.
           </li>
           <li>
-            <strong>Let's Encrypt</strong> — public TLS certificates for platform hostnames via cert-manager.
-            See
-            <a href="https://letsencrypt.org/privacy/" target="_blank" rel="noopener noreferrer"
-              >Let's Encrypt Privacy Policy</a
-            >.
+            <a href="https://letsencrypt.org/privacy/" target="_blank" rel="noopener noreferrer">Let’s Encrypt</a>
+            issues public TLS certificates for platform hostnames through cert-manager.
           </li>
           <li>
-            <strong>Resend</strong> — transactional welcome email after a tenant workspace is provisioned (name,
-            email, team). See
-            <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer"
-              >Resend's Privacy Policy</a
-            >.
+            <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Resend</a>
+            uses your name, email and team to send a welcome email when we accept a workspace request.
           </li>
           <li>
-            <strong>Telegram</strong> — operator incident paging, and landing-form notifications for invitations
-            (section 2.4), workspace requests (GitHub identity, email, team, use case) and contact-form messages
-            (name, email, message). See
-            <a href="https://telegram.org/privacy" target="_blank" rel="noopener noreferrer"
-              >Telegram's Privacy Policy</a
-            >.
+            <a href="https://telegram.org/privacy" target="_blank" rel="noopener noreferrer">Telegram</a>
+            delivers incident alerts to operators, contact messages, invitation requests and workspace
+            requests (GitHub identity, email, team and use case).
           </li>
         </ul>
 
-        <h2 id="security" tabindex="-1">6. Security</h2>
+        <h2 id="security" tabindex="-1">Security</h2>
         <p>
-          All data in transit is encrypted with TLS 1.2+. OAuth tokens are validated server-side on every
-          request and are never logged. Kubernetes secrets are managed by HashiCorp Vault with audit logging
-          enabled. Access is restricted by Kubernetes RBAC and network policies to the team's own namespace.
+          TLS 1.2 or later encrypts all data in transit. We validate OAuth tokens on the server with
+          every request and never log them. HashiCorp Vault manages Kubernetes secrets with audit logging.
+          Kubernetes role-based access control and network policies restrict each team to its namespace.
         </p>
 
-        <h2 id="your-rights" tabindex="-1">7. Your Rights</h2>
-        <p>You may at any time:</p>
-        <ul>
-          <li><strong>Access</strong> — request a copy of your stored profile data</li>
-          <li><strong>Correction</strong> — request correction of inaccurate data</li>
-          <li><strong>Deletion</strong> — request deletion of your account and associated data</li>
-          <li>
-            <strong>Revocation</strong> — for direct GitHub sign-in, revoke the OAuth grant at any time via
-            GitHub &rarr; Settings &rarr; Applications &rarr; Authorized OAuth Apps &rarr; Revoke
-          </li>
-        </ul>
-        <p>To exercise these rights, <a href="#contact">send a data request</a>.</p>
-
-        <h2 id="changes-to-this-policy" tabindex="-1">8. Changes to This Policy</h2>
+        <h2 id="your-rights" tabindex="-1">Your rights</h2>
         <p>
-          We may update this policy from time to time. Material changes will be announced via the platform
-          changelog. Continued use of the Service after changes take effect constitutes acceptance of the
-          updated policy.
+          You can ask us at any time for a copy of your stored profile, a correction to inaccurate data
+          or deletion of your account and associated data.
+        </p>
+        <p>
+          To revoke direct GitHub sign-in, go to GitHub → Settings → Applications → Authorized OAuth Apps → Revoke.
         </p>
 
-        <h2 id="contact" tabindex="-1">9. Contact</h2>
+        <h2 id="contact" tabindex="-1">Privacy requests</h2>
         <p>
-          For privacy questions or data requests, email <a href="mailto:privacy@mctl.ai">privacy@mctl.ai</a>.
-          We will respond to data requests within 30 days.
+          Email <a href="mailto:privacy@mctl.ai">privacy@mctl.ai</a> with questions or to exercise your rights.
+          We respond to data requests within 30 days.
+        </p>
+
+        <h2 id="changes-to-this-policy" tabindex="-1">Policy changes</h2>
+        <p>
+          We announce material updates in the platform changelog. Continuing to use the service
+          after changes take effect means you accept the updated policy.
         </p>
       </article>
     </div>
