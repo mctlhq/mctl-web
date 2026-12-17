@@ -59,26 +59,29 @@ function onToggle() {
 }
 </script>
 <template>
-  <dialog
-    :id="anchor + '-dialog'"
-    ref="dialog"
-    class="setup-dialog"
-    :aria-labelledby="anchor + '-title'"
-    @click.self="dialog?.close()"
-    @close="onClose"
-  >
-    <div :id="anchor + '-panel'" class="setup-panel">
-      <div class="setup-heading">
-        <ServiceMark :service="story.id" />
-        <h2 :id="anchor + '-title'">Connect {{ story.name }}</h2>
-        <button type="button" aria-label="Close setup" @click="dialog?.close()">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <path d="M2 2l14 14M2 16 16 2" stroke="currentColor" stroke-width="1.6" />
-          </svg>
-        </button>
+  <!-- The mobile room hides the app index, including any dialogs inside it. -->
+  <Teleport to="#teleports">
+    <dialog
+      :id="anchor + '-dialog'"
+      ref="dialog"
+      class="setup-dialog"
+      :aria-labelledby="anchor + '-title'"
+      @click.self="dialog?.close()"
+      @close="onClose"
+    >
+      <div :id="anchor + '-panel'" class="setup-panel">
+        <div class="setup-heading">
+          <ServiceMark :service="story.id" />
+          <h2 :id="anchor + '-title'">Connect {{ story.name }}</h2>
+          <button type="button" aria-label="Close setup" @click="dialog?.close()">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M2 2l14 14M2 16 16 2" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+          </button>
+        </div>
       </div>
-    </div>
-  </dialog>
+    </dialog>
+  </Teleport>
   <details ref="row" class="app-connection" name="connections" @toggle="onToggle">
     <summary class="app-line" @click="showSetup">
       <ServiceMark :service="story.id" />
@@ -137,6 +140,7 @@ function onToggle() {
   overflow: hidden;
 }
 .setup-dialog {
+  font-family: var(--day-body);
   width: min(92%, 32rem);
   margin: auto;
   border-radius: 1.25rem;

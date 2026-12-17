@@ -34,7 +34,10 @@ assert.equal(jpeg.readUInt16BE(frame + 5), 630)
 assert.equal(jpeg.readUInt16BE(frame + 7), 1200)
 const ids = new Set(JSON.parse(read('agents.json')).connections.map(item => item.service))
 assert.deepEqual(ids, new Set(['telegram', 'alice', 'job-feed', 'academy']))
+const portal = home.slice(home.indexOf('id="teleports"'))
 for (const id of ids) {
+  // A modal inside the hidden mobile app list would leave the room inert.
+  assert.ok(portal.includes('id="connect-' + id + '-dialog"'), id + ' needs a dialog outside the app list')
   assert.ok(home.includes('id="connect-' + id + '"'), id)
   assert.ok(read('connect/' + id + '/index.html').includes('url=/#connect-' + id), id)
 }
