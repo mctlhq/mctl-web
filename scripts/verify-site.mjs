@@ -50,7 +50,8 @@ for (const id of ids) {
   // A modal inside the hidden mobile app list would leave the room inert.
   assert.ok(portal.includes('id="connect-' + id + '-dialog"'), id + ' needs a dialog outside the app list')
   assert.ok(home.includes('id="connect-' + id + '"'), id)
-  assert.ok(read('connect/' + id + '/index.html').includes('url=/#connect-' + id), id)
+  const redirect = read('connect/' + id + '/index.html').match(/<meta http-equiv="refresh" content="0; url=([^"]+)">/)
+  assert.equal(redirect?.[1], '/#connect-' + id, id)
   // A service homepage is not a setup guide. Keep support in the site footer.
   const setup = home.split('id="connect-' + id + '"')[1].split('</details>')[0]
   const { guide, testPrompt } = connections.find(item => item.service === id)

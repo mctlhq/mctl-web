@@ -17,7 +17,7 @@ COPY . .
 # build.yml's, which passes none) an empty sitekey. `render()` then returns
 # at `if (!sitekey)`, the widget never appears, and both gated forms reject
 # every submission with no way for the user to proceed.
-ARG MCTL_PREVIEW_HOST
+# Docker always uses the runtime nginx host map for social cards.
 ARG NUXT_PUBLIC_TURNSTILE_SITE_KEY
 RUN if [ -z "$NUXT_PUBLIC_TURNSTILE_SITE_KEY" ]; then \
       unset NUXT_PUBLIC_TURNSTILE_SITE_KEY; \
