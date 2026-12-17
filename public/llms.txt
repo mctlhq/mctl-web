@@ -4,8 +4,8 @@
 
 ## Apps
 
-- [Telegram MCP](https://tg.mctl.ai/) — unofficial connector for Telegram. Search chats and draft replies with Claude.
-- [Alice MCP](https://alice.mctl.ai/en/) — control a Yandex Station with Claude or ChatGPT (beta).
+- [Telegram MCP](https://tg.mctl.ai/) — unofficial connector for Telegram. Search chats and draft replies.
+- [Alice MCP](https://alice.mctl.ai/en/) — control a Yandex Station (beta).
 - [MCTL Academy](https://academy.mctl.ai/practice) — AI course practice.
 - [Job Feed](https://jf.mctl.ai/) — explore a sample of getmatch listings.
 

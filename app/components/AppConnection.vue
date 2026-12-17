@@ -124,7 +124,7 @@ function onToggle() {
               </button>
             </div>
             <p v-if="status && status !== 'Copied'" role="status">{{ status }}</p>
-            <p>Add this address as an MCP server in ChatGPT or Claude. Review the permissions before connecting.</p>
+            <p>Add this MCP server address to your AI assistant. Review the permissions before connecting.</p>
           </div>
         </template>
         <a v-else :href="story.link">Continue to {{ story.name }} ↗</a>

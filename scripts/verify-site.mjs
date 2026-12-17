@@ -3,8 +3,9 @@ import { readFileSync } from 'node:fs'
 
 const read = path => readFileSync('.output/public/' + path, 'utf8')
 const host = process.env.MCTL_PREVIEW_HOST || 'mctl.ai'
-const image = 'https://' + host + '/img/mctl-room-v1.jpg'
+const image = 'https://' + host + '/img/mctl-room-v2.jpg'
 const home = read('index.html')
+assert.doesNotMatch(home, /\b(?:Claude|ChatGPT)\b/i, 'Keep the homepage assistant-neutral')
 for (const path of ['', 'privacy/', 'contact/']) {
   const html = read(path + 'index.html')
   function meta(key) {
@@ -25,7 +26,7 @@ for (const path of ['', 'privacy/', 'contact/']) {
   assert.equal(meta('og:image:height'), '630')
   assert.equal(meta('og:image:type'), 'image/jpeg')
 }
-const jpeg = readFileSync('.output/public/img/mctl-room-v1.jpg')
+const jpeg = readFileSync('.output/public/img/mctl-room-v2.jpg')
 assert.equal(jpeg.readUInt16BE(0), 0xffd8)
 const frame = Math.max(...[0xc0, 0xc2].map(marker => jpeg.indexOf(Buffer.from([0xff, marker]))))
 assert.ok(frame > 0, 'Missing JPEG frame')

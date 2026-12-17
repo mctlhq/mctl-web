@@ -245,8 +245,7 @@ onMounted(() => {
         <div id="how" class="apps-intro">
           <h2 id="apps-heading">Connect an app<span>.</span></h2>
           <p>
-            Choose an MCP app for Claude or ChatGPT. Review what
-            it can read or change.
+            Choose an app for your AI assistant. Review what it can read or change.
           </p>
         </div>
         <AppConnection

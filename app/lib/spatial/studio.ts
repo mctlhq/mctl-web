@@ -173,7 +173,7 @@ export function studio(canvas: HTMLCanvasElement) {
       (height * (compact ? 0.83 : 0.88)) / (current.span * 0.808),
     )
     const cx = compact ? 0.5 : 0.69
-    const cy = compact ? 0.575 : 0.535
+    const cy = compact ? 0.5 : 0.535
     camera.left = (-cx * width) / scale
     camera.right = ((1 - cx) * width) / scale
     camera.top = (cy * height) / scale

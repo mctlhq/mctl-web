@@ -7,9 +7,9 @@ const previewHost = process.env.MCTL_PREVIEW_HOST
 if (previewHost && !/^mctl-web-[a-z0-9-]+\.mctl\.ai$/.test(previewHost)) {
   throw new Error('Invalid MCTL_PREVIEW_HOST')
 }
-const card = `https://${previewHost || 'mctl.ai'}/img/mctl-room-v1.jpg`
-const cardAlt = 'MCTL — Your world, connected. MCP apps for Claude and ChatGPT.'
-const description = 'Connect Telegram, Alice smart home, Job Feed and Academy to Claude or ChatGPT through MCP. Explore the room and choose an app.'
+const card = `https://${previewHost || 'mctl.ai'}/img/mctl-room-v2.jpg`
+const cardAlt = 'MCTL — Your world, connected. MCP apps for your AI assistant.'
+const description = 'Connect your AI assistant to Telegram, Alice, Job Feed and Academy through MCP. Catch up on chats, control the lights, find jobs and study.'
 
 // Existing setup links now point to the corresponding row on the homepage.
 const setupLinks = Object.fromEntries([
@@ -39,13 +39,13 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   app: {
     head: {
-      title: 'MCTL — AI & MCP Apps for Claude and ChatGPT',
+      title: 'MCTL — MCP apps for your AI assistant',
       htmlAttrs: { lang: 'en' },
       meta: [
         { name: 'robots', content: previewHost ? 'noindex, follow' : 'max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
         { name: 'description', content: description },
         { property: 'og:type', content: 'website' },
-        { property: 'og:title', content: 'MCTL — AI & MCP Apps for Claude and ChatGPT' },
+        { property: 'og:title', content: 'MCTL — MCP apps for your AI assistant' },
         { property: 'og:description', content: description },
         { property: 'og:image', content: card },
         { property: 'og:image:width', content: '1200' },
@@ -54,7 +54,7 @@ export default defineNuxtConfig({
         { property: 'og:image:alt', content: cardAlt },
         { name: 'twitter:image:alt', content: cardAlt },
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:title', content: 'MCTL — AI & MCP Apps for Claude and ChatGPT' },
+        { name: 'twitter:title', content: 'MCTL — MCP apps for your AI assistant' },
         { name: 'twitter:description', content: description },
         { name: 'twitter:image', content: card },
       ],

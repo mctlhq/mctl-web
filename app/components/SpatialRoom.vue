@@ -327,13 +327,16 @@ onBeforeUnmount(() => {
 }
 @media (max-width: 600px), (max-aspect-ratio: 9/10) {
   .room {
-    inset: 0 0 auto;
-    height: var(--room-height);
+    position: relative;
+    inset: auto;
+    grid-area: 4 / 1 / 5 / -1;
+    align-self: stretch;
     mask-image: linear-gradient(black 93%, transparent);
   }
   .room img {
     width: min(100cqw, 115cqh);
-    top: 57.5%;
+    top: 50%;
+    transform: translate(-50%, -50%);
     left: 50%;
   }
   .room.closeup::after {
