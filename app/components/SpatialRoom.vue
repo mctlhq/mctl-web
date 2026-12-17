@@ -16,7 +16,7 @@ const props = defineProps<{
   scrub?: number
 }>()
 const emit = defineEmits<{
-  choose: [index: number]
+  choose: [index: number, keyboard?: boolean]
   orbit: [active: boolean]
   inspect: [active: boolean]
 }>()
@@ -217,7 +217,7 @@ onBeforeUnmount(() => {
         @pointerleave="hovered = -1"
         @focus="focused = i"
         @blur="focused = -1"
-        @click="emit('choose', i)"
+        @click="emit('choose', i, $event.detail === 0)"
       >
         <span v-if="failed" class="poster-target" aria-hidden="true" />
         <span class="marker"

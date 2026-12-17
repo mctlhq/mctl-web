@@ -66,9 +66,9 @@ function choose(i: number) {
   contactApp.value = roomStories[i]?.id ?? null
   changeStory(i)
 }
-async function switchView(event: MouseEvent, index: number) {
+async function switchView(index: number, keyboard = false) {
   choose(index)
-  if (event.detail === 0) {
+  if (keyboard) {
     await nextTick()
     stage.value?.querySelector<HTMLElement>('.try-link')?.focus({ preventScroll: true })
   }
@@ -165,13 +165,13 @@ onMounted(() => {
         :discovered="discovered"
         @inspect="inspecting = $event"
         @orbit="orbit"
-        @choose="choose"
+        @choose="switchView"
       />
       <div class="day-wrap day-layout">
         <div v-if="overview" class="intro-copy introduction" @pointerdown="interact">
           <h1>Your world,<br >connected.</h1>
           <p>Ask AI to summarize chats, find jobs or dim the lights.</p>
-          <a class="try-link" href="#apps" @click.prevent="switchView($event, 0)">
+          <a class="try-link" href="#apps" @click.prevent="switchView(0, $event.detail === 0)">
             See it in action <DayArrow direction="forward" />
           </a>
         </div>
@@ -230,7 +230,7 @@ onMounted(() => {
               </svg>
               Drag to orbit
             </span>
-            <button v-else type="button" class="view-room" @click="switchView($event, -1)">
+            <button v-else type="button" class="view-room" @click="switchView(-1, $event.detail === 0)">
               <svg
                 width="19"
                 height="19"

@@ -1,23 +1,33 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import { parse } from 'parse5'
 
 const read = path => readFileSync('.output/public/' + path, 'utf8')
 const host = process.env.MCTL_PREVIEW_HOST || 'mctl.ai'
 const image = 'https://' + host + '/img/mctl-room-v2.jpg'
 const home = read('index.html')
 assert.doesNotMatch(home, /\b(?:Claude|ChatGPT)\b/i, 'Keep the homepage assistant-neutral')
+function headTags(html, tag) {
+  const root = parse(html).childNodes.find(node => node.tagName === 'html')
+  const head = root.childNodes.find(node => node.tagName === 'head')
+  return head.childNodes.filter(node => node.tagName === tag)
+    .map(node => Object.fromEntries(node.attrs.map(attr => [attr.name, attr.value])))
+}
 for (const path of ['', 'privacy/', 'contact/']) {
   const html = read(path + 'index.html')
+  const tags = headTags(html, 'meta')
   function meta(key) {
-    const matches = [...html.matchAll(new RegExp('<meta (?:name|property)="' + key + '" content="([^"]+)"', 'g'))]
+    const matches = tags.filter(tag => (tag.name || tag.property)?.toLowerCase() === key)
     assert.equal(matches.length, 1, path + ' ' + key)
-    return matches[0][1]
+    assert.ok(matches[0].content?.trim())
+    return matches[0].content
   }
-  assert.ok(html.includes('<link rel="canonical" href="https://mctl.ai/' + path + '">'))
+  const canonical = headTags(html, 'link').filter(tag => tag.rel === 'canonical')
+  assert.deepEqual(canonical.map(tag => tag.href), ['https://mctl.ai/' + path])
   assert.equal(meta('og:url'), 'https://mctl.ai/' + path)
-  const directives = meta('robots').toLowerCase().split(',').map(value => value.trim())
-  assert.equal(directives.includes('noindex'), host !== 'mctl.ai' || path === 'privacy/')
+  assert.equal(meta('robots'), host !== 'mctl.ai' || path === 'privacy/'
+    ? 'noindex, follow' : 'max-image-preview:large, max-snippet:-1, max-video-preview:-1')
   assert.equal(meta('og:title'), meta('twitter:title'))
   assert.equal(meta('og:description'), meta('description'))
   assert.equal(meta('twitter:description'), meta('description'))
@@ -51,8 +61,9 @@ for (const id of ids) {
   // A modal inside the hidden mobile app list would leave the room inert.
   assert.ok(portal.includes('id="connect-' + id + '-dialog"'), id + ' needs a dialog outside the app list')
   assert.ok(home.includes('id="connect-' + id + '"'), id)
-  const redirect = read('connect/' + id + '/index.html').match(/<meta http-equiv="refresh" content="0; url=([^"]+)">/)
-  assert.equal(redirect?.[1], '/#connect-' + id, id)
+  const redirects = headTags(read('connect/' + id + '/index.html'), 'meta')
+    .filter(tag => tag['http-equiv']?.toLowerCase() === 'refresh')
+  assert.deepEqual(redirects.map(tag => tag.content), ['0; url=/#connect-' + id], id)
   // A service homepage is not a setup guide. Keep support in the site footer.
   const setup = home.split('id="connect-' + id + '"')[1].split('</details>')[0]
   const { guide, testPrompt } = connections.find(item => item.service === id)
