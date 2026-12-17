@@ -47,6 +47,17 @@ try {
       await field.fill(value)
       assert.equal(await field.inputValue(), value)
     }
+    await page.locator('form button[type="submit"]').click({ trial: true })
+    await page.goto(new URL('/privacy/', url).href)
+    const headings = page.locator('article h2')
+    assert.equal(await headings.count(), 9)
+    for (const heading of await headings.all()) {
+      assert.ok(await heading.isVisible())
+      const content = heading.locator('xpath=following-sibling::*[1]')
+      assert.ok(await content.isVisible())
+      assert.ok((await content.innerText()).trim())
+      assert.ok(await content.evaluate(el => el.checkVisibility({ opacityProperty: true, visibilityProperty: true })))
+    }
     await page.close()
     console.log('Setup and contact passed at width', width)
   }
