@@ -77,7 +77,7 @@ useSeoMeta({
           we collect, why we collect it, how we use and protect it, and your rights over it. By using the
           Service you agree to this policy.
         </p>
-        <p>Questions or data requests: <a href="mailto:privacy@mctl.ai">privacy@mctl.ai</a></p>
+        <p><a href="#contact">Contact us about privacy or your data</a></p>
 
         <h2 id="data-we-collect" tabindex="-1">2. Data We Collect</h2>
 
@@ -133,8 +133,8 @@ useSeoMeta({
         <p>
           Saved requests expire from our request store after 90 days. A copy is sent to our private Telegram
           review channel; those messages follow the channel's retention settings and are not automatically
-          removed by expiry in the request store. Contact privacy@mctl.ai to request removal of your request and
-          its notification copy.
+          removed by expiry in the request store. <a href="#contact">Ask us to delete your invitation request</a>
+          and its notification copy.
         </p>
 
         <h3>2.5 Website Analytics</h3>
@@ -263,9 +263,7 @@ useSeoMeta({
             GitHub &rarr; Settings &rarr; Applications &rarr; Authorized OAuth Apps &rarr; Revoke
           </li>
         </ul>
-        <p>
-          Send requests to <a href="mailto:privacy@mctl.ai">privacy@mctl.ai</a>. We will respond within 30 days.
-        </p>
+        <p>To exercise these rights, <a href="#contact">send a data request</a>.</p>
 
         <h2 id="changes-to-this-policy" tabindex="-1">8. Changes to This Policy</h2>
         <p>
@@ -275,7 +273,10 @@ useSeoMeta({
         </p>
 
         <h2 id="contact" tabindex="-1">9. Contact</h2>
-        <p>For privacy-related inquiries: <a href="mailto:privacy@mctl.ai">privacy@mctl.ai</a></p>
+        <p>
+          For privacy questions or data requests, email <a href="mailto:privacy@mctl.ai">privacy@mctl.ai</a>.
+          We will respond to data requests within 30 days.
+        </p>
       </article>
     </div>
   </div>
