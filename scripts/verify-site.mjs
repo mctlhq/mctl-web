@@ -79,7 +79,7 @@ function verifyPage(path, scriptingEnabled) {
     for (const heading of sections) {
       const siblings = heading.parentNode.childNodes
       const next = siblings.slice(siblings.indexOf(heading) + 1).find(node => node.tagName)
-      assert.ok(next && next.tagName !== 'h2' && next.childNodes.length, attrs(heading).id)
+      assert.ok(next && next.tagName !== 'h2' && visibleText(next).trim().length > 0, attrs(heading).id)
     }
     assert.deepEqual(elements(page, 'h1').map(node => node.childNodes[0]?.value), ['Privacy Policy'])
     assert.deepEqual(elements(page, 'h2').map(node => attrs(node).id), [

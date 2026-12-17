@@ -15,21 +15,31 @@ try {
     })
     await page.goto(url.href)
     await page.locator('.room.failed').waitFor()
-    await page.locator('.hours [data-service="academy"]').click()
-    await page.locator('.try-link').click()
+    const entries = await page.evaluate(async () => (await fetch('/agents.json')).json())
     const modal = page.locator('dialog[open]')
-    for (const [label, path, prompt] of [
-      ['Catalog', '/mcp', /courses/i],
-      ['My progress', '/mcp/me', /my progress/i],
-      ['Catalog', '/mcp', /courses/i],
-    ]) {
-      const button = modal.getByRole('button', { name: label, exact: true })
-      await button.click()
-      assert.equal(await button.getAttribute('aria-pressed'), 'true')
-      const address = modal.locator('.endpoint input')
-      assert.ok(await address.isVisible())
-      assert.equal(await address.inputValue(), 'https://academy.mctl.ai' + path)
-      assert.match(await modal.locator('.test-prompt q').innerText(), prompt)
+    for (const service of ['telegram', 'job-feed', 'alice', 'academy']) {
+      await page.locator('.hours [data-service="' + service + '"]').click()
+      await page.locator('.try-link').click()
+      const choices = entries.connections.filter(entry => entry.service === service)
+      for (const index of service === 'academy' ? [0, 1, 0] : [0]) {
+        if (service === 'academy') {
+          const button = modal.getByRole('button', { name: index ? 'My progress' : 'Catalog', exact: true })
+          await button.click()
+          assert.equal(await button.getAttribute('aria-pressed'), 'true')
+        }
+        const entry = choices[index]
+        const address = modal.locator('.endpoint input')
+        await address.click()
+        await address.selectText()
+        assert.equal(await address.inputValue(), entry.endpoint)
+        assert.equal(await address.evaluate(el => el.selectionEnd - el.selectionStart), entry.endpoint.length)
+        assert.equal(await modal.locator('.test-prompt q').innerText(), entry.testPrompt)
+        assert.ok((await modal.locator('.setup-steps').innerText()).includes(entry.access))
+        for (const selector of ['.endpoint button', '.test-prompt button']) {
+          await modal.locator(selector).click({ trial: true })
+        }
+      }
+      await modal.getByRole('button', { name: 'Close setup' }).click()
     }
     await page.goto(new URL('/contact/', url).href)
     for (const [id, value] of [['name', 'Test'], ['email', 'test@example.org'], ['message', 'Setup help']]) {
