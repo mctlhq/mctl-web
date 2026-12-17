@@ -134,6 +134,9 @@ for (const id of ids) {
   assert.ok(visibleText(setup).includes(access), id + ' setup permissions')
   assert.deepEqual(elements(setup, 'q').map(node => node.childNodes[0]?.value), [testPrompt])
   assert.deepEqual(elements(setup, 'input').map(node => attrs(node).value), [endpoint])
+  const [address] = elements(setup, 'input')
+  assert.ok('readonly' in attrs(address))
+  checkControl(address, true)
   const controls = elements(setup, 'button')
   const scopes = controls.filter(node => 'aria-pressed' in attrs(node))
   assert.deepEqual(scopes.map(node => [visibleText(node), attrs(node)['aria-pressed']]),
@@ -152,10 +155,14 @@ const submit = elements(form, 'button').filter(node => attrs(node).type === 'sub
 assert.equal(submit.length, 1)
 assert.ok(visibleText(submit[0]).trim())
 for (const field of [...fields, ...submit]) checkControl(field)
-function checkControl(field) {
+function checkControl(field, readOnly = false) {
+  if (field.tagName === 'input') {
+    const types = attrs(field).id === 'user-email' ? ['text', 'email'] : ['text']
+    assert.ok(types.includes(attrs(field).type || 'text'))
+  }
   for (let parent = field; parent?.tagName; parent = parent.parentNode) {
     const attributes = attrs(parent)
-    assert.ok(!('readonly' in attributes) && !('inert' in attributes) && !('hidden' in attributes) && !('disabled' in attributes) && attributes.type !== 'hidden')
+    assert.ok((readOnly || !('readonly' in attributes)) && !('inert' in attributes) && !('hidden' in attributes) && !('disabled' in attributes) && attributes.type !== 'hidden')
   }
 }
 assert.ok(elements(form, 'a').some(node => attrs(node).href === '/privacy/'))
