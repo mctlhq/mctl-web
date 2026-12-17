@@ -19,7 +19,7 @@ const sculptures = anchors.map((v, i) =>
   v.clone().add(new T.Vector3(0, [0.81, 0.85, 0.89, 0.86, 1.085][i]!, 0)),
 )
 const centre = new T.Vector3(0, 1.46, 0.04)
-const orb = new T.Vector3(0.55, 1.92, 0.08)
+const orb = new T.Vector3(0.7, 2.62, -0.06)
 const destinations = anchors.map((p, i) => p.clone().lerp(sculptures[i]!, 0.35))
 const views = [
   { az: 0.86, el: 0.32, span: 2.63 },
