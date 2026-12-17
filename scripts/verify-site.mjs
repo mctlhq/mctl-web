@@ -38,3 +38,9 @@ for (const id of ids) {
   assert.ok(read('connect/' + id + '/index.html').includes('url=/#connect-' + id), id)
 }
 console.log('Verified social cards, canonical URLs, robots directives and setup links for ' + host)
+const { resources } = JSON.parse(read('agents.json'))
+for (const key of ['platform', 'approach']) {
+  assert.equal(resources[key], 'https://mctl.ai/agents/' + key + '.json')
+  assert.ok(JSON.parse(read('agents/' + key + '.json')).name)
+  assert.ok(read('llms.txt').includes(resources[key]))
+}

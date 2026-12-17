@@ -15,3 +15,8 @@
 - [Public MCP directory](https://mctl.ai/agents.json)
 - [Contact MCTL](https://mctl.ai/contact/)
 - [Privacy](https://mctl.ai/privacy/)
+
+## Agent resources
+
+- [Platform](https://mctl.ai/agents/platform.json) — workspace access and MCP endpoint.
+- [Release walkthrough](https://mctl.ai/agents/approach.json) — illustrative example with human approval.

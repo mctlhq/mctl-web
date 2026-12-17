@@ -3,6 +3,10 @@
   "home": "https://mctl.ai/",
   "docs": "https://mctl.ai/#apps",
   "index": "https://mctl.ai/llms.txt",
+  "resources": {
+    "platform": "https://mctl.ai/agents/platform.json",
+    "approach": "https://mctl.ai/agents/approach.json"
+  },
   "connections": [
     {
       "service": "telegram",

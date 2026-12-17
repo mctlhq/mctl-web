@@ -25,3 +25,28 @@ const { t } = useI18n()
   }
 }
 </style>
+
+<style scoped>
+@media (max-width: 730px), (max-height: 850px) {
+  #contact {
+    padding-block: clamp(8px, 2dvh, 24px);
+    --space: clamp(6px, calc(4dvh - 17px), 18px);
+  }
+  #contact :deep(.base-container) { padding-inline: var(--site-gutter, 5%) }
+  #contact h1, #contact .contact-section__intro { text-align: center }
+  #contact h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 4dvh, 2rem) }
+  #contact .contact-section__intro { margin-block: 0 var(--space); line-height: 1.35; font-size: .94rem }
+  #contact :deep(.base-form-field) { margin-bottom: var(--space) }
+  #contact :deep(label) { padding-bottom: 3px; line-height: 1.25 }
+  #contact :deep(input), #contact :deep(textarea) {
+    display: block;
+    padding: 9px 12px;
+    min-height: 44px;
+    font-size: 16px;
+  }
+  #contact :deep(textarea) { height: clamp(68px, 100dvh - 570px, 136px); resize: vertical }
+  #contact :deep(.form-notice) { margin: 0 0 var(--space); border: 0; padding: 0; font-size: .875rem; line-height: 1.35 }
+  #contact :deep(.form-notice p), #contact :deep(.contact-form__turnstile) { margin: 0 }
+  #contact :deep(.base-button) { padding-block: 10px; min-height: 44px }
+}
+</style>

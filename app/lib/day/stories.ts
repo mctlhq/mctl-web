@@ -32,7 +32,7 @@ export const stories = [
     name: 'Academy',
     time: '16:00',
     result: 'The Agentic AI Builder mock exam gives you 60 minutes to answer 30 questions.',
-    summary: 'Explore AI certification exams and track your practice.',
+    summary: 'Practice for AI exams and track progress.',
     link: 'https://academy.mctl.ai/',
   },
   {
@@ -41,7 +41,7 @@ export const stories = [
     name: 'Alice',
     time: '20:30',
     result: `I dimmed the desk lamp to ${lampBrightness}%.`,
-    summary: 'Control your Yandex Station and smart home.',
+    summary: 'Control your smart home and Yandex Station.',
     link: 'https://alice.mctl.ai/en/',
   },
 ] as const

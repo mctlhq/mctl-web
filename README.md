@@ -8,7 +8,7 @@ The homepage shows sample conversations and a desk scene with a static fallback.
 
 ## Social preview
 
-For preview builds set `MCTL_PREVIEW_HOST` to the preview hostname without a scheme, e.g. `mctl-web-d5fd53.mctl.ai`. Pass it as a Docker build argument or export it before generation and verification. This selects the local card and marks preview pages noindex. Production builds omit the variable. Canonical URLs always point to mctl.ai.
+For dynamic mctl-web preview IDs, nginx selects the card host from the validated hostname and sets X-Robots-Tag to noindex. For a static preview outside nginx set `MCTL_PREVIEW_HOST` to the preview hostname without a scheme, e.g. `mctl-web-d5fd53.mctl.ai`. Pass it as a Docker build argument or export it before generation and verification. This selects the local card and marks preview pages noindex. Production builds omit the variable. Canonical URLs always point to mctl.ai.
 
 Run `npm run generate` and `node scripts/verify-site.mjs`. When replacing the room card, version its filename and update the corresponding check. Verify the image URL returns the new image before sharing a fresh link.
 

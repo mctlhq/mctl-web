@@ -42,6 +42,12 @@ async function copy() {
   }
 }
 
+function showSetup(event: MouseEvent) {
+  if (window.matchMedia('(max-width: 730px), (max-aspect-ratio: 9/10)').matches && openSetup()) {
+    event.preventDefault()
+  }
+}
+
 function onToggle() {
   const el = row.value
   if (!el?.open) {
@@ -74,7 +80,7 @@ function onToggle() {
     </div>
   </dialog>
   <details ref="row" class="app-connection" name="connections" @toggle="onToggle">
-    <summary class="app-line">
+    <summary class="app-line" @click="showSetup">
       <ServiceMark :service="story.id" />
       <strong>{{ story.name }}</strong>
       <span>{{ story.summary }}</span>

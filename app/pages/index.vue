@@ -245,7 +245,7 @@ onMounted(() => {
         <div id="how" class="apps-intro">
           <h2 id="apps-heading">Connect an app<span>.</span></h2>
           <p>
-            MCTL connects each app to your assistant through the Model Context Protocol (MCP). You choose what
+            Choose an MCP app for Claude or ChatGPT. Review what
             it can read or change.
           </p>
         </div>

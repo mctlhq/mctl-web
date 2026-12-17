@@ -748,3 +748,56 @@ body .app {
     padding-bottom: min(2.5vh, 26px);
   }
 }
+
+.room-link { display: none }
+
+/* One panel at a time in a phone webview. Native anchors keep Back and deep links working. */
+@media (max-width: 730px), (max-aspect-ratio: 9/10) {
+  .app { min-height: 100dvh }
+  .app .day-head .day-wrap { height: clamp(52px, 8dvh, 68px) }
+  .app .day-footer .day-wrap {
+    height: auto;
+    padding-block: 4px max(4px, env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+  .day-footer a { display: inline-flex; align-items: center; min-height: 44px }
+  .app:has(.day-home):not(:has(.apps-index:target, .apps-index :target)) :is(.apps-index, .day-footer),
+  .app:has(.apps-index:target, .apps-index :target) :is(.day-stage, .apps-link) {
+    display: none;
+  }
+  .app:has(.apps-index:target, .apps-index :target) .day-head {
+    position: relative;
+    background: var(--night);
+    padding: 0;
+  }
+  .app:has(.apps-index:target, .apps-index :target) .room-link { display: flex }
+  .app:has(.apps-index:target, .apps-index :target) main { background: #151619 }
+  .apps-index { --apps-padding: clamp(10px, 2.5dvh, 28px) }
+  .apps-intro { gap: 8px; margin-bottom: 1rem }
+  .apps-intro h2 { font-size: clamp(1.8rem, 4.6dvh, 2.55rem) }
+  .apps-intro p { font-size: 0.94rem; line-height: 1.35 }
+  .app-line {
+    grid-template-columns: 24px 1fr auto;
+    gap: 4px 10px;
+    padding-block: clamp(7px, calc(6dvh - 29px), 23px);
+    line-height: 1.25;
+  }
+  .app-line strong { font-size: clamp(1.15rem, 2.8dvh, 1.5rem) }
+  .app-line span { font-size: .875rem }
+  .day-stage { --room-height: clamp(150px, 100dvh - 405px, 48dvh) }
+  .day-layout { min-height: 100dvh }
+  .introduction { padding-bottom: 0 }
+  .moment h1 { font-size: clamp(1.55rem, min(9vw, 5dvh), 4rem); margin-block: .24em }
+  .day-track { margin-top: 6px; padding-bottom: max(10px, env(safe-area-inset-bottom)) }
+  .day-track .hour-app { font-size: clamp(.71rem, 3.4vw, 1.25rem) }
+  .track-head { margin-bottom: 5px }
+  .day-layout .try-link { min-height: 44px; margin-top: 10px }
+}
+@media (max-width: 730px) and (max-height: 665px) {
+  .apps-intro { margin-bottom: 8px }
+  .apps-intro p { font-size: .875rem }
+  .app-line { padding-block: 6px }
+  .app-line span { font-size: .82rem }
+  .introduction h1 { font-size: 2.2rem }
+  .moment .answer { font-size: .875rem; line-height: 1.3 }
+}
