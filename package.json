@@ -16,6 +16,7 @@
   "dependencies": {
     "@vueuse/core": "^14.4.0",
     "nuxt": "^4.3.1",
+    "three": "0.180.0",
     "vee-validate": "^4.15.1",
     "vue": "^3.5.44",
     "vue-router": "^5.3.1",
@@ -24,7 +25,10 @@
   "devDependencies": {
     "@nuxt/eslint-config": "^1.17.0",
     "@types/node": "^22.20.5",
+    "@types/three": "0.180.0",
     "eslint": "^10.15.0",
+    "parse5": "^7.3.0",
+    "playwright-core": "^1.57.0",
     "sass": "^1.106.1",
     "typescript": "^5.9.3",
     "vite-svg-loader": "^5.1.3",

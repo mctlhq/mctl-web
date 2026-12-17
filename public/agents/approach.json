@@ -1,0 +1,14 @@
+{
+  "name": "MCTL release walkthrough",
+  "mode": "illustrative example only",
+  "scenario": "A search service returns an error for an empty result.",
+  "steps": [
+    "Inspect the service and reproduce the failure.",
+    "Fix the empty-result case and run local regression tests.",
+    "Verify the candidate in an isolated preview.",
+    "Present the preview and test evidence for human review.",
+    "Release only the approved revision after explicit authorization.",
+    "Verify production behavior and compare it with the expected result."
+  ],
+  "platform": "https://mctl.ai/agents/platform.json"
+}

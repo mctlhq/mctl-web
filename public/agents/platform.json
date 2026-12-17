@@ -1,0 +1,8 @@
+{
+  "name": "MCTL Platform",
+  "task": "Inspect a team Kubernetes workspace, builds, previews and services.",
+  "endpoint": "https://api.mctl.ai/mcp",
+  "guide": "https://docs.mctl.ai/mcp/connecting",
+  "access": "Invitation and MCTL sign-in required. Workspace permissions apply. Changes can affect live services.",
+  "releaseExample": "https://mctl.ai/agents/approach.json"
+}

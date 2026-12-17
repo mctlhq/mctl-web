@@ -1,19 +1,22 @@
 # MCTL — AI apps for life and work
 
-> Catch up on Telegram, control your smart home, browse sample IT jobs or study for an AI exam. MCTL runs these apps on its own Kubernetes platform.
+> Catch up on Telegram, control your smart home, browse sample IT jobs or study for an AI exam.
 
 ## Apps
 
-- [Telegram MCP](https://tg.mctl.ai/) — unofficial connector for Telegram. Search chats and draft replies with Claude.
-- [Alice MCP](https://alice.mctl.ai/en/) — control a Yandex Station with Claude or ChatGPT (beta).
+- [Telegram MCP](https://tg.mctl.ai/) — unofficial connector for Telegram. Search chats and draft replies.
+- [Alice MCP](https://alice.mctl.ai/en/) — control a Yandex Station (beta).
 - [MCTL Academy](https://academy.mctl.ai/practice) — AI course practice.
 - [Job Feed](https://jf.mctl.ai/) — explore a sample of getmatch listings.
 
-## Key Resources
+## Connect an app
 
-- [Interactive agent walkthrough](https://mctl.ai/approach/) uses sample data. Its approval and deployment are simulated.
-- [Connection directory](https://mctl.ai/agents.json) lists the endpoint, access requirements and guide for each app.
+- [Choose an app and review access](https://mctl.ai/#apps)
+- [Public MCP directory](https://mctl.ai/agents.json)
 - [Contact MCTL](https://mctl.ai/contact/)
-- [Documentation](https://docs.mctl.ai/): Getting started, guides, and tool catalog.
-- [MCP Connecting Guide](https://docs.mctl.ai/mcp/connecting): Step-by-step assistant setup.
-- [GitHub Organization](https://github.com/mctlhq): Open-source repositories and ecosystem.
+- [Privacy](https://mctl.ai/privacy/)
+
+## Agent resources
+
+- [Platform](https://mctl.ai/agents/platform.json) — workspace access and MCP endpoint.
+- [Release walkthrough](https://mctl.ai/agents/approach.json) — illustrative example with human approval.

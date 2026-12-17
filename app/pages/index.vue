@@ -1,239 +1,333 @@
 <script setup lang="ts">
-const title = 'MCTL — AI & MCP Apps for Claude and ChatGPT'
-const description =
-  'Official MCTL hub: connect Telegram, Alice smart home, Job Feed, and Academy to Claude or ChatGPT via MCP, or run apps on MCTL Kubernetes.'
-useSeoMeta({
-  title,
-  ogTitle: title,
-  twitterTitle: title,
-  description,
-  ogDescription: description,
-  twitterDescription: description,
-})
-const help = useTemplateRef<HTMLDialogElement>('help')
+import { useDocumentVisibility, useIntersectionObserver, useMediaQuery, useMounted } from '@vueuse/core'
+import { glovo, roomStories, sceneDurationMs, stories } from '~/lib/day/stories'
+
+const selected = ref(0)
+const overview = ref(true)
+const setupOpen = ref(false)
+const connections = useTemplateRef('connections')
+const story = computed(() => roomStories[selected.value]!)
+const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
+const mounted = useMounted()
+const motion = computed(() => mounted.value && !reduced.value)
+const paused = ref(false)
+const inspecting = ref(false)
+const discovered = ref(false)
+const contactApp = useState<string | null>('day-contact-app', () => null)
+const hintKey = 'mctl.room.explored'
+const stage = useTemplateRef('stage')
+const visible = ref(false)
+const visibility = useDocumentVisibility()
+const scrubbing = ref<number>()
+const orbiting = ref(false)
+const playing = computed(
+  () =>
+    visible.value &&
+    visibility.value === 'visible' &&
+    !paused.value &&
+    !setupOpen.value &&
+    motion.value &&
+    scrubbing.value === undefined &&
+    !orbiting.value &&
+    !inspecting.value,
+)
+useIntersectionObserver(
+  stage,
+  ([entry]) => {
+    visible.value = (entry?.intersectionRatio ?? 0) >= 0.65
+  },
+  { threshold: 0.65 },
+)
+const available = computed(() => 'link' in story.value)
+const connectHref = computed(() => (available.value ? '#connect-' + story.value.id : '#apps'))
 const route = useRoute()
-const router = useRouter()
-// Preserve bookmarks from the former single-page site without forwarding credentials.
-const destinations = new Map([
-  ['#contact', '/contact/'],
-  ['#request-access', '/platform/#request-access'],
-  ['#features', '/platform/'],
-  ['#pricing', '/platform/'],
-  ['#tech-stack', '/platform/'],
-  ['#orchestration', '/platform/'],
-  ['#how-to-start', '/platform/'],
-  ['#approach', '/approach/'],
-  ['#why-section', '/#apps'],
-  ['#audience', '/#apps'],
-])
-// Without JavaScript the redirect below cannot run, so each old fragment is an
-// empty link that nojs.css shows when targeted. No text content, so the page's
-// extracted text stays clean.
-const destinationLabels = new Map([
-  ['/contact/', 'Contact MCTL'],
-  ['/approach/', 'See the approach'],
-  ['/#apps', 'Browse apps'],
-])
-onMounted(() => {
-  watch(
-    () => route.hash,
-    (hash) => {
-      const destination = destinations.get(hash)
-      if (route.path === '/' && destination) void router.replace(destination)
-    },
-    { immediate: true },
+// Retired platform sections lead to the public directory. No access flow is exposed.
+const directoryBookmarks = ['why-section', 'audience', 'request-access', 'features', 'pricing', 'tech-stack', 'orchestration', 'how-to-start', 'approach']
+// The fill is also the clock. Restart it even if the same chapter is picked again.
+const cycle = ref(0)
+function changeStory(i: number) {
+  overview.value = i === -1
+  if (i >= 0) selected.value = i
+  cycle.value++
+}
+// A deliberate selection is sticky. Only the play button starts the tour again.
+function interact() {
+  paused.value = true
+  if (discovered.value) return
+  discovered.value = true
+  try {
+    localStorage.setItem(hintKey, '1')
+  } catch {
+    // Keep the hint dismissed in memory when storage is unavailable.
+  }
+}
+function choose(i: number) {
+  interact()
+  contactApp.value = roomStories[i]?.id ?? null
+  changeStory(i)
+}
+async function switchView(index: number, keyboard = false) {
+  choose(index)
+  if (keyboard) {
+    await nextTick()
+    stage.value?.querySelector<HTMLElement>('.try-link')?.focus({ preventScroll: true })
+  }
+}
+function orbit(active: boolean) {
+  orbiting.value = active
+  if (active) interact()
+}
+function togglePlayback() {
+  if (paused.value) {
+    contactApp.value = null
+    paused.value = false
+  } else {
+    interact()
+    if (!overview.value) contactApp.value = story.value.id
+  }
+}
+function expanded(id: string) {
+  interact()
+  contactApp.value = id
+}
+function advance() {
+  if (playing.value)
+    changeStory(overview.value ? 0 : selected.value === roomStories.length - 1 ? -1 : selected.value + 1)
+}
+function connect(event: MouseEvent) {
+  expanded(story.value.id)
+  if (
+    !available.value ||
+    event.defaultPrevented ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
   )
+    return
+  const row = connections.value?.find((item) => item?.id === story.value.id)
+  if (row?.openSetup()) {
+    event.preventDefault()
+    setupOpen.value = true
+  }
+}
+function seek(e: PointerEvent) {
+  const rail = e.currentTarget as HTMLElement
+  if (e.type === 'pointerdown' && e.button === 0 && e.isPrimary) rail.setPointerCapture(e.pointerId)
+  if (!rail.hasPointerCapture(e.pointerId)) return
+  const { left, width } = rail.getBoundingClientRect()
+  const first = rail.parentElement!.querySelector('button')!
+  // The desktop markers sit on the left edge. Phone labels sit at cell centres.
+  const offset = getComputedStyle(first).textAlign === 'center' ? 0.5 : 0
+  const position = Math.max(
+    0,
+    Math.min(roomStories.length - 1, ((e.clientX - left) * roomStories.length) / width - offset),
+  )
+  scrubbing.value = position
+  const next = Math.round(position)
+  if (e.type === 'pointerdown' || overview.value || next !== selected.value) choose(next)
+}
+function release() {
+  scrubbing.value = undefined
+  cycle.value++
+}
+onMounted(() => {
+  try {
+    discovered.value = localStorage.getItem(hintKey) === '1'
+  } catch {
+    // The room works without storage.
+  }
+  watch(() => route.hash, (hash) => {
+    if (route.path !== '/') return
+    if (hash === '#contact') void navigateTo('/contact/', { replace: true })
+    if (directoryBookmarks.includes(hash.slice(1))) void navigateTo('/#apps', { replace: true })
+  }, { immediate: true })
 })
 </script>
 <template>
-  <div class="apps-home">
-    <div class="wrap">
-      <a
-        v-for="[hash, url] in destinations"
-        :id="hash.slice(1)"
-        :key="hash"
-        class="inline legacy-link"
-        :href="url"
-        :aria-label="destinationLabels.get(url) ?? 'Open the linked page'"
-        hidden
+  <div
+    class="day-home"
+    :class="{ 'story-motion': motion }"
+    :style="{ '--scene-time': sceneDurationMs + 'ms' }"
+  >
+    <section
+      id="day"
+      ref="stage"
+      class="day-stage"
+      :class="[story.id, { playing, overview }]"
+      :data-service="overview ? undefined : story.id"
+    >
+      <SpatialRoom
+        :selected="overview ? -1 : selected"
+        :paused="setupOpen"
+        :still="paused"
+        :scrub="scrubbing"
+        :discovered="discovered"
+        @inspect="inspecting = $event"
+        @orbit="orbit"
+        @choose="switchView"
       />
-      <section class="app-hero">
-        <div>
-          <h1>AI apps for <br >life and work<span class="period">.</span></h1>
-          <p class="lead">
-            Catch up on Telegram, control your smart home, browse sample IT jobs or study for an AI exam.
-          </p>
+      <div class="day-wrap day-layout">
+        <div v-if="overview" class="intro-copy introduction" @pointerdown="interact">
+          <h1>Your world,<br >connected.</h1>
+          <p>Ask AI to summarize chats, find jobs or dim the lights.</p>
+          <a class="try-link" href="#apps" @click.prevent="switchView(0, $event.detail === 0)">
+            See it in action <DayArrow direction="forward" />
+          </a>
         </div>
-        <EcosystemDiagram />
-      </section>
-      <section id="apps" class="collection" aria-labelledby="directory-title">
-        <div class="row-title">
-          <h2 id="directory-title">Explore the apps</h2>
-          <button id="explain" type="button" aria-haspopup="dialog" @click="help?.showModal()">
-            <svg
-              width="18"
-              height="18"
-              class="ico i-help"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linejoin="round"
-              stroke-linecap="round"
+        <div v-else class="intro-copy moment" :aria-live="playing ? 'off' : 'polite'" @pointerdown="interact">
+          <div class="story-stack example">
+            <span v-for="(s, i) of roomStories" :key="s.id" :aria-hidden="i !== selected">
+              <ServiceMark :service="s.id" />{{ s.name
+              }}<span class="small-label">{{ 'status' in s ? s.status : 'Example' }}</span>
+            </span>
+          </div>
+          <!-- The tallest example sizes each row so the action stays in place. -->
+          <h1 class="story-stack">
+            <span v-for="(s, i) of roomStories" :key="s.id" :aria-hidden="i !== selected">
+              {{ s.headline[0] }}<br >{{ s.headline[1] }}
+            </span>
+          </h1>
+          <div class="story-stack answer">
+            <span v-for="(s, i) of roomStories" :key="s.id" :aria-hidden="i !== selected">
+              <span class="reply" :data-service="s.id">
+                <span class="reply-mark" aria-hidden="true">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M10 3Q11 12 20 13Q11 14 10 23Q9 14 0 13Q9 12 10 3M19 0Q19.5 4.5 24 5Q19.5 5.5 19 10Q18.5 5.5 14 5Q18.5 4.5 19 0"
+                    />
+                  </svg>
+                </span>
+                <span><span class="sr-only">AI reply. </span>{{ s.result }}</span>
+              </span>
+            </span>
+          </div>
+          <a
+            :href="connectHref"
+            class="try-link"
+            :aria-haspopup="available ? 'dialog' : undefined"
+            @click="connect"
+          >
+            <DayServiceName :selected="selected" />
+            <DayArrow :direction="available ? 'external' : 'down'" />
+          </a>
+        </div>
+        <div class="day-track">
+          <div class="track-head">
+            <span>A day with AI</span>
+            <span v-if="overview && mounted && !discovered" class="tap-help">Tap an object to explore</span>
+            <span v-if="overview" class="orbit-help">
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path d="M10 6C5 6 2 8 2 11s4 5 10 5 10-2 10-5-3-4-6-5m-7 7 3 3-3 3" />
+              </svg>
+              Drag to orbit
+            </span>
+            <button v-else type="button" class="view-room" @click="switchView(-1, $event.detail === 0)">
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
+              </svg>
+              Room view
+            </button>
+            <button
+              v-if="motion"
+              class="motion-key"
+              type="button"
+              :aria-label="paused ? 'Play timeline' : 'Pause timeline'"
+              @click="togglePlayback"
             >
-              <circle cx="12" cy="12" r="9.5" />
-              <path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3h.01" /></svg
-            >What is MCP?
-          </button>
-        </div>
-        <div class="cards">
-          <a class="appcard" href="https://tg.mctl.ai/"
-            ><div class="art">
-              <span class="glyph tg"
-                ><svg
-                  width="28"
-                  height="28"
-                  class="ico i-tg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden="true"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                >
-                  <path
-                    d="M21.8 3.2c-.4-.3-1-.2-1.8.1L2.9 10.1c-1.3.5-1.2 1.3-.2 1.6l4.5 1.4 10.6-6.6c.5-.3.9-.1.5.3l-8.6 7.8-.3 4.5c.5 0 .7-.2 1-.5l2.2-2.2 4.5 3.3c.9.6 1.6.3 1.8-.9l3.2-14.2q.2-1-.3-1.4Z"
-                    stroke="none"
-                    fill="currentColor"
-                  /></svg></span
-              >
-            </div>
-            <h3>Telegram</h3>
-            <p>Search your chats, catch up on a thread or draft a reply.</p>
-            <span class="go">Connect Telegram</span></a
-          ><a class="appcard" href="https://alice.mctl.ai/en/"
-            ><div class="art">
-              <span class="glyph alice"
-                ><svg
-                  width="28"
-                  height="28"
-                  class="ico i-alice"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden="true"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                >
-                  <path d="M2 10v4m5-8v12m5-15v18m5-15v12m5-8v4" stroke-width="2.6" /></svg></span
-              >
-            </div>
-            <h3>Alice</h3>
-            <p>Control your Yandex Station and run smart home routines.</p>
-            <span class="go">Set up Alice</span></a
-          ><a class="appcard" href="https://jf.mctl.ai/"
-            ><div class="art">
-              <span class="glyph gm"
-                ><svg
-                  width="28"
-                  height="28"
-                  class="ico i-gm"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden="true"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                >
-                  <rect x="2" y="6.8" width="20" height="14.2" rx="2.8" />
-                  <path d="M8 6.8V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1.8M2 11q10 5 20 0m-10 1.5v3" /></svg></span
-              >
-            </div>
-            <h3>Job Feed</h3>
-            <p>Compare IT jobs with your skills and location preferences.</p>
-            <span class="go">Browse jobs</span></a
-          ><a class="appcard" href="https://academy.mctl.ai/"
-            ><div class="art">
-              <span class="glyph academy"
-                ><svg
-                  width="28"
-                  height="28"
-                  class="ico i-academy"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden="true"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                >
-                  <path d="m1 9 11-5 11 5-11 5ZM5.5 11.3V17q6.5 5 13 0v-5.7M22.6 9v7" /></svg
-              ></span>
-            </div>
-            <h3>Academy</h3>
-            <p>Practice for AI certifications with questions that cite their sources.</p>
-            <span class="go">Start practicing</span></a
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path v-if="paused" d="M4 2 14 8 4 14Z" />
+                <path v-else d="M4 3h3v10H4zM9 3h3v10H9z" />
+              </svg>
+            </button>
+          </div>
+          <div
+            class="hours"
+            :style="{ '--chapters': roomStories.length }"
+            role="group"
+            aria-label="Explore apps by time of day"
           >
+            <div
+              class="day-rail"
+              aria-hidden="true"
+              @pointerdown="seek"
+              @pointermove="seek"
+              @lostpointercapture="release"
+            >
+              <span
+                v-if="scrubbing !== undefined"
+                class="scrub-dot"
+                :style="{ left: (scrubbing * 100) / roomStories.length + '%' }"
+              />
+              <span
+                v-else-if="motion"
+                :key="cycle"
+                class="day-progress"
+                :style="{ left: (overview ? 0 : (selected * 100) / roomStories.length) + '%' }"
+                @animationend.self="advance"
+              />
+            </div>
+            <button
+              v-for="(s, i) of roomStories"
+              :key="s.id"
+              :data-service="s.id"
+              :aria-pressed="!overview && i === selected"
+              type="button"
+              @click="choose(i)"
+            >
+              <strong class="hour-app"><ServiceMark :service="s.id" />{{ s.name }}</strong>
+              <span class="clock">
+                <span>{{ s.time }}</span>
+                <span v-if="'status' in s" class="timeline-status">{{ s.status }}</span>
+              </span>
+            </button>
+          </div>
         </div>
-      </section>
-      <section class="developer">
-        <div class="devicon">
-          <svg
-            width="32"
-            height="32"
-            class="ico i-layers"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-          >
-            <path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5" />
-          </svg>
-        </div>
-        <div>
-          <h2>Built on MCTL</h2>
+      </div>
+    </section>
+    <section id="apps" class="apps-index" aria-labelledby="apps-heading">
+      <div class="day-wrap">
+        <a id="contact" class="legacy-bookmark" href="/contact/">Contact us</a>
+        <a v-for="id in directoryBookmarks" :id="id" :key="id" class="legacy-bookmark" href="#apps">Browse apps</a>
+        <!-- Keep existing #how bookmarks pointing at the MCP explanation. -->
+        <div id="how" class="apps-intro">
+          <h2 id="apps-heading">Connect an app<span>.</span></h2>
           <p>
-            All four apps run on MCTL, our own Kubernetes platform.
-            <a class="inline" href="/approach/">Try&nbsp;the&nbsp;interactive&nbsp;demo&nbsp;→</a>
+            Choose an app for your AI assistant. Review what it can read or change.
           </p>
         </div>
-      </section>
-    </div>
-    <dialog ref="help" aria-labelledby="mcp-title">
-      <div class="row-title">
-        <h2 id="mcp-title">What is MCP?</h2>
-        <button class="dismiss" type="button" aria-label="Close" @click="help?.close()">
-          <svg
-            width="22"
-            height="22"
-            class="ico i-close"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-          >
-            <path d="M5 5l14 14M5 19 19 5" />
-          </svg>
-        </button>
+        <AppConnection
+          v-for="s of stories"
+          :key="s.id"
+          ref="connections"
+          :story="s"
+          @expanded="expanded(s.id)"
+          @closed="setupOpen = false"
+        />
+        <div class="app-line upcoming">
+          <ServiceMark service="glovo" />
+          <strong>{{ glovo.name }}</strong>
+          <span>{{ glovo.summary }}</span>
+          <b>{{ glovo.status }}</b>
+        </div>
+        <a class="no-script" href="/agents.json">All MCP addresses and setup guides</a>
       </div>
-      <p>
-        Model Context Protocol (MCP) lets an AI assistant use tools from another app. For example, Claude can
-        search a Telegram chat you’ve connected.
-      </p>
-      <p>
-        Choose an app, copy its MCP address and add it to your assistant. Review the permissions before you
-        connect. Job Feed and Academy also work in a browser.
-      </p>
-    </dialog>
+    </section>
   </div>
 </template>
