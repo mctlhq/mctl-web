@@ -10,15 +10,16 @@ const home = read('index.html')
 assert.doesNotMatch(home, /\b(?:Claude|ChatGPT)\b/i, 'Keep the homepage assistant-neutral')
 function elements(node, tag) {
   return (node.childNodes || []).flatMap(child => [
-    ...(child.tagName === tag ? [child] : []), ...elements(child, tag),
+    ...(child.tagName && (!tag || child.tagName === tag) ? [child] : []), ...elements(child, tag),
   ])
 }
 function attrs(node) {
   return Object.fromEntries(node.attrs.map(attr => [attr.name, attr.value]))
 }
 function byId(root, tag, id) {
-  const matches = elements(root, tag).filter(node => attrs(node).id === id)
+  const matches = elements(root).filter(node => attrs(node).id === id)
   assert.equal(matches.length, 1, id)
+  assert.equal(matches[0].tagName, tag)
   return matches[0]
 }
 const document = parse(home)
@@ -43,7 +44,7 @@ for (const path of ['', 'privacy/', 'contact/']) {
     return matches[0].content
   }
   const canonical = elements(page, 'link').filter(node =>
-    attrs(node).rel?.toLowerCase().split(/\s+/).includes('canonical'))
+    attrs(node).rel?.toLowerCase().split(/[\t\n\f\r ]+/).includes('canonical'))
   assert.equal(canonical[0]?.parentNode.tagName, 'head')
   assert.deepEqual(canonical.map(node => attrs(node).href), ['https://mctl.ai/' + path])
   assert.equal(meta('og:url'), 'https://mctl.ai/' + path)

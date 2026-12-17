@@ -100,7 +100,9 @@ function resize() {
   world?.resize()
   paint()
 }
+let mountGeneration = 0
 function lost() {
+  mountGeneration++
   stop()
   world?.dispose()
   world = undefined
@@ -116,6 +118,7 @@ function lost() {
 }
 async function mount() {
   if (world || !canvas.value) return
+  const generation = ++mountGeneration
   try {
     // Keep the static room and skip Three.js on devices without WebGL 2.
     if (!canvas.value.getContext('webgl2', {
@@ -127,11 +130,12 @@ async function mount() {
       return
     }
     const { studio } = await import('~/lib/spatial/studio')
-    if (!alive || !canvas.value) return
+    if (!alive || !canvas.value || generation !== mountGeneration) return
     world = studio(canvas.value)
     failed.value = false
     paint()
   } catch (error) {
+    if (!alive || generation !== mountGeneration) return
     console.warn('3D view unavailable', error)
     lost()
   }
