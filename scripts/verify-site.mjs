@@ -176,11 +176,15 @@ const footer = elements(contact, 'footer').find(node => attrs(node).class === 'd
 assert.equal(attrs(footer)['aria-hidden'], 'true')
 assert.equal(footer.childNodes.length, 0)
 console.log('Verified social cards, canonical URLs, robots directives and setup links for ' + host)
+const sitemap = read('sitemap.xml')
+assert.ok(sitemap.trimEnd().endsWith('</urlset>'), 'Incomplete sitemap')
+// The exact list, with character references decoded: retired or unknown pages cannot slip in.
+assert.deepEqual(elements(parse(sitemap), 'loc').map(node => visibleText(node).trim()),
+  ['https://mctl.ai/', 'https://mctl.ai/contact/'])
 for (const key of ['platform', 'approach']) {
   // Retired human pages: nginx redirects them, so a built file would be unreachable.
   // Only ENOENT proves absence; a permission error must fail the check.
   assert.throws(() => statSync('.output/public/' + key + '/index.html'), { code: 'ENOENT' }, key + ' page is retired')
-  assert.doesNotMatch(read('sitemap.xml'), new RegExp('mctl\\.ai/' + key + '(?![\\w-])'), key + ' is not in the sitemap')
   assert.equal(resources[key], 'https://mctl.ai/agents/' + key + '.json')
   assert.ok(JSON.parse(read('agents/' + key + '.json')).name)
   assert.ok(read('llms.txt').includes(resources[key]))
