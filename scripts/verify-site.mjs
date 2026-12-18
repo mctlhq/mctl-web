@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { readFileSync, statSync } from 'node:fs'
 import { parse } from 'parse5'
 
 const read = path => readFileSync('.output/public/' + path, 'utf8')
@@ -89,7 +89,7 @@ function verifyPage(path, scriptingEnabled) {
     assert.ok(elements(page, 'a').some(node => attrs(node).href === 'mailto:privacy@mctl.ai'))
   }
 }
-for (const path of ['', 'privacy/', 'contact/', 'platform/', 'approach/']) {
+for (const path of ['', 'privacy/', 'contact/']) {
   verifyPage(path, true)
   verifyPage(path, false)
 }
@@ -176,14 +176,17 @@ const footer = elements(contact, 'footer').find(node => attrs(node).class === 'd
 assert.equal(attrs(footer)['aria-hidden'], 'true')
 assert.equal(footer.childNodes.length, 0)
 console.log('Verified social cards, canonical URLs, robots directives and setup links for ' + host)
+// Pin the whole static file: retired pages, malformed XML and encoded URLs cannot slip in.
+assert.equal(read('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://mctl.ai/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://mctl.ai/contact/</loc></url>
+</urlset>
+`, 'Update this copy when the sitemap changes on purpose')
 for (const key of ['platform', 'approach']) {
-  const page = parse(read(key + '/index.html'))
-  assert.equal(elements(page, 'h1').length, 1)
-  assert.ok(elements(page, 'a').some(node => attrs(node).href === (key === 'platform' ? '/approach/' : '/platform/')))
-  if (key === 'platform') {
-    assert.equal(elements(page, 'form').length, 0)
-    assert.ok(elements(page, 'a').some(node => attrs(node).href === 'https://docs.mctl.ai/mcp/connecting'))
-  }
+  // Retired human pages: nginx redirects them, so a built file would be unreachable.
+  // Only ENOENT proves absence; a permission error must fail the check.
+  assert.throws(() => statSync('.output/public/' + key + '/index.html'), { code: 'ENOENT' }, key + ' page is retired')
   assert.equal(resources[key], 'https://mctl.ai/agents/' + key + '.json')
   assert.ok(JSON.parse(read('agents/' + key + '.json')).name)
   assert.ok(read('llms.txt').includes(resources[key]))
