@@ -43,9 +43,9 @@
       "name": "Academy catalog",
       "task": "Find AI certification courses.",
       "endpoint": "https://academy.mctl.ai/mcp",
-      "testPrompt": "List the courses in MCTL Academy.",
-      "access": "Read-only, no sign-in. In the guide, choose “Use public connection”.",
-      "guide": "https://academy.mctl.ai/mcp-guide"
+      "testPrompt": "List the MCTL Academy courses.",
+      "access": "Read-only. Choose No authentication. No sign-in required.",
+      "guide": "https://academy.mctl.ai/mcp-guide?mode=public"
     },
     {
       "service": "academy",
@@ -54,7 +54,7 @@
       "endpoint": "https://academy.mctl.ai/mcp/me",
       "testPrompt": "Show my progress in AI CloudOps Engineer.",
       "access": "Personal data. Requires sign-in and consent.",
-      "guide": "https://academy.mctl.ai/mcp-guide"
+      "guide": "https://academy.mctl.ai/mcp-guide?mode=personal"
     }
   ]
 }

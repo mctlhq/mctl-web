@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useDocumentVisibility, useIntersectionObserver, useMediaQuery, useMounted } from '@vueuse/core'
-import { glovo, roomStories, sceneDurationMs, stories } from '~/lib/day/stories'
+import { roomStories, sceneDurationMs, stories } from '~/lib/day/stories'
 
 const selected = ref(0)
 const overview = ref(true)
@@ -320,12 +320,6 @@ onMounted(() => {
           @expanded="expanded(s.id)"
           @closed="setupOpen = false"
         />
-        <div class="app-line upcoming">
-          <ServiceMark service="glovo" />
-          <strong>{{ glovo.name }}</strong>
-          <span>{{ glovo.summary }}</span>
-          <b>{{ glovo.status }}</b>
-        </div>
         <a class="no-script" href="/agents.json">All MCP addresses and setup guides</a>
       </div>
     </section>
