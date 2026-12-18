@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { parse } from 'parse5'
 
 const read = path => readFileSync('.output/public/' + path, 'utf8')
@@ -89,7 +89,7 @@ function verifyPage(path, scriptingEnabled) {
     assert.ok(elements(page, 'a').some(node => attrs(node).href === 'mailto:privacy@mctl.ai'))
   }
 }
-for (const path of ['', 'privacy/', 'contact/', 'platform/', 'approach/']) {
+for (const path of ['', 'privacy/', 'contact/']) {
   verifyPage(path, true)
   verifyPage(path, false)
 }
@@ -177,13 +177,9 @@ assert.equal(attrs(footer)['aria-hidden'], 'true')
 assert.equal(footer.childNodes.length, 0)
 console.log('Verified social cards, canonical URLs, robots directives and setup links for ' + host)
 for (const key of ['platform', 'approach']) {
-  const page = parse(read(key + '/index.html'))
-  assert.equal(elements(page, 'h1').length, 1)
-  assert.ok(elements(page, 'a').some(node => attrs(node).href === (key === 'platform' ? '/approach/' : '/platform/')))
-  if (key === 'platform') {
-    assert.equal(elements(page, 'form').length, 0)
-    assert.ok(elements(page, 'a').some(node => attrs(node).href === 'https://docs.mctl.ai/mcp/connecting'))
-  }
+  // Retired human pages: nginx redirects them, so a built file would be unreachable.
+  assert.ok(!existsSync('.output/public/' + key + '/index.html'), key + ' page is retired')
+  assert.ok(!read('sitemap.xml').includes('/' + key + '/'), key + ' is not in the sitemap')
   assert.equal(resources[key], 'https://mctl.ai/agents/' + key + '.json')
   assert.ok(JSON.parse(read('agents/' + key + '.json')).name)
   assert.ok(read('llms.txt').includes(resources[key]))

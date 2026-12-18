@@ -72,6 +72,12 @@ test('MUTATION: a reintroduced inline CSP copy is detected', () => {
   assert.ok(problems(m).some((x) => /inline CSP/.test(x)))
 })
 
-test('human routes never redirect to the machine-readable directory', () => {
-  assert.doesNotMatch(NGINX, /(?:return 30[1278]|rewrite \S+)\s+\S*\/agents\//)
+test('retired pages redirect people to a readable page, never to JSON', () => {
+  const target = (key) => {
+    const at = NGINX.indexOf(`location ~ ^/${key}/?$ {`)
+    assert.ok(at >= 0, key + ' location')
+    return NGINX.slice(at, NGINX.indexOf('}', at)).match(/return 301 (\S+);/)?.[1]
+  }
+  assert.equal(target('platform'), 'https://docs.mctl.ai/platform/overview')
+  assert.equal(target('approach'), '/')
 })

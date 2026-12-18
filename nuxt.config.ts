@@ -24,7 +24,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/privacy', '/contact', '/platform', '/approach', ...Object.keys(setupLinks)],
+      routes: ['/', '/privacy', '/contact', ...Object.keys(setupLinks)],
     },
   },
   compatibilityDate: '2025-07-15',

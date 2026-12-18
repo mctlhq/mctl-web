@@ -81,9 +81,6 @@ try {
     const jobSetup = width === 390 ? modal : page.locator('details[open]')
     await jobSetup.getByRole('link', { name: 'Open Job Feed' }).waitFor()
     assert.equal(page.url(), new URL('/#apps', url).href)
-    await page.goto(new URL('/approach/', url).href)
-    await page.locator('#send-prompt').click()
-    await page.locator('#release-demo[data-state="running"]').waitFor()
     await page.goto(new URL('/contact/', url).href)
     for (const [id, value] of [['name', 'Test'], ['email', 'test@example.org'], ['message', 'Setup help']]) {
       const field = page.locator('#user-' + id)
