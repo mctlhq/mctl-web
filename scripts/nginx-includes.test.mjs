@@ -71,3 +71,7 @@ test('MUTATION: a reintroduced inline CSP copy is detected', () => {
   assert.notEqual(m, NGINX)
   assert.ok(problems(m).some((x) => /inline CSP/.test(x)))
 })
+
+test('human routes never redirect to the machine-readable directory', () => {
+  assert.doesNotMatch(NGINX, /(?:return 30[1278]|rewrite \S+)\s+\S*\/agents\//)
+})

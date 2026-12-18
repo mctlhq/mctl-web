@@ -43,9 +43,14 @@ try {
     await page.locator('.room.failed').waitFor()
     const entries = await page.evaluate(async () => (await fetch('/agents.json')).json())
     const modal = page.locator('dialog[open]')
+    assert.equal(await page.locator('#apps summary a').count(), 0)
+    assert.equal(await page.locator('#apps .app-line').count(), 4)
+    assert.equal(await page.locator('.hours [data-service="glovo"]').count(), 1)
     for (const service of ['telegram', 'job-feed', 'alice', 'academy']) {
       await page.locator('.hours [data-service="' + service + '"]').click()
       await page.locator('.try-link').click()
+      assert.ok(await modal.locator('h2').evaluate(el =>
+        getComputedStyle(el).color === getComputedStyle(el.closest('dialog')).color))
       const choices = entries.connections.filter(entry => entry.service === service)
       for (const index of service === 'academy' ? [0, 1, 0] : [0]) {
         if (service === 'academy') {
@@ -54,6 +59,9 @@ try {
           assert.equal(await button.getAttribute('aria-pressed'), 'true')
         }
         const entry = choices[index]
+        const link = modal.locator('.setup-guide')
+        assert.equal(await link.getAttribute('href'), entry.guide)
+        assert.equal((await link.innerText()).trim(), service === 'job-feed' ? 'Open Job Feed' : 'View setup guide')
         const address = modal.locator('.endpoint input')
         await address.click()
         await address.selectText()
@@ -67,6 +75,15 @@ try {
       }
       await modal.getByRole('button', { name: 'Close setup' }).click()
     }
+    await page.goto(new URL('/#apps', url).href)
+    const job = page.locator('summary').filter({ hasText: 'Job Feed' })
+    await job.locator('span').first().click()
+    const jobSetup = width === 390 ? modal : page.locator('details[open]')
+    await jobSetup.getByRole('link', { name: 'Open Job Feed' }).waitFor()
+    assert.equal(page.url(), new URL('/#apps', url).href)
+    await page.goto(new URL('/approach/', url).href)
+    await page.locator('#send-prompt').click()
+    await page.locator('#release-demo[data-state="running"]').waitFor()
     await page.goto(new URL('/contact/', url).href)
     for (const [id, value] of [['name', 'Test'], ['email', 'test@example.org'], ['message', 'Setup help']]) {
       const field = page.locator('#user-' + id)

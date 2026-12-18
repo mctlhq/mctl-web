@@ -21,18 +21,10 @@ const setupLinks = Object.fromEntries([
 export default defineNuxtConfig({
   ssr: true,
   appConfig: { catalog },
-  // The internal platform and its release walkthrough have no public routes.
-  hooks: {
-    'pages:extend'(pages) {
-      for (const page of [...pages]) {
-        if (['/platform', '/approach'].includes(page.path)) pages.splice(pages.indexOf(page), 1)
-      }
-    },
-  },
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/privacy', '/contact', ...Object.keys(setupLinks)],
+      routes: ['/', '/privacy', '/contact', '/platform', '/approach', ...Object.keys(setupLinks)],
     },
   },
   compatibilityDate: '2025-07-15',

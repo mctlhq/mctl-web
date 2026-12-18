@@ -23,7 +23,7 @@ export const stories = [
     name: 'Job Feed',
     time: '11:30',
     result: 'Two matches in the sample feed.\nOne uses FastAPI, the other SQL.',
-    summary: 'Explore a sample of IT jobs.',
+    summary: 'Search a sample of IT job listings.',
     link: 'https://jf.mctl.ai/',
   },
   {
@@ -32,7 +32,7 @@ export const stories = [
     name: 'Academy',
     time: '16:00',
     result: 'The Agentic AI Builder mock exam gives you 60 minutes to answer 30 questions.',
-    summary: 'Practice for AI exams and track progress.',
+    summary: 'Explore AI courses and check your progress.',
     link: 'https://academy.mctl.ai/',
   },
   {
@@ -55,7 +55,6 @@ export const glovo = {
   time: '21:15',
   headline: ['Get groceries', 'for breakfast.'],
   result: 'Bread, eggs, tomatoes and oranges.\nWant them delivered tomorrow at 8\u00a0am?',
-  summary: 'Grocery delivery',
   status: 'Coming soon',
 } as const
 

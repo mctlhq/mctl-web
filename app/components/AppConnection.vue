@@ -120,10 +120,7 @@ function onToggle() {
     <summary class="app-line" :aria-haspopup="mounted && compact ? 'dialog' : undefined" @click="showSetup">
       <ServiceMark :service="story.id" />
       <strong>{{ story.name }}</strong>
-      <span v-if="story.id === 'job-feed'">
-        <a :href="story.link" class="browse-jobs" @click.stop>Browse sample jobs ↗</a>
-      </span>
-      <span v-else>{{ story.summary }}</span>
+      <span>{{ story.summary }}</span>
       <b class="setup-action">
         <span class="action-open">Connect</span><span class="action-close">Close</span>
         <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -206,13 +203,13 @@ function onToggle() {
               </button>
             </div>
             <a
-              v-if="entry.guide && entry.guide !== story.link"
+              v-if="entry.guide"
               class="setup-guide"
               :href="entry.guide"
               target="_blank"
               rel="noopener noreferrer"
             >
-              View setup guide <DayArrow direction="external" />
+              {{ entry.guide === story.link ? 'Open ' + story.name : 'View setup guide' }} <DayArrow direction="external" />
             </a>
           </div>
         </template>
@@ -261,6 +258,7 @@ function onToggle() {
   gap: 0.7rem;
 }
 .setup-heading h2 {
+  color: inherit;
   margin: 0;
   font: 450 clamp(1.2rem, 6vw, 1.95rem) / 1.1 var(--story-font);
   letter-spacing: -0.045em;
@@ -298,10 +296,6 @@ summary {
 }
 summary::-webkit-details-marker {
   display: none;
-}
-.browse-jobs {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
 }
 .setup-action {
   justify-content: center;

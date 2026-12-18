@@ -67,8 +67,8 @@ onBeforeUnmount(() => unmount?.())
     </div>
     <h1>From prompt to release<span class="period">.</span></h1>
     <p class="lead">
-      AI executes. Humans decide. Follow the agent’s MCP calls, test the fix in a preview and
-      approve or hold the release.
+      See how an AI assistant fixes a bug on the <a class="inline" href="/platform/">MCTL platform</a>.
+      Test the preview and decide whether to release the fix. This simulation runs in your browser.
     </p>
     <section class="agent-demo" aria-label="Interactive release simulation">
       <div class="process">

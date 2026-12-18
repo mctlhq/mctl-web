@@ -89,7 +89,7 @@ function verifyPage(path, scriptingEnabled) {
     assert.ok(elements(page, 'a').some(node => attrs(node).href === 'mailto:privacy@mctl.ai'))
   }
 }
-for (const path of ['', 'privacy/', 'contact/']) {
+for (const path of ['', 'privacy/', 'contact/', 'platform/', 'approach/']) {
   verifyPage(path, true)
   verifyPage(path, false)
 }
@@ -129,7 +129,9 @@ for (const id of ids) {
   // Nitro generates a single refresh. No base, script or noscript may override its destination.
   assert.equal(read('connect/' + id + '/index.html').trim(),
     '<!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=/#connect-' + id + '"></head></html>')
-  // A service homepage is not a setup guide. Keep support in the site footer.
+  const [summary] = elements(setup.parentNode, 'summary')
+  assert.equal(elements(summary, 'a').length, 0, 'No competing link in ' + id)
+  if (id === 'job-feed') assert.match(visibleText(summary), /sample of IT job listings/)
   const { guide, testPrompt, endpoint, access } = connections.find(item => item.service === id)
   assert.ok(visibleText(setup).includes(access), id + ' setup permissions')
   assert.deepEqual(elements(setup, 'q').map(node => node.childNodes[0]?.value), [testPrompt])
@@ -145,8 +147,12 @@ for (const id of ids) {
     ['address', 'test prompt'].map(item => 'Copy ' + connections.find(entry => entry.service === id).name + ' ' + item))
   for (const control of controls) checkControl(control)
   const links = elements(setup, 'a').map(node => attrs(node).href)
-  assert.deepEqual(links, guide && guide !== new URL(guide).origin + '/' ? [guide] : [], id + ' setup links')
+  assert.deepEqual(links, [guide], id + ' setup links')
 }
+assert.equal(elements(document, 'summary').length, ids.size)
+assert.ok(!visibleText(byId(document, 'section', 'apps')).includes('Glovo'))
+assert.deepEqual(connections.filter(item => item.service === 'academy').map(item => item.guide),
+  ['public', 'personal'].map(mode => 'https://academy.mctl.ai/mcp-guide?mode=' + mode))
 const contact = parse(read('contact/index.html'))
 const [form] = elements(contact, 'form')
 const fields = [byId(form, 'input', 'user-name'), byId(form, 'input', 'user-email'),
@@ -171,6 +177,13 @@ assert.equal(attrs(footer)['aria-hidden'], 'true')
 assert.equal(footer.childNodes.length, 0)
 console.log('Verified social cards, canonical URLs, robots directives and setup links for ' + host)
 for (const key of ['platform', 'approach']) {
+  const page = parse(read(key + '/index.html'))
+  assert.equal(elements(page, 'h1').length, 1)
+  assert.ok(elements(page, 'a').some(node => attrs(node).href === (key === 'platform' ? '/approach/' : '/platform/')))
+  if (key === 'platform') {
+    assert.equal(elements(page, 'form').length, 0)
+    assert.ok(elements(page, 'a').some(node => attrs(node).href === 'https://docs.mctl.ai/mcp/connecting'))
+  }
   assert.equal(resources[key], 'https://mctl.ai/agents/' + key + '.json')
   assert.ok(JSON.parse(read('agents/' + key + '.json')).name)
   assert.ok(read('llms.txt').includes(resources[key]))

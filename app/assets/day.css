@@ -5,6 +5,7 @@
   src: url('/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');
 }
 :root {
+  --day-bar-height: 94px;
   --night: #0b0c0e;
   --ivory: #f8f6f0;
   --ember: var(--ivory);
@@ -49,7 +50,7 @@ body .app {
 }
 .day-head .day-wrap,
 .day-footer .day-wrap {
-  height: 94px;
+  height: var(--day-bar-height);
   justify-content: space-between;
 }
 .day-logo {
@@ -415,6 +416,8 @@ body .app {
   }
 }
 .apps-index {
+  /* Keep the room timeline above the viewport when jumping to the shorter catalog. */
+  min-height: calc(100dvh - var(--day-bar-height));
   --apps-padding: clamp(52px, 6vw, 100px);
   padding-block: var(--apps-padding);
   background: #151619;
@@ -449,8 +452,7 @@ body .app {
   font-weight: 500;
   letter-spacing: -0.05em;
 }
-.app-line span,
-.upcoming b {
+.app-line span {
   color: var(--ash);
 }
 .app-line b {
@@ -795,7 +797,7 @@ body .app {
   }
   .app:has(.apps-index:target, .apps-index :target) .room-link { display: flex }
   .app:has(.apps-index:target, .apps-index :target) main { background: #151619 }
-  .apps-index { --apps-padding: clamp(10px, 2.5dvh, 28px) }
+  .apps-index { min-height: 0; --apps-padding: clamp(10px, 2.5dvh, 28px) }
   .apps-intro { gap: 8px; margin-bottom: 1rem }
   .apps-intro h2 { font-size: clamp(1.8rem, 4.6dvh, 2.55rem) }
   .apps-intro p { font-size: 0.94rem; line-height: 1.35 }
@@ -932,7 +934,8 @@ body .app {
 
 /* Keep the timeline reachable on short landscape screens. */
 @media (min-width: 601px) and (min-aspect-ratio: 10/9) and (max-height: 660px) {
-  .app .day-head .day-wrap, .app .day-footer .day-wrap { height: 54px }
+  :root { --day-bar-height: 54px }
+  .app .day-head .day-wrap, .app .day-footer .day-wrap { height: var(--day-bar-height) }
   .day-head .connect-link, .day-layout .try-link { min-height: 40px }
   .day-layout { min-height: 100dvh; padding-top: 54px }
   .day-layout .introduction, .day-layout .moment { padding-block: 4px; width: 44vw }
