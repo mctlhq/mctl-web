@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.35.2](https://github.com/mctlhq/mctl-web/compare/7.35.1...7.35.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* **web:** retire the human Platform and Approach pages ([90d578d](https://github.com/mctlhq/mctl-web/commit/90d578d8d64b251dd447b99ea256cbf1d7ac9771))
+* **web:** retire the human Platform and Approach pages ([4426386](https://github.com/mctlhq/mctl-web/commit/4426386588f382d4c77bbf2dce2a487f624ddc8c))
+
 ## [7.35.1](https://github.com/mctlhq/mctl-web/compare/7.35.0...7.35.1) (2026-12-18)
 
 
