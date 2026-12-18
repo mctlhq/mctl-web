@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.35.1](https://github.com/mctlhq/mctl-web/compare/7.35.0...7.35.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **web:** clarify app setup and restore developer pages ([c6b4185](https://github.com/mctlhq/mctl-web/commit/c6b418539c516cc40e8b081714d4d9aef8bcc9d8))
+* **web:** clarify app setup and restore developer pages ([b5e9955](https://github.com/mctlhq/mctl-web/commit/b5e9955d7d9cb1eadf1162c2fe19dcd515ece458))
+
 ## [7.35.0](https://github.com/mctlhq/mctl-web/compare/7.34.2...7.35.0) (2026-12-17)
 
 
