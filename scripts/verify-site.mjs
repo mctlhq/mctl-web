@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync } from 'node:fs'
+import { readFileSync, statSync } from 'node:fs'
 import { parse } from 'parse5'
 
 const read = path => readFileSync('.output/public/' + path, 'utf8')
@@ -178,8 +178,9 @@ assert.equal(footer.childNodes.length, 0)
 console.log('Verified social cards, canonical URLs, robots directives and setup links for ' + host)
 for (const key of ['platform', 'approach']) {
   // Retired human pages: nginx redirects them, so a built file would be unreachable.
-  assert.ok(!existsSync('.output/public/' + key + '/index.html'), key + ' page is retired')
-  assert.ok(!read('sitemap.xml').includes('/' + key + '/'), key + ' is not in the sitemap')
+  // Only ENOENT proves absence; a permission error must fail the check.
+  assert.throws(() => statSync('.output/public/' + key + '/index.html'), { code: 'ENOENT' }, key + ' page is retired')
+  assert.doesNotMatch(read('sitemap.xml'), new RegExp('mctl\\.ai/' + key + '(?![\\w-])'), key + ' is not in the sitemap')
   assert.equal(resources[key], 'https://mctl.ai/agents/' + key + '.json')
   assert.ok(JSON.parse(read('agents/' + key + '.json')).name)
   assert.ok(read('llms.txt').includes(resources[key]))

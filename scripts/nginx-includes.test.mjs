@@ -81,3 +81,7 @@ test('retired pages redirect people to a readable page, never to JSON', () => {
   assert.equal(target('platform'), 'https://docs.mctl.ai/platform/overview')
   assert.equal(target('approach'), '/')
 })
+
+test('human routes never redirect to the machine-readable directory', () => {
+  assert.doesNotMatch(NGINX, /(?:return 30[1278]|rewrite \S+)\s+\S*\/agents\//)
+})
