@@ -176,11 +176,13 @@ const footer = elements(contact, 'footer').find(node => attrs(node).class === 'd
 assert.equal(attrs(footer)['aria-hidden'], 'true')
 assert.equal(footer.childNodes.length, 0)
 console.log('Verified social cards, canonical URLs, robots directives and setup links for ' + host)
-const sitemap = read('sitemap.xml')
-assert.ok(sitemap.trimEnd().endsWith('</urlset>'), 'Incomplete sitemap')
-// The exact list, with character references decoded: retired or unknown pages cannot slip in.
-assert.deepEqual(elements(parse(sitemap), 'loc').map(node => visibleText(node).trim()),
-  ['https://mctl.ai/', 'https://mctl.ai/contact/'])
+// Pin the whole static file: retired pages, malformed XML and encoded URLs cannot slip in.
+assert.equal(read('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://mctl.ai/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://mctl.ai/contact/</loc></url>
+</urlset>
+`, 'Update this copy when the sitemap changes on purpose')
 for (const key of ['platform', 'approach']) {
   // Retired human pages: nginx redirects them, so a built file would be unreachable.
   // Only ENOENT proves absence; a permission error must fail the check.
