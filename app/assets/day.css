@@ -935,7 +935,7 @@ html:root:has(.day-home) {
 /* Keep the timeline reachable on short landscape screens. */
 @media (min-width: 601px) and (min-aspect-ratio: 10/9) and (max-height: 660px) {
   .mx-head .connect-link, .day-layout .try-link { min-height: 40px }
-  .day-layout { min-height: 100dvh; padding-top: 54px }
+  .day-layout { min-height: 100dvh; padding-top: var(--mx-height) }
   .day-layout .introduction, .day-layout .moment { padding-block: 4px; width: 44vw }
   .introduction h1, .moment h1 { font-size: min(5vw, 8.5dvh); margin: 6px 0 }
   .introduction p, .moment .answer { font-size: .9rem; line-height: 1.3; text-wrap: balance }
