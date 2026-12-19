@@ -15,7 +15,7 @@ useHead({
 </script>
 
 <template>
-  <div id="top" class="app">
+  <div id="top" class="app mx-site">
     <NuxtRouteAnnouncer />
     <NuxtLayout>
       <NuxtPage />

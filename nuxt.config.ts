@@ -7,6 +7,9 @@ const previewHost = process.env.MCTL_PREVIEW_HOST
 if (previewHost && !/^mctl-web-[a-z0-9-]+\.mctl\.ai$/.test(previewHost)) {
   throw new Error('Invalid MCTL_PREVIEW_HOST')
 }
+// Pinned like the other sheets below. MCTL_UI_BASE shows a design-system
+// release that is not published yet.
+const publicSite = process.env.MCTL_UI_BASE || 'https://ui.mctl.ai/0.25.0'
 const card = `https://${previewHost || 'mctl.ai'}/img/mctl-room-v2.jpg`
 const cardAlt = 'MCTL — Your world, connected. MCP apps for your AI assistant.'
 const description = 'Connect your AI assistant to Telegram, Alice, Job Feed and Academy through MCP. Catch up on chats, control the lights, find jobs and study.'
@@ -54,7 +57,7 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/svg+xml', href: 'https://ui.mctl.ai/brand/favicon.svg?v=2' },
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=2' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png?v=2' },
-        { rel:'preload', href:'/fonts/syne-latin-wght-normal.woff2', as:'font',type:'font/woff2',crossorigin:'anonymous' },
+        { rel: 'preload', href: `${publicSite}/syne-latin-wght-normal.woff2`, as: 'font', type: 'font/woff2', crossorigin: 'anonymous' },
         { rel:'alternate',href:'/agents.json',type:'application/json',title:'MCTL connections and access' },
         { rel:'alternate',href:'/llms.txt',type:'text/plain',title:'MCTL site index' },
         { rel:'help',href:'/#apps' },
@@ -74,6 +77,8 @@ export default defineNuxtConfig({
         { rel: 'stylesheet', href: 'https://ui.mctl.ai/0.23.0/mctl.css' },
         { rel: 'stylesheet', href: 'https://ui.mctl.ai/0.23.0/global.css' },
         { rel: 'stylesheet', href: 'https://ui.mctl.ai/0.23.0/site.css' },
+        // The header, palette and fonts shared with the product sites.
+        { rel: 'stylesheet', href: `${publicSite}/ecosystem.css` },
       ],
       noscript: [{ innerHTML: '<link rel="stylesheet" href="/nojs.css">' }],
       script: [

@@ -147,7 +147,8 @@ for (const id of ids) {
     ['address', 'test prompt'].map(item => 'Copy ' + connections.find(entry => entry.service === id).name + ' ' + item))
   for (const control of controls) checkControl(control)
   const links = elements(setup, 'a').map(node => attrs(node).href)
-  assert.deepEqual(links, [guide], id + ' setup links')
+  const site = { telegram: 'https://tg.mctl.ai/', 'job-feed': 'https://jf.mctl.ai/', academy: 'https://academy.mctl.ai/', alice: 'https://alice.mctl.ai/en/' }[id]
+  assert.deepEqual(links, [...new Set([guide, site])], id + ' setup links')
 }
 assert.equal(elements(document, 'summary').length, ids.size)
 assert.ok(!visibleText(byId(document, 'section', 'apps')).includes('Glovo'))
@@ -172,7 +173,7 @@ function checkControl(field, readOnly = false) {
   }
 }
 assert.ok(elements(form, 'a').some(node => attrs(node).href === '/privacy/'))
-const footer = elements(contact, 'footer').find(node => attrs(node).class === 'day-footer contact-footer')
+const footer = elements(contact, 'footer').find(node => attrs(node).class === 'day-footer contact-footer mx-site')
 assert.equal(attrs(footer)['aria-hidden'], 'true')
 assert.equal(footer.childNodes.length, 0)
 console.log('Verified social cards, canonical URLs, robots directives and setup links for ' + host)

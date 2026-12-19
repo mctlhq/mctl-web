@@ -22,6 +22,8 @@ const addressCopied = computed(() => target.value === 'address' && status.value 
 const promptCopied = computed(() => target.value === 'prompt' && status.value === 'copied')
 const manual = computed(() => status.value === 'manual' ? target.value : undefined)
 const anchor = 'connect-' + props.story.id
+// The address, not the name: "Open Telegram" would promise Telegram itself.
+const siteHost = new URL(props.story.link).host
 let attempt = 0
 
 // Clipboard permission prompts can outlive a dialog or an Academy scope switch.
@@ -211,6 +213,9 @@ function onToggle() {
             >
               {{ entry.guide === story.link ? 'Open ' + story.name : 'View setup guide' }} <DayArrow direction="external" />
             </a>
+            <a v-if="entry.guide !== story.link" class="setup-site" :href="story.link">
+              Visit {{ siteHost }} <DayArrow direction="external" />
+            </a>
           </div>
         </template>
         <a v-else :href="story.link">Continue to {{ story.name }} <DayArrow direction="external" /></a>
@@ -223,7 +228,7 @@ function onToggle() {
   overflow: hidden;
 }
 .setup-dialog {
-  font-family: var(--day-body);
+  font-family: var(--mx-type);
   width: min(94%, 34rem);
   margin: auto;
   border-radius: 1.25rem;
@@ -250,6 +255,7 @@ function onToggle() {
 .setup-action,
 .endpoint,
 .setup-guide,
+.setup-site,
 .scope-switch {
   display: flex;
   align-items: center;
@@ -260,7 +266,7 @@ function onToggle() {
 .setup-heading h2 {
   color: inherit;
   margin: 0;
-  font: 450 clamp(1.2rem, 6vw, 1.95rem) / 1.1 var(--story-font);
+  font: 450 clamp(1.2rem, 6vw, 1.95rem) / 1.1 var(--mx-display);
   letter-spacing: -0.045em;
 }
 .setup-heading button {
@@ -410,7 +416,8 @@ summary:hover span {
 .test-prompt button:hover {
   background: #ffffff12;
 }
-.setup-guide {
+.setup-guide,
+.setup-site {
   width: fit-content;
   margin-top: 0.75rem;
   gap: 0.35em;
@@ -418,7 +425,11 @@ summary:hover span {
   font-size: 0.92rem;
   font-weight: 500;
 }
-.setup-guide:hover {
+.setup-site {
+  margin-top: 0;
+}
+.setup-guide:hover,
+.setup-site:hover {
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
@@ -496,6 +507,9 @@ summary:hover span {
   }
   .setup-guide {
     margin: 0 0 0 auto;
+  }
+  .setup-site {
+    margin: 0;
   }
 }
 @media (max-width: 960px) {
