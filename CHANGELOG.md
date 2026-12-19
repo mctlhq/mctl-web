@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.37.0](https://github.com/mctlhq/mctl-web/compare/7.36.0...7.37.0) (2026-12-19)
+
+
+### Features
+
+* **web:** use the shared button from ui.mctl.ai 0.26.0 ([e08aee4](https://github.com/mctlhq/mctl-web/commit/e08aee40fee7490bf0a9c5e164b3ae60a3092a03))
+* **web:** use the shared button from ui.mctl.ai 0.26.0 ([e156a55](https://github.com/mctlhq/mctl-web/commit/e156a55ea202801b1a6f080fae3dfda6bc536669))
+
 ## [7.36.0](https://github.com/mctlhq/mctl-web/compare/7.35.2...7.36.0) (2026-12-19)
 
 
