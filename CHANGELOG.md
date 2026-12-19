@@ -1,5 +1,18 @@
 # Changelog
 
+## [7.36.0](https://github.com/mctlhq/mctl-web/compare/7.35.2...7.36.0) (2026-12-19)
+
+
+### Features
+
+* **web:** take the header and fonts from ui.mctl.ai ([abc430e](https://github.com/mctlhq/mctl-web/commit/abc430e0f4ddede7237126a18e38cfdabcaf1c3d))
+* **web:** take the header and fonts from ui.mctl.ai ([953538c](https://github.com/mctlhq/mctl-web/commit/953538ce7f030a73ae156baedffb9db2be54610c))
+
+
+### Bug Fixes
+
+* **web:** size the short landscape intro from the shared header ([45631f9](https://github.com/mctlhq/mctl-web/commit/45631f97f6a702bcf587e778f0ce70c0c5d75427))
+
 ## [7.35.2](https://github.com/mctlhq/mctl-web/compare/7.35.1...7.35.2) (2026-12-18)
 
 
