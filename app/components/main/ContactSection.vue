@@ -96,7 +96,7 @@ function removeTopic() {
   justify-content: center;
 }
 #contact h1 {
-  font-family: var(--story-font);
+  font-family: var(--mx-display);
   font-weight: 450;
   letter-spacing: -0.045em;
 }

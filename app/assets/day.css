@@ -1,34 +1,46 @@
-@font-face {
-  font-family: 'Space Grotesk';
-  font-weight: 300 700;
-  font-display: swap;
-  src: url('/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');
-}
+/* Header, palette, column width and fonts come from ui.mctl.ai
+   (ecosystem.css, the --mx-* variables and .mx-head). Only what this site adds
+   is here. */
 :root {
-  --day-bar-height: 94px;
   --night: #0b0c0e;
   --ivory: #f8f6f0;
   --ember: var(--ivory);
   --ash: #adafb4;
   --rule: #ffffff2b;
-  --day-body: 'Onest', system-ui, sans-serif;
-  --story-font: 'Space Grotesk', 'Onest', sans-serif;
   scroll-padding-top: 0;
 }
 body .app {
-  font-family: var(--day-body);
+  font-family: var(--mx-type);
 }
 .day-wrap {
-  width: min(87%, 1540px);
+  width: var(--mx-width);
   margin-inline: auto;
 }
-.day-head,
-.day-footer,
-.day-home {
+/* The home page is a night scene, so its header and footer carry the dark
+   palette (data-theme on them) whatever the visitor's theme. */
+.day-footer {
+  background: var(--mx-paper);
+  color: var(--mx-ink);
+  --rule: var(--mx-line);
+}
+.day-home,
+.app:has(.day-home) .day-footer {
   background: var(--night);
   color: var(--ivory);
 }
-.day-head .day-wrap,
+.app:has(.day-home) .day-footer {
+  --rule: #ffffff2b;
+}
+.app:has(.day-home) .mx-head {
+  position: absolute;
+  inset: 0 0 auto;
+  border: 0;
+  color: var(--ivory);
+  background: linear-gradient(#060810a8, transparent);
+}
+html:root:has(.day-home) {
+  scroll-padding-top: 0;
+}
 .day-footer .day-wrap,
 .day-footer nav,
 .connect-link,
@@ -39,47 +51,35 @@ body .app {
   display: flex;
   align-items: center;
 }
-.day-head {
-  position: relative;
-  z-index: 6;
-}
-.app:has(.day-home) .day-head {
-  position: absolute;
-  inset: 0 0 auto;
-  background: transparent;
-}
-.day-head .day-wrap,
 .day-footer .day-wrap {
-  height: var(--day-bar-height);
+  min-height: var(--mx-height);
   justify-content: space-between;
 }
 .day-logo {
-  font:
-    760 1.58rem/1 Syne,
-    sans-serif;
-  letter-spacing: 0.02em;
+  font: 720 1.5rem/1 var(--mx-brand);
+  letter-spacing: 0.015em;
 }
-.day-logo span,
 #apps-heading span {
   color: var(--ember);
+}
+.day-footer .footer-apps {
+  margin-inline: clamp(1.5rem, 4vw, 4rem) auto;
 }
 .day-footer nav {
   gap: clamp(22px, 3vw, 58px);
   font-size: 0.97rem;
-  color: #dddfdf;
+  color: var(--mx-muted);
 }
-.day-head a:hover,
 .day-footer a:hover {
-  color: var(--ember);
+  color: var(--mx-accent);
 }
 .day-footer nav a:hover {
   text-decoration: underline;
   text-underline-offset: 0.3em;
 }
-.day-head :focus-visible,
 .day-footer :focus-visible,
 .day-home :focus-visible {
-  outline-color: var(--ivory);
+  outline-color: currentcolor;
 }
 .connect-link,
 .try-link {
@@ -93,20 +93,27 @@ body .app {
   width: fit-content;
   justify-content: center;
 }
-.connect-link {
-  border: 1px solid #ffffff65;
+.mx-head .connect-link {
+  border: 1px solid var(--edge);
+  border-radius: 40px;
+  padding: 0 23px;
+  min-height: 49px;
+}
+.mx-head .connect-link:hover {
+  border-color: var(--mx-ink);
+  color: inherit;
+}
+.app:has(.day-home) .mx-head .connect-link {
+  border-color: #ffffff65;
   background: #11121668;
 }
-.connect-link:hover {
+.app:has(.day-home) .mx-head .connect-link:hover {
   border-color: var(--ivory);
   background: #ffffff12;
 }
 .connect-link .day-arrow,
 .try-link .day-arrow {
   font-size: 1.22rem;
-}
-.app:has(.day-home) .day-head {
-  background: linear-gradient(#060810a8, transparent);
 }
 .day-stage {
   position: relative;
@@ -148,7 +155,7 @@ body .app {
 }
 .moment h1,
 .day-home h2 {
-  font: 300 clamp(2rem, min(5.42vw, 10.8vh), 6.25rem) / 1.01 var(--story-font);
+  font: 300 clamp(2rem, min(5.42vw, 10.8vh), 5.2rem) / 1.01 var(--mx-display);
   letter-spacing: -0.067em;
   color: var(--ivory);
   text-wrap: initial;
@@ -337,7 +344,7 @@ body .app {
   }
   .timeline-status {
     color: var(--app-color);
-    font-family: var(--day-body);
+    font-family: var(--mx-type);
     font-weight: 500;
     text-transform: none;
     letter-spacing: -0.02em;
@@ -417,7 +424,7 @@ body .app {
 }
 .apps-index {
   /* Keep the room timeline above the viewport when jumping to the shorter catalog. */
-  min-height: calc(100dvh - var(--day-bar-height));
+  min-height: calc(100dvh - var(--mx-height));
   --apps-padding: clamp(52px, 6vw, 100px);
   padding-block: var(--apps-padding);
   background: #151619;
@@ -431,7 +438,7 @@ body .app {
   scroll-margin-top: var(--apps-padding);
 }
 .apps-intro h2 {
-  font-size: clamp(2.45rem, 5.3vw, 6.2rem);
+  font-size: clamp(2.45rem, 5.3vw, 5rem);
   margin: 0;
 }
 .apps-intro p {
@@ -469,6 +476,7 @@ body .app {
   border-top: 1px solid var(--rule);
 }
 .contact-footer {
+  border: 0;
   flex: none;
   height: clamp(12px, 20dvh - 120px, 94px);
 }
@@ -476,7 +484,7 @@ body .app {
   display: flex;
   align-items: center;
   gap: 0.45em;
-  font: 500 clamp(1.13rem, 1.85vw, 2rem) / 1.2 var(--story-font);
+  font: 500 clamp(1.13rem, 1.85vw, 2rem) / 1.2 var(--mx-display);
   letter-spacing: -0.04em;
   white-space: nowrap;
 }
@@ -489,12 +497,6 @@ body .app {
   display: none;
 }
 @media (max-width: 960px) {
-  .day-wrap {
-    width: 90%;
-  }
-  .day-head .day-wrap {
-    height: 75px;
-  }
   .day-footer nav {
     gap: 18px;
     font-size: 0.9rem;
@@ -556,24 +558,21 @@ body .app {
   }
 }
 @media (max-width: 730px) {
-  .day-logo {
-    font-size: 1.23rem;
-  }
   .connect-link {
     margin-left: auto;
     gap: 6px;
     padding: 0 14px;
     font-size: 0.84rem;
   }
-  .app:has(.day-home) .day-head {
+  .app:has(.day-home) .mx-head {
     background: linear-gradient(#03040aee, #03040a85 65%, transparent);
     padding-bottom: 1rem;
     pointer-events: none;
   }
-  .day-head a {
+  .mx-head a {
     pointer-events: auto;
   }
-  .day-head .connect-link {
+  .mx-head .connect-link {
     min-height: 40px;
   }
   .apps-intro {
@@ -620,7 +619,7 @@ body .app {
   }
 }
 .app-line strong {
-  font-family: var(--story-font);
+  font-family: var(--mx-display);
 }
 @media (max-width: 500px) and (max-height: 760px) {
   .moment h1 {
@@ -676,7 +675,7 @@ body .app {
   padding-block: 2rem;
 }
 .introduction h1 {
-  font: 300 clamp(3.45rem, min(6.45vw, 11vh), 7.4rem) / 0.99 var(--story-font);
+  font: 300 clamp(3.45rem, min(6.45vw, 11vh), 5.2rem) / 0.99 var(--mx-display);
   letter-spacing: -0.073em;
   color: var(--ivory);
   margin-bottom: clamp(20px, 3.4vh, 36px);
@@ -698,7 +697,7 @@ body .app {
   margin: 0;
   letter-spacing: -0.015em;
   color: #d2d5df;
-  font: 450 0.89rem/1.2 var(--day-body);
+  font: 450 0.89rem/1.2 var(--mx-type);
   text-transform: none;
 }
 .view-room {
@@ -773,12 +772,11 @@ body .app {
   }
 }
 
-.room-link { display: none }
+.mx-head .room-link { display: none }
 
 /* One panel at a time in a phone webview. Native anchors keep Back and deep links working. */
 @media (max-width: 730px), (max-aspect-ratio: 9/10) {
   .app { min-height: 100dvh }
-  .app .day-head .day-wrap { height: clamp(52px, 8dvh, 68px) }
   .contact-footer { max-height: 52px }
   .app .day-footer .day-wrap {
     height: auto;
@@ -786,16 +784,18 @@ body .app {
     gap: 8px;
   }
   .day-footer a { display: inline-flex; align-items: center; min-height: 44px }
+  /* The panel is one screen tall; each app's own setup links to it. */
+  .app .day-footer .footer-apps { display: none }
   .app:has(.day-home):not(:has(.apps-index:target, .apps-index :target)) :is(.apps-index, .day-footer),
-  .app:has(.apps-index:target, .apps-index :target) :is(.day-stage, .apps-link) {
+  .app:has(.apps-index:target, .apps-index :target) :is(.day-stage, .mx-head .apps-link) {
     display: none;
   }
-  .app:has(.apps-index:target, .apps-index :target) .day-head {
+  .app:has(.apps-index:target, .apps-index :target) .mx-head {
     position: relative;
     background: var(--night);
     padding: 0;
   }
-  .app:has(.apps-index:target, .apps-index :target) .room-link { display: flex }
+  .app:has(.apps-index:target, .apps-index :target) .mx-head .room-link { display: flex }
   .app:has(.apps-index:target, .apps-index :target) main { background: #151619 }
   .apps-index { min-height: 0; --apps-padding: clamp(10px, 2.5dvh, 28px) }
   .apps-intro { gap: 8px; margin-bottom: 1rem }
@@ -833,7 +833,7 @@ body .app {
     grid-template-columns: 5% minmax(0, 1fr) 5%;
     grid-template-rows: auto auto auto minmax(120px, 1fr) auto auto;
     min-height: 100dvh;
-    padding-top: calc(clamp(52px, 8dvh, 68px) + clamp(4px, 1.5dvh, 16px));
+    padding-top: calc(var(--mx-height) + clamp(4px, 1.5dvh, 16px));
   }
   .day-layout, .day-layout .intro-copy { display: contents }
   .day-stage::before {
@@ -911,7 +911,7 @@ body .app {
   .day-track .tap-help {
     display: inline;
     margin-right: 0;
-    font: 450 clamp(.75rem, 3.25vw, .89rem) / 1.2 var(--day-body);
+    font: 450 clamp(.75rem, 3.25vw, .89rem) / 1.2 var(--mx-type);
     text-transform: none;
     letter-spacing: -.02em;
     color: #d2d5df;
@@ -934,9 +934,7 @@ body .app {
 
 /* Keep the timeline reachable on short landscape screens. */
 @media (min-width: 601px) and (min-aspect-ratio: 10/9) and (max-height: 660px) {
-  :root { --day-bar-height: 54px }
-  .app .day-head .day-wrap, .app .day-footer .day-wrap { height: var(--day-bar-height) }
-  .day-head .connect-link, .day-layout .try-link { min-height: 40px }
+  .mx-head .connect-link, .day-layout .try-link { min-height: 40px }
   .day-layout { min-height: 100dvh; padding-top: 54px }
   .day-layout .introduction, .day-layout .moment { padding-block: 4px; width: 44vw }
   .introduction h1, .moment h1 { font-size: min(5vw, 8.5dvh); margin: 6px 0 }
