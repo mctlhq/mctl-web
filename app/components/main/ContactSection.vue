@@ -95,6 +95,9 @@ function removeTopic() {
   flex-direction: column;
   justify-content: center;
 }
+#contact {
+  --control-bg: var(--mx-card);
+}
 #contact h1 {
   font-family: var(--mx-display);
   font-weight: 450;
