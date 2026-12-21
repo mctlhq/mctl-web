@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.38.0](https://github.com/mctlhq/mctl-web/compare/7.37.0...7.38.0) (2026-12-21)
+
+
+### Features
+
+* **web:** use the shared document template on the privacy page ([eafb000](https://github.com/mctlhq/mctl-web/commit/eafb000bb90368d4453d4f1bf1b1cb09660dce4f))
+* **web:** use the shared document template on the privacy page ([f60c4af](https://github.com/mctlhq/mctl-web/commit/f60c4af8b1febcf0b96527782bfd779aecf5b9bc))
+
 ## [7.37.0](https://github.com/mctlhq/mctl-web/compare/7.36.0...7.37.0) (2026-12-19)
 
 
