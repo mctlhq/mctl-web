@@ -9,7 +9,7 @@ if (previewHost && !/^mctl-web-[a-z0-9-]+\.mctl\.ai$/.test(previewHost)) {
 }
 // Pinned like the other sheets below. MCTL_UI_BASE shows a design-system
 // release that is not published yet.
-const publicSite = process.env.MCTL_UI_BASE || 'https://ui.mctl.ai/0.26.0'
+const publicSite = process.env.MCTL_UI_BASE || 'https://ui.mctl.ai/0.27.0'
 const card = `https://${previewHost || 'mctl.ai'}/img/mctl-room-v2.jpg`
 const cardAlt = 'MCTL — Your world, connected. MCP apps for your AI assistant.'
 const description = 'Connect your AI assistant to Telegram, Alice, Job Feed and Academy through MCP. Catch up on chats, control the lights, find jobs and study.'
