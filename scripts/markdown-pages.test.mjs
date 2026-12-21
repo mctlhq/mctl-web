@@ -40,7 +40,7 @@ test('converts headings, lists, links and emphasis; drops hidden and interactive
     '# Your world, connected.',
     'Read [the policy](https://mctl.ai/privacy/) or browse.',
     '-   **Add it** Paste the address.\n-   Copy `https://tg.mctl.ai/mcp`',
-    '### Telegram: Summarize chats.',
+    '### **Telegram** Summarize chats.',
     '**Audit logs**',
     'Deleted after 90 days.',
   ].join('\n\n') + '\n')
@@ -85,4 +85,18 @@ test('nested lists keep their nesting, also when wrapped in a div', () => {
 test('hidden fields never reach the copy', () => {
   assert.equal(htmlToMarkdown('<main><p>Address <input hidden readonly value="/internal"> ' +
     '<input type="hidden" readonly value="/secret"></p></main>'), 'Address\n')
+})
+
+test('code samples keep consecutive blank lines', () => {
+  assert.ok(htmlToMarkdown('<main><pre><code>a\n\n\n\nb</code></pre></main>').includes('a\n\n\n\nb'))
+})
+
+test('a hidden main publishes nothing', () => {
+  assert.equal(htmlToMarkdown('<main hidden><p>Internal content</p></main>'), '\n')
+  assert.equal(htmlToMarkdown('<main aria-hidden="true"><p>Internal content</p></main>'), '\n')
+})
+
+test('a summary keeps its links', () => {
+  assert.equal(htmlToMarkdown('<main><details><summary><a href="/privacy/">Privacy</a></summary></details></main>'),
+    '### [Privacy](https://mctl.ai/privacy/)\n')
 })

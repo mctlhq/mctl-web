@@ -112,14 +112,16 @@ function service() {
     emDelimiter: '*', hr: '---' })
   // turndown leaves `<` alone; escape it so text such as "<hostname>" never
   // reads as an HTML tag.
+  // turndown's own escape already handles backslashes.
   const escape = td.escape.bind(td)
-  td.escape = text => escape(text).replace(/</g, '\\<')
-  // An app row's summary: its name and what it does, as a heading.
+  td.escape = text => escape(text).split('<').join('\\<')
+  // An app row's summary (its name and what it does) as a heading, keeping
+  // whatever Markdown its content converted to, links included.
   td.addRule('summary', {
     filter: 'summary',
-    replacement: (content, node) => {
-      const parts = [...node.childNodes].map(c => c.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean)
-      return parts.length ? '\n\n### ' + td.escape(parts.join(': ')) + '\n\n' : ''
+    replacement: content => {
+      const text = content.replace(/\s+/g, ' ').trim()
+      return text ? '\n\n### ' + text + '\n\n' : ''
     },
   })
   td.addRule('term', {
@@ -138,8 +140,11 @@ function service() {
 export function htmlToMarkdown(html, pageUrl = ORIGIN + '/') {
   const document = parse(html)
   const main = find(document, 'main') || find(document, 'body')
+  // The container itself may be hidden, not only what it holds.
+  if (!main || hidden(main)) return '\n'
   clean(main, pageUrl)
-  const markdown = service().turndown(serialize(main)).replace(/\n{3,}/g, '\n\n').trim()
+  // turndown already separates blocks; code samples keep their blank lines.
+  const markdown = service().turndown(serialize(main)).trim()
   return markdown + '\n'
 }
 
