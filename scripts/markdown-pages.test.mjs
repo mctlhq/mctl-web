@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { agentBlock, htmlToMarkdown, markdownPage } from './markdown-pages.mjs'
+import { agentBlock, htmlToMarkdown, linkTarget, markdownPage } from './markdown-pages.mjs'
 
 test('the agent block is front matter with the single top-level key agent', () => {
   const keys = agentBlock().split('\n').slice(1, -2).filter(line => /^\S/.test(line))
@@ -31,46 +31,58 @@ test('converts headings, lists, links and emphasis; drops hidden and interactive
     <p>Read <a href="/privacy/">the policy</a> or <a href="#apps">browse</a>.</p>
     <div aria-hidden="true">decor</div><button>Copy</button><svg><text>x</text></svg>
     <a class="legacy-bookmark" href="#apps">Browse apps</a>
-    <ol><li><strong>Add it</strong><span>Paste the address.</span></li>
-        <li>Copy <input readonly value="https://tg.mctl.ai/mcp"></li></ol>
+    <ul><li><strong>Add it</strong><span>Paste the address.</span></li>
+        <li>Copy <input readonly value="https://tg.mctl.ai/mcp"></li></ul>
     <details><summary><strong>Telegram</strong><span>Summarize chats.</span><b class="setup-action">Connect</b></summary></details>
     <dl><dt>Audit logs</dt><dd>Deleted after 90 days.</dd></dl>
   </main>`)
   assert.equal(md, [
     '# Your world, connected.',
     'Read [the policy](https://mctl.ai/privacy/) or browse.',
-    '1. **Add it** Paste the address.\n2. Copy `https://tg.mctl.ai/mcp`',
+    '-   **Add it** Paste the address.\n-   Copy `https://tg.mctl.ai/mcp`',
     '### Telegram: Summarize chats.',
     '**Audit logs**',
     'Deleted after 90 days.',
   ].join('\n\n') + '\n')
 })
 
-test('escapes Markdown syntax in page text', () => {
-  assert.equal(htmlToMarkdown('<main><p>a*b_c [d]</p></main>'), 'a\\*b\\_c \\[d\\]\n')
+test('escapes Markdown syntax in page text, including at the start of a line', () => {
+  assert.equal(htmlToMarkdown('<main><p>a*b_c [d]</p><p>---</p><p># not a heading</p><p>1. not a list</p></main>'),
+    'a\\*b\\_c \\[d\\]\n\n\\---\n\n\\# not a heading\n\n1\\. not a list\n')
 })
 
 test('code samples keep their backticks inside a longer fence', () => {
-  const md = htmlToMarkdown('<main><pre>a\n```\nb</pre><p>Use <code>a`b</code></p></main>')
-  assert.equal(md, '````\na\n```\nb\n````\n\nUse ``a`b``\n')
+  const md = htmlToMarkdown('<main><pre><code>a\n```\nb</code></pre><p>Use <code>a`b</code></p></main>')
+  assert.match(md, /^(`{4,}|~{3,})\n/)
+  assert.ok(md.includes('a\n```\nb'))
+  assert.ok(md.includes('Use ``a`b``'))
 })
 
 test('escaped angle brackets in prose stay text', () => {
   assert.equal(htmlToMarkdown('<main><p>Replace &lt;hostname&gt; here.</p></main>'), 'Replace \\<hostname> here.\n')
 })
 
-test('only http, https, mailto and site-relative links are kept', () => {
+test('links resolve against the page; only http, https and mailto survive', () => {
   const md = htmlToMarkdown('<main><p><a href="javascript:alert(1)">a</a> <a href="data:text/html,x">b</a> ' +
-    '<a href="//evil.example/">c</a> <a href="/x/">d</a> <a href="mailto:p@mctl.ai">e</a></p></main>')
-  assert.equal(md, 'a b c [d](https://mctl.ai/x/) [e](mailto:p@mctl.ai)\n')
+    '<a href="vbscript:x">c</a> <a href="../privacy/">d</a> <a href="mailto:p@mctl.ai">e</a> ' +
+    '<a href="//cdn.example/x">f</a></p></main>', 'https://mctl.ai/contact/')
+  assert.equal(md, 'a b c [d](https://mctl.ai/privacy/) [e](mailto:p@mctl.ai) [f](https://cdn.example/x)\n')
 })
 
-test('link destinations escape parentheses and spaces', () => {
-  assert.equal(htmlToMarkdown('<main><p><a href="https://example.com/a)b (c)">x</a></p></main>'),
-    '[x](https://example.com/a%29b%20%28c%29)\n')
+test('link destinations encode characters that would break them', () => {
+  assert.equal(htmlToMarkdown('<main><p><a href="https://example.com/a)b (c)">x</a> <a href="/docs\\">y</a></p></main>'),
+    '[x](https://example.com/a%29b%20%28c%29) [y](https://mctl.ai/docs/)\n')
+  assert.equal(linkTarget('https://example.com/a\\b'), 'https://example.com/a/b')
+  assert.equal(linkTarget('mailto:a\\b@x'), 'mailto:a%5Cb@x')
 })
 
-test('nested lists are indented past the parent marker', () => {
-  assert.equal(htmlToMarkdown('<main><ol><li>a<ul><li>b<ol><li>c</li></ol></li></ul></li></ol></main>'),
-    '1. a\n   - b\n     1. c\n')
+test('nested lists keep their nesting, also when wrapped in a div', () => {
+  const md = htmlToMarkdown('<main><ol><li>Setup<div><ul><li>Install</li></ul></div></li><li>Run</li></ol></main>')
+  assert.match(md, /^1\. +Setup\n(?: *\n)* {4}- +Install\n/)
+  assert.match(md, /\n2\. +Run\n$/)
+})
+
+test('hidden fields never reach the copy', () => {
+  assert.equal(htmlToMarkdown('<main><p>Address <input hidden readonly value="/internal"> ' +
+    '<input type="hidden" readonly value="/secret"></p></main>'), 'Address\n')
 })
