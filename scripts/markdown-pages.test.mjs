@@ -5,8 +5,10 @@ import { agentBlock, htmlToMarkdown, markdownPage } from './markdown-pages.mjs'
 test('the agent block is front matter with the single top-level key agent', () => {
   const keys = agentBlock().split('\n').slice(1, -2).filter(line => /^\S/.test(line))
   assert.deepEqual(keys, ['agent:'])
-  // The shape readers strip before hashing (mctlhq/mctl-academy#975).
-  assert.match(agentBlock() + '\n# Page', /^---\nagent:\n(?:[ \t]+[^\n]*\n)+---\n\n*/)
+  // The shape readers strip before hashing (mctlhq/mctl-academy#975):
+  // every line inside starts with indentation. Written without nested
+  // quantifiers that overlap, so the check cannot backtrack exponentially.
+  assert.match(agentBlock() + '\n# Page', /^---\nagent:\n(?:[ \t][^\n]*\n)+---\n/)
 })
 
 test('the agent block holds no dates, versions or counts that would change every page', () => {
@@ -46,4 +48,19 @@ test('converts headings, lists, links and emphasis; drops hidden and interactive
 
 test('escapes Markdown syntax in page text', () => {
   assert.equal(htmlToMarkdown('<main><p>a*b_c [d]</p></main>'), 'a\\*b\\_c \\[d\\]\n')
+})
+
+test('code samples keep their backticks inside a longer fence', () => {
+  const md = htmlToMarkdown('<main><pre>a\n```\nb</pre><p>Use <code>a`b</code></p></main>')
+  assert.equal(md, '````\na\n```\nb\n````\n\nUse ``a`b``\n')
+})
+
+test('escaped angle brackets in prose stay text', () => {
+  assert.equal(htmlToMarkdown('<main><p>Replace &lt;hostname&gt; here.</p></main>'), 'Replace \\<hostname> here.\n')
+})
+
+test('only http, https, mailto and site-relative links are kept', () => {
+  const md = htmlToMarkdown('<main><p><a href="javascript:alert(1)">a</a> <a href="data:text/html,x">b</a> ' +
+    '<a href="//evil.example/">c</a> <a href="/x/">d</a> <a href="mailto:p@mctl.ai">e</a></p></main>')
+  assert.equal(md, 'a b c [d](https://mctl.ai/x/) [e](mailto:p@mctl.ai)\n')
 })

@@ -62,13 +62,21 @@ function find(node, tag) {
   return null
 }
 
+// Only web, mail and site-relative links survive; any other scheme
+// (javascript:, data:, vbscript: ...) is dropped with its link, keeping the text.
 function absolute(href) {
-  if (!href || href.startsWith('#') || href.startsWith('javascript:')) return null
-  if (href.startsWith('/')) return ORIGIN + href
-  return href
+  if (!href) return null
+  if (href.startsWith('/') && !href.startsWith('//')) return ORIGIN + href
+  return /^(https?:|mailto:)/i.test(href) ? href : null
 }
 
-const escapeText = text => text.replace(/([\\`*_[\]])/g, '\\$1')
+// `<` is escaped too, so text such as "&lt;hostname&gt;" stays text and
+// never reads as an HTML tag.
+const escapeText = text => text.replace(/([\\`*_[\]<])/g, '\\$1')
+
+// A code span or fence uses one backtick more than the longest run inside it,
+// so the sample cannot close it early.
+const ticks = (body, min) => '`'.repeat(Math.max(min, ...[...body.matchAll(/`+/g)].map(m => m[0].length + 1)))
 
 // Inline text of a node, with links, emphasis and code.
 function inline(node) {
@@ -78,7 +86,12 @@ function inline(node) {
   const inner = () => joinInline(node.childNodes || [])
   switch (node.tagName) {
     case 'br': return '\n'
-    case 'code': case 'kbd': return '`' + collapse(text(node)) + '`'
+    case 'code': case 'kbd': {
+      const body = collapse(text(node))
+      const fence = ticks(body, 1)
+      const pad = body.startsWith('`') || body.endsWith('`') ? ' ' : ''
+      return fence + pad + body + pad + fence
+    }
     case 'strong': case 'b': { const t = collapse(inner()); return t ? `**${t}**` : '' }
     case 'em': case 'i': { const t = collapse(inner()); return t ? `*${t}*` : '' }
     case 'q': return '“' + inner() + '”'
@@ -126,7 +139,11 @@ function blocks(node, listDepth = 0) {
     const t = collapse(inline(node))
     return t ? ['#'.repeat(Number(heading[1])) + ' ' + t] : []
   }
-  if (tag === 'pre') return ['```\n' + text(node).replace(/\n+$/, '') + '\n```']
+  if (tag === 'pre') {
+    const body = text(node).replace(/\n+$/, '')
+    const fence = ticks(body, 3)
+    return [fence + '\n' + body + '\n' + fence]
+  }
   if (tag === 'ul' || tag === 'ol') {
     const items = (node.childNodes || []).filter(c => c.tagName === 'li' && !hidden(c))
     const lines = items.map((li, i) => {

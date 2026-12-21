@@ -200,8 +200,9 @@ for (const path of PAGES) {
   const markdown = read(path + 'index.md')
   assert.ok(markdown.startsWith(agentBlock() + '\n# '), path + 'index.md needs the agent block, then the page title')
   // Code samples may show tags; prose must not.
-  const prose = markdown.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '')
-  assert.doesNotMatch(prose, /<[a-z][^>]*>/i, path + 'index.md carries raw HTML')
+  const prose = markdown.replace(/^(`{3,})\n[\s\S]*?\n\1$/gm, '').replace(/(`+)[^\n]*?\1/g, '')
+  // An escaped \< is text, not a tag.
+  assert.doesNotMatch(prose, /(^|[^\\])<[a-z][^>]*>/im, path + 'index.md carries raw HTML')
   assert.ok(read('llms.txt').includes('https://mctl.ai/' + path + 'index.md'), 'llms.txt lists ' + path + 'index.md')
 }
 for (const { endpoint, testPrompt } of connections.filter(item => item.endpoint !== 'https://academy.mctl.ai/mcp/me')) {
