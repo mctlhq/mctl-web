@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync, statSync } from 'node:fs'
 import { parse } from 'parse5'
+import { PAGES, agentBlock } from './markdown-pages.mjs'
 
 const read = path => readFileSync('.output/public/' + path, 'utf8')
 const host = process.env.MCTL_PREVIEW_HOST || 'mctl.ai'
@@ -192,3 +193,17 @@ for (const key of ['platform', 'approach']) {
   assert.ok(JSON.parse(read('agents/' + key + '.json')).name)
   assert.ok(read('llms.txt').includes(resources[key]))
 }
+
+// Markdown copies for agents: one per page, each opening with the fixed agent
+// block, and the home copy lists every MCP address from agents.json.
+for (const path of PAGES) {
+  const markdown = read(path + 'index.md')
+  assert.ok(markdown.startsWith(agentBlock(path) + '\n# '), path + 'index.md needs the agent block, then the page title')
+  assert.doesNotMatch(markdown, /<[a-z][^>]*>/i, path + 'index.md carries raw HTML')
+  assert.ok(read('llms.txt').includes('https://mctl.ai/' + path + 'index.md'), 'llms.txt lists ' + path + 'index.md')
+}
+for (const { endpoint, testPrompt } of connections.filter(item => item.endpoint !== 'https://academy.mctl.ai/mcp/me')) {
+  assert.ok(read('index.md').includes('`' + endpoint + '`'), 'index.md lists ' + endpoint)
+  assert.ok(read('index.md').includes(testPrompt), 'index.md shows ' + testPrompt)
+}
+console.log('Verified Markdown copies of ' + PAGES.length + ' pages')

@@ -20,3 +20,11 @@
 
 - [Platform](https://mctl.ai/agents/platform.json) — workspace access and MCP endpoint.
 - [Release walkthrough](https://mctl.ai/agents/approach.json) — illustrative example with human approval.
+
+## Markdown copies
+
+- [Home](https://mctl.ai/index.md)
+- [Contact](https://mctl.ai/contact/index.md)
+- [Privacy](https://mctl.ai/privacy/index.md)
+
+Every page also answers `Accept: text/markdown` with its Markdown copy. Each copy starts with the same short front-matter block (`url`, `agent`); strip it before comparing page versions.

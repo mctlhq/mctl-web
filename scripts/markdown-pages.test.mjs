@@ -1,0 +1,47 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { agentBlock, htmlToMarkdown, markdownPage, PAGES } from './markdown-pages.mjs'
+
+test('the agent block is identical on every page apart from its own URL', () => {
+  const strip = path => agentBlock(path).replace('https://mctl.ai/' + path, 'URL')
+  for (const path of PAGES) assert.equal(strip(path), strip(''))
+})
+
+test('the agent block holds no dates, versions or counts that would change every page', () => {
+  for (const path of PAGES) {
+    const block = agentBlock(path)
+    assert.doesNotMatch(block.replace(/https:\/\/\S+/g, ''), /\d/)
+    assert.ok(block.startsWith('---\n') && block.endsWith('---\n'))
+    assert.ok(block.length < 400, 'keep the block short')
+  }
+})
+
+test('the page text follows the block unchanged', () => {
+  const html = '<html><body><main><h1>Title</h1><p>Text</p></main></body></html>'
+  assert.equal(markdownPage('', html), agentBlock('') + '\n' + htmlToMarkdown(html))
+})
+
+test('converts headings, lists, links and emphasis; drops hidden and interactive parts', () => {
+  const md = htmlToMarkdown(`<main>
+    <h1>Your world,<br>connected.</h1>
+    <p>Read <a href="/privacy/">the policy</a> or <a href="#apps">browse</a>.</p>
+    <div aria-hidden="true">decor</div><button>Copy</button><svg><text>x</text></svg>
+    <a class="legacy-bookmark" href="#apps">Browse apps</a>
+    <ol><li><strong>Add it</strong><span>Paste the address.</span></li>
+        <li>Copy <input readonly value="https://tg.mctl.ai/mcp"></li></ol>
+    <details><summary><strong>Telegram</strong><span>Summarize chats.</span><b class="setup-action">Connect</b></summary></details>
+    <dl><dt>Audit logs</dt><dd>Deleted after 90 days.</dd></dl>
+  </main>`)
+  assert.equal(md, [
+    '# Your world, connected.',
+    'Read [the policy](https://mctl.ai/privacy/) or browse.',
+    '1. **Add it** Paste the address.\n2. Copy `https://tg.mctl.ai/mcp`',
+    '### Telegram: Summarize chats.',
+    '**Audit logs**',
+    'Deleted after 90 days.',
+  ].join('\n\n') + '\n')
+})
+
+test('escapes Markdown syntax in page text', () => {
+  assert.equal(htmlToMarkdown('<main><p>a*b_c [d]</p></main>'), 'a\\*b\\_c \\[d\\]\n')
+})
