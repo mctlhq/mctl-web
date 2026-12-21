@@ -198,7 +198,7 @@ for (const key of ['platform', 'approach']) {
 // block, and the home copy lists every MCP address from agents.json.
 for (const path of PAGES) {
   const markdown = read(path + 'index.md')
-  assert.ok(markdown.startsWith(agentBlock(path) + '\n# '), path + 'index.md needs the agent block, then the page title')
+  assert.ok(markdown.startsWith(agentBlock() + '\n# '), path + 'index.md needs the agent block, then the page title')
   assert.doesNotMatch(markdown, /<[a-z][^>]*>/i, path + 'index.md carries raw HTML')
   assert.ok(read('llms.txt').includes('https://mctl.ai/' + path + 'index.md'), 'llms.txt lists ' + path + 'index.md')
 }

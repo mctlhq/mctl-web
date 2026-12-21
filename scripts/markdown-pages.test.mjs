@@ -1,15 +1,17 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { agentBlock, htmlToMarkdown, markdownPage, PAGES } from './markdown-pages.mjs'
+import { agentBlock, htmlToMarkdown, markdownPage } from './markdown-pages.mjs'
 
-test('the agent block is identical on every page apart from its own URL', () => {
-  const strip = path => agentBlock(path).replace('https://mctl.ai/' + path, 'URL')
-  for (const path of PAGES) assert.equal(strip(path), strip(''))
+test('the agent block is front matter with the single top-level key agent', () => {
+  const keys = agentBlock().split('\n').slice(1, -2).filter(line => /^\S/.test(line))
+  assert.deepEqual(keys, ['agent:'])
+  // The shape readers strip before hashing (mctlhq/mctl-academy#975).
+  assert.match(agentBlock() + '\n# Page', /^---\nagent:\n(?:[ \t]+[^\n]*\n)+---\n\n*/)
 })
 
 test('the agent block holds no dates, versions or counts that would change every page', () => {
-  for (const path of PAGES) {
-    const block = agentBlock(path)
+  {
+    const block = agentBlock()
     assert.doesNotMatch(block.replace(/https:\/\/\S+/g, ''), /\d/)
     assert.ok(block.startsWith('---\n') && block.endsWith('---\n'))
     assert.ok(block.length < 400, 'keep the block short')
@@ -18,7 +20,7 @@ test('the agent block holds no dates, versions or counts that would change every
 
 test('the page text follows the block unchanged', () => {
   const html = '<html><body><main><h1>Title</h1><p>Text</p></main></body></html>'
-  assert.equal(markdownPage('', html), agentBlock('') + '\n' + htmlToMarkdown(html))
+  assert.equal(markdownPage(html), agentBlock() + '\n' + htmlToMarkdown(html))
 })
 
 test('converts headings, lists, links and emphasis; drops hidden and interactive parts', () => {

@@ -8,8 +8,10 @@
 // Keep that block STABLE. Some citation systems hash whole pages, so a block
 // that changes (a date, a version, a count) makes every page look changed
 // although its text did not. The block holds only fixed URLs, is the same on
-// every page apart from that page's own address, and is separated from the
-// page text by the front-matter fence so a reader can strip it before hashing.
+// every page, and is separated from the page text by the front-matter fence.
+// Its only top-level key is `agent`, a mapping, the shape Nebius and Tavily
+// docs use: readers that hash pages already strip front matter of exactly
+// that shape, so another top-level key would keep the block in their hash.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { parse } from 'parse5'
@@ -17,14 +19,13 @@ import { parse } from 'parse5'
 export const ORIGIN = 'https://mctl.ai'
 export const PAGES = ['', 'contact/', 'privacy/']
 
-export function agentBlock(path) {
+export function agentBlock() {
   return [
     '---',
-    `url: ${ORIGIN}/${path}`,
-    'agent: >-',
-    `  Markdown copy of an MCTL page. Site index: ${ORIGIN}/llms.txt.`,
-    `  MCP apps and their endpoints: ${ORIGIN}/agents.json.`,
-    '  Connect an app as a custom MCP connector in your AI assistant.',
+    'agent:',
+    '  instructions: Markdown copy of an MCTL page. Connect an app as a custom MCP connector in your AI assistant.',
+    `  index: ${ORIGIN}/llms.txt`,
+    `  apps: ${ORIGIN}/agents.json`,
     '---',
     '',
   ].join('\n')
@@ -180,15 +181,15 @@ export function htmlToMarkdown(html) {
   return out.filter((b, i) => b !== out[i - 1]).join('\n\n') + '\n'
 }
 
-export function markdownPage(path, html) {
-  return agentBlock(path) + '\n' + htmlToMarkdown(html)
+export function markdownPage(html) {
+  return agentBlock() + '\n' + htmlToMarkdown(html)
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const root = process.argv[2] || '.output/public'
   for (const path of PAGES) {
     const html = readFileSync(`${root}/${path}index.html`, 'utf8')
-    writeFileSync(`${root}/${path}index.md`, markdownPage(path, html))
+    writeFileSync(`${root}/${path}index.md`, markdownPage(html))
     console.log('Wrote ' + path + 'index.md')
   }
 }
