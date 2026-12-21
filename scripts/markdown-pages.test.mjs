@@ -64,3 +64,13 @@ test('only http, https, mailto and site-relative links are kept', () => {
     '<a href="//evil.example/">c</a> <a href="/x/">d</a> <a href="mailto:p@mctl.ai">e</a></p></main>')
   assert.equal(md, 'a b c [d](https://mctl.ai/x/) [e](mailto:p@mctl.ai)\n')
 })
+
+test('link destinations escape parentheses and spaces', () => {
+  assert.equal(htmlToMarkdown('<main><p><a href="https://example.com/a)b (c)">x</a></p></main>'),
+    '[x](https://example.com/a%29b%20%28c%29)\n')
+})
+
+test('nested lists are indented past the parent marker', () => {
+  assert.equal(htmlToMarkdown('<main><ol><li>a<ul><li>b<ol><li>c</li></ol></li></ul></li></ol></main>'),
+    '1. a\n   - b\n     1. c\n')
+})

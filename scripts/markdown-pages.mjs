@@ -66,8 +66,10 @@ function find(node, tag) {
 // (javascript:, data:, vbscript: ...) is dropped with its link, keeping the text.
 function absolute(href) {
   if (!href) return null
-  if (href.startsWith('/') && !href.startsWith('//')) return ORIGIN + href
-  return /^(https?:|mailto:)/i.test(href) ? href : null
+  const url = href.startsWith('/') && !href.startsWith('//') ? ORIGIN + href
+    : /^(https?:|mailto:)/i.test(href) ? href : null
+  // Characters that would end or break a Markdown link destination.
+  return url && url.replace(/[()<>\s]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'))
 }
 
 // `<` is escaped too, so text such as "&lt;hostname&gt;" stays text and
@@ -130,7 +132,7 @@ function text(node) {
 const collapse = s => s.replace(/[ \t\r\n\f]+/g, ' ').trim()
 
 // Block-level walk. Returns an array of Markdown blocks.
-function blocks(node, listDepth = 0) {
+function blocks(node, indent = '') {
   if (node.nodeName === '#text') return []
   if (!node.tagName || SKIP.has(node.tagName) || hidden(node)) return []
   const tag = node.tagName
@@ -150,8 +152,9 @@ function blocks(node, listDepth = 0) {
       const marker = tag === 'ol' ? `${i + 1}.` : '-'
       const own = collapse(joinInline((li.childNodes || []).filter(c => !['ul', 'ol'].includes(c.tagName))))
       const nested = (li.childNodes || []).filter(c => ['ul', 'ol'].includes(c.tagName))
-        .flatMap(c => blocks(c, listDepth + 1))
-      return ['  '.repeat(listDepth) + marker + ' ' + own, ...nested].join('\n')
+        // A nested list is indented past its parent's marker ("1. " is 3 wide).
+        .flatMap(c => blocks(c, indent + ' '.repeat(marker.length + 1)))
+      return [indent + marker + ' ' + own, ...nested].join('\n')
     }).filter(line => line.trim() !== '-')
     return lines.length ? [lines.join('\n')] : []
   }
@@ -183,7 +186,7 @@ function blocks(node, listDepth = 0) {
   for (const child of children) {
     if (child.tagName && (BLOCK.has(child.tagName) || /^h[1-6]$/.test(child.tagName))) {
       flush()
-      out.push(...blocks(child, listDepth))
+      out.push(...blocks(child, indent))
     } else run.push(child)
   }
   flush()

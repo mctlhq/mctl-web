@@ -90,7 +90,7 @@ test('Markdown negotiation: q=0 refuses it, index.html URLs are rewritten too', 
   const start = NGINX.indexOf('map $http_accept $wants_markdown')
   const map = NGINX.slice(start, NGINX.indexOf('\n}', start))
   // nginx and JavaScript read these regexes the same way.
-  const rules = [...map.matchAll(/"~\*(.+)" ([01]);/g)].map(([, re, v]) => [new RegExp(re, 'i'), v])
+  const rules = [...map.matchAll(/"~\*?((?:\\"|[^"])+)" ([01]);/g)].map(([, re, v]) => [new RegExp(re.replace(/\\"/g, '"'), 'i'), v])
   const wants = accept => (rules.find(([re]) => re.test(accept))?.[1] ?? '0') === '1'
   assert.equal(wants('text/markdown'), true)
   assert.equal(wants('text/markdown, text/html;q=0.9'), true)
@@ -100,6 +100,7 @@ test('Markdown negotiation: q=0 refuses it, index.html URLs are rewritten too', 
   assert.equal(wants('text/html, text/markdown; charset=utf-8; q=0'), false)
   assert.equal(wants('text/html, text/markdown-extra'), false)
   assert.equal(wants('text/markdown; charset=utf-8'), true)
+  assert.equal(wants('text/html; foo="x,text/markdown,y"'), false)
   assert.equal(wants('text/html,application/xhtml+xml,*/*;q=0.8'), false)
   const rewrite = NGINX.match(/rewrite \^\(\.\*\/\)\(index\\\.html\)\?\$ \$1index\.md last;/)
   assert.ok(rewrite, 'rewrite covers / and /index.html')
