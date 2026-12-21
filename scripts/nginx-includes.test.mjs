@@ -85,3 +85,19 @@ test('retired pages redirect people to a readable page, never to JSON', () => {
 test('human routes never redirect to the machine-readable directory', () => {
   assert.doesNotMatch(NGINX, /(?:return 30[1278]|rewrite \S+)\s+\S*\/agents\//)
 })
+
+test('Markdown negotiation: q=0 refuses it, index.html URLs are rewritten too', () => {
+  const start = NGINX.indexOf('map $http_accept $wants_markdown')
+  const map = NGINX.slice(start, NGINX.indexOf('\n}', start))
+  // nginx and JavaScript read these regexes the same way.
+  const rules = [...map.matchAll(/"~\*(.+)" ([01]);/g)].map(([, re, v]) => [new RegExp(re, 'i'), v])
+  const wants = accept => (rules.find(([re]) => re.test(accept))?.[1] ?? '0') === '1'
+  assert.equal(wants('text/markdown'), true)
+  assert.equal(wants('text/markdown, text/html;q=0.9'), true)
+  assert.equal(wants('text/html, text/markdown;q=0'), false)
+  assert.equal(wants('text/markdown;q=0.000, */*'), false)
+  assert.equal(wants('text/markdown;q=0.5'), true)
+  assert.equal(wants('text/html,application/xhtml+xml,*/*;q=0.8'), false)
+  const rewrite = NGINX.match(/rewrite \^\(\.\*\/\)\(index\\\.html\)\?\$ \$1index\.md last;/)
+  assert.ok(rewrite, 'rewrite covers / and /index.html')
+})
