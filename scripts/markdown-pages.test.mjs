@@ -100,3 +100,17 @@ test('a summary keeps its links', () => {
   assert.equal(htmlToMarkdown('<main><details><summary><a href="/privacy/">Privacy</a></summary></details></main>'),
     '### [Privacy](https://mctl.ai/privacy/)\n')
 })
+
+test('content under a hidden ancestor publishes nothing', () => {
+  assert.equal(htmlToMarkdown('<div hidden><main><p>Internal content</p></main></div>'), '\n')
+})
+
+test('hidden input types match in any case', () => {
+  assert.equal(htmlToMarkdown('<main><p>A <input type="HIDDEN" readonly value="secret"></p></main>'), 'A\n')
+})
+
+test('adjacent spans inside code keep their exact spacing', () => {
+  const md = htmlToMarkdown('<main><pre><code><span>a</span><span>b</span></code></pre><p><code><span>x</span><span>y</span></code></p></main>')
+  assert.ok(md.includes('\nab\n'), md)
+  assert.ok(md.includes('`xy`'), md)
+})

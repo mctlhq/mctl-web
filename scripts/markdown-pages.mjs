@@ -51,7 +51,7 @@ const textNode = (value, parentNode) => ({ nodeName: '#text', value, parentNode 
 function hidden(node) {
   const a = attrs(node)
   const classes = (a.class || '').split(/\s+/)
-  return 'hidden' in a || 'inert' in a || a['aria-hidden'] === 'true' || a.type === 'hidden' ||
+  return 'hidden' in a || 'inert' in a || a['aria-hidden'] === 'true' || (a.type || '').trim().toLowerCase() === 'hidden' ||
     SKIP_CLASS.some(name => classes.includes(name))
 }
 
@@ -76,8 +76,9 @@ export function linkTarget(href, pageUrl) {
   return url.href.replace(/[()<>\\\s]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'))
 }
 
-// Cleans the tree in place, before any Markdown is written.
-function clean(node, pageUrl) {
+// Cleans the tree in place, before any Markdown is written. Inside code
+// (`preformatted`) the markup is copied as it is, spacing included.
+function clean(node, pageUrl, preformatted = false) {
   const out = []
   for (const child of node.childNodes || []) {
     if (!child.tagName) { if (child.nodeName === '#text') out.push(child); continue }
@@ -91,7 +92,7 @@ function clean(node, pageUrl) {
       continue
     }
     if (SKIP.has(child.tagName)) continue
-    clean(child, pageUrl)
+    clean(child, pageUrl, preformatted || ['pre', 'code', 'kbd', 'samp'].includes(child.tagName))
     if (child.tagName === 'a') {
       const target = linkTarget(a.href, pageUrl)
       if (!target) { out.push(...child.childNodes.map(c => Object.assign(c, { parentNode: node }))); continue }
@@ -101,7 +102,7 @@ function clean(node, pageUrl) {
   }
   // Two inline elements side by side (a label and its value, two links) read
   // as separate words in the browser through CSS; keep a space between them.
-  node.childNodes = out.flatMap((child, i) => {
+  node.childNodes = preformatted ? out : out.flatMap((child, i) => {
     const next = out[i + 1]
     return INLINE.has(child.tagName) && INLINE.has(next?.tagName) ? [child, textNode(' ', node)] : [child]
   })
@@ -140,8 +141,9 @@ function service() {
 export function htmlToMarkdown(html, pageUrl = ORIGIN + '/') {
   const document = parse(html)
   const main = find(document, 'main') || find(document, 'body')
-  // The container itself may be hidden, not only what it holds.
-  if (!main || hidden(main)) return '\n'
+  // The container, or anything around it, may be hidden, not only what it holds.
+  for (let node = main; node?.tagName; node = node.parentNode) if (hidden(node)) return '\n'
+  if (!main) return '\n'
   clean(main, pageUrl)
   // turndown already separates blocks; code samples keep their blank lines.
   const markdown = service().turndown(serialize(main)).trim()
