@@ -115,9 +115,14 @@ test('adjacent spans inside code keep their exact spacing', () => {
   assert.ok(md.includes('`xy`'), md)
 })
 
-test('inline CSS that hides an element hides it', () => {
-  assert.equal(htmlToMarkdown('<main><p>A</p><div style="display: none">Internal</div>' +
-    '<div style="visibility:hidden !important">B</div></main>'), 'A\n')
+test('inline style may only set custom properties; anything else fails the build', () => {
+  for (const style of ['display: none', 'visibility:hidden !important', 'display:n\\6f ne', 'display:none;display:block',
+    '--state:none;display:var(--state)', '/* x */ color: red', '\\2d\\2d x: 1']) {
+    assert.throws(() => htmlToMarkdown(`<main><p>A</p><div style="${style}">B</div></main>`), /only custom properties/, style)
+  }
+  assert.throws(() => htmlToMarkdown('<body style="display:none"><main><p>A</p></main></body>'), /only custom properties/)
+  assert.throws(() => htmlToMarkdown('<main><style>.a{display:none}</style><p class="a">A</p></main>'), /<style> inside/)
+  assert.equal(htmlToMarkdown('<main><div style="--order: 0; /* c */ --scene-time:680ms;"><p>A</p></div></main>'), 'A\n')
 })
 
 test('password and non-text read-only fields never reach the copy', () => {
@@ -132,13 +137,4 @@ test('text is kept as written: no spaces are invented between elements', () => {
     '**Add it** Open settings.\n')
 })
 
-test('CSS escapes do not hide a display:none', () => {
-  assert.equal(htmlToMarkdown('<main><p>A</p><div style="display:n\\6f ne">Internal</div></main>'), 'A\n')
-  assert.equal(htmlToMarkdown('<main><p>A</p><div style="display:n\\00006F ne">Internal</div></main>'), 'A\n')
-  assert.equal(htmlToMarkdown('<main><p>A</p><div style="vis\\ibility:hidden">Internal</div></main>'), 'A\n')
-  assert.equal(htmlToMarkdown('<main><p>A</p><div style="display:block">Shown</div></main>'), 'A\n\nShown\n')
-})
 
-test('CSS comments do not hide a display:none', () => {
-  assert.equal(htmlToMarkdown('<main><p>A</p><div style="display:/* hidden */none">Internal</div></main>'), 'A\n')
-})

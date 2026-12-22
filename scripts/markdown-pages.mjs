@@ -46,23 +46,30 @@ const attrs = node => Object.fromEntries((node.attrs || []).map(a => [a.name, a.
 const setAttrs = (node, values) => { node.attrs = Object.entries(values).map(([name, value]) => ({ name, value })) }
 const textNode = (value, parentNode) => ({ nodeName: '#text', value, parentNode })
 
-// Decodes CSS escapes (CSS Syntax 4.3.7): a backslash and 1-6 hex digits with
-// one optional whitespace after them, or a backslash and any other character.
-const cssText = text => text.replace(/\\(?:([0-9a-f]{1,6})[ \t\n\r\f]?|([^\n0-9a-f]))/gi, (_, hex, ch) => {
-  if (ch !== undefined) return ch
-  const code = parseInt(hex, 16)
-  return code === 0 || code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff) ? '\ufffd' : String.fromCodePoint(code)
-})
-
 function hidden(node) {
   const a = attrs(node)
   const classes = (a.class || '').split(/\s+/)
-  // Read the declaration as a browser does before matching: drop CSS comments,
-  // then decode escapes (\6f or \o both mean "o").
-  const style = cssText((a.style || '').replace(/\/\*[\s\S]*?(\*\/|$)/g, '')).toLowerCase().replace(/\s+/g, '')
   return 'hidden' in a || 'inert' in a || a['aria-hidden'] === 'true' || (a.type || '').trim().toLowerCase() === 'hidden' ||
-    /(^|;)(display:none|visibility:hidden|visibility:collapse|content-visibility:hidden)(!important)?(;|$)/.test(style) ||
     SKIP_CLASS.some(name => classes.includes(name))
+}
+
+// CSS is not interpreted here: a converter cannot tell what a style hides
+// without the cascade. So the content and everything around it may use inline
+// style only to set custom properties (--name: value), and may hold no <style>
+// element; anything else fails the build instead of being guessed at.
+function assertNoStyling(main) {
+  const check = node => {
+    if (node.tagName === 'style') throw new Error('markdown-pages: <style> inside the page content; use a stylesheet')
+    const style = attrs(node).style
+    if (style !== undefined) {
+      const declarations = style.replace(/\/\*[\s\S]*?(\*\/|$)/g, '').split(';').filter(d => d.trim())
+      const other = declarations.find(d => !/^\s*--/.test(d))
+      if (other) throw new Error(`markdown-pages: inline style "${other.trim()}" on <${node.tagName}>; only custom properties (--name) may be set inline`)
+    }
+  }
+  const walk = node => { if (node.tagName) check(node); for (const child of node.childNodes || []) walk(child); if (node.content) walk(node.content) }
+  walk(main)
+  for (let node = main.parentNode; node?.tagName; node = node.parentNode) check(node)
 }
 
 function find(node, tag) {
@@ -153,6 +160,7 @@ export function htmlToMarkdown(html, pageUrl = ORIGIN + '/') {
   // The container, or anything around it, may be hidden, not only what it holds.
   for (let node = main; node?.tagName; node = node.parentNode) if (hidden(node)) return '\n'
   if (!main) return '\n'
+  assertNoStyling(main)
   clean(main, pageUrl)
   // turndown already separates blocks; code samples keep their blank lines.
   const markdown = service().turndown(serialize(main)).trim()
