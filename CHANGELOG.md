@@ -1,5 +1,27 @@
 # Changelog
 
+## [7.39.0](https://github.com/mctlhq/mctl-web/compare/7.38.0...7.39.0) (2026-12-22)
+
+
+### Features
+
+* **web:** serve Markdown copies of the pages for AI agents ([144167f](https://github.com/mctlhq/mctl-web/commit/144167f320ab8d9fb090ab03319614185f8af58c))
+
+
+### Bug Fixes
+
+* **web:** allow only plain custom properties in inline style ([7674379](https://github.com/mctlhq/mctl-web/commit/76743791713d5ed58319056b87449849a1b68275))
+* **web:** check prose for raw HTML by converting without code ([d3be715](https://github.com/mctlhq/mctl-web/commit/d3be715a314118df273afe36409cb9711c094d82))
+* **web:** CSS-hidden content, masked fields, split values ([0674031](https://github.com/mctlhq/mctl-web/commit/0674031d97029b3c41498e29639d74136c518193))
+* **web:** decode CSS escapes before checking inline style for hiding ([d0df417](https://github.com/mctlhq/mctl-web/commit/d0df417feebeff368995159cfcc61f993c2da238))
+* **web:** fail the build on inline styling instead of interpreting CSS ([ca48e04](https://github.com/mctlhq/mctl-web/commit/ca48e04561e6b2fd2f8d304f913f6d950242f44a))
+* **web:** harden Markdown negotiation and conversion ([40c6398](https://github.com/mctlhq/mctl-web/commit/40c63986f09dbb6964526de51c2acdc98631c28e))
+* **web:** hidden ancestors, hidden type case, spacing inside code ([f1c1731](https://github.com/mctlhq/mctl-web/commit/f1c17315a442bfcfb7f96c64bd69bc3e10da8798))
+* **web:** ignore language-tagged code fences in the raw-HTML check ([7211871](https://github.com/mctlhq/mctl-web/commit/7211871644ea442c27f6d4c714ec1f11faf3e124))
+* **web:** keep code blank lines, hidden main and summary links ([f66d957](https://github.com/mctlhq/mctl-web/commit/f66d957d0e2e135291ab9771137ae9df6dd20c1d))
+* **web:** keep page text as written; ignore CSS comments when hiding ([d95763c](https://github.com/mctlhq/mctl-web/commit/d95763c6994100320d4154a841265e240abe1bb9))
+* **web:** quoted Accept values, link destinations, nested lists ([331e260](https://github.com/mctlhq/mctl-web/commit/331e260646d022daec39a8055e458089da95be61))
+
 ## [7.38.0](https://github.com/mctlhq/mctl-web/compare/7.37.0...7.38.0) (2026-12-21)
 
 
