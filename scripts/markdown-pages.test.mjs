@@ -39,8 +39,8 @@ test('converts headings, lists, links and emphasis; drops hidden and interactive
   assert.equal(md, [
     '# Your world, connected.',
     'Read [the policy](https://mctl.ai/privacy/) or browse.',
-    '-   **Add it** Paste the address.\n-   Copy `https://tg.mctl.ai/mcp`',
-    '### **Telegram** Summarize chats.',
+    '-   **Add it**Paste the address.\n-   Copy `https://tg.mctl.ai/mcp`',
+    '### **Telegram**Summarize chats.',
     '**Audit logs**',
     'Deleted after 90 days.',
   ].join('\n\n') + '\n')
@@ -125,8 +125,13 @@ test('password and non-text read-only fields never reach the copy', () => {
     '<input type="checkbox" readonly value="on"></p></main>'), 'A\n')
 })
 
-test('a value split across spans stays whole; separate labels get a space', () => {
+test('text is kept as written: no spaces are invented between elements', () => {
   assert.equal(htmlToMarkdown('<main><p><span>https://</span><span>mctl.ai</span></p></main>'), 'https://mctl.ai\n')
-  assert.equal(htmlToMarkdown('<main><p><strong>Add it</strong><span>Open settings.</span></p></main>'),
+  assert.equal(htmlToMarkdown('<main><p><span>https://</span><span>MCTL.ai</span></p></main>'), 'https://MCTL.ai\n')
+  assert.equal(htmlToMarkdown('<main><p><strong>Add it</strong> <span>Open settings.</span></p></main>'),
     '**Add it** Open settings.\n')
+})
+
+test('CSS comments do not hide a display:none', () => {
+  assert.equal(htmlToMarkdown('<main><p>A</p><div style="display:/* hidden */none">Internal</div></main>'), 'A\n')
 })

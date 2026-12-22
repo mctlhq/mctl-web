@@ -121,8 +121,8 @@ function onToggle() {
   <details ref="row" class="app-connection" name="connections" @toggle="onToggle">
     <summary class="app-line" :aria-haspopup="mounted && compact ? 'dialog' : undefined" @click="showSetup">
       <ServiceMark :service="story.id" />
-      <strong>{{ story.name }}</strong>
-      <span>{{ story.summary }}</span>
+      <!-- The space separates the words in copies of the page (the summary is a flex row, so it adds no gap). -->
+      <strong>{{ story.name }}</strong>{{ ' ' }}<span>{{ story.summary }}</span>
       <b class="setup-action">
         <span class="action-open">Connect</span><span class="action-close">Close</span>
         <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -212,8 +212,7 @@ function onToggle() {
               rel="noopener noreferrer"
             >
               {{ entry.guide === story.link ? 'Open ' + story.name : 'View setup guide' }} <DayArrow direction="external" />
-            </a>
-            <a v-if="entry.guide !== story.link" class="setup-site" :href="story.link">
+            </a>{{ entry.guide !== story.link ? ' ' : '' }}<a v-if="entry.guide !== story.link" class="setup-site" :href="story.link">
               Visit {{ siteHost }} <DayArrow direction="external" />
             </a>
           </div>
