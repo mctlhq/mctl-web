@@ -132,6 +132,13 @@ test('text is kept as written: no spaces are invented between elements', () => {
     '**Add it** Open settings.\n')
 })
 
+test('CSS escapes do not hide a display:none', () => {
+  assert.equal(htmlToMarkdown('<main><p>A</p><div style="display:n\\6f ne">Internal</div></main>'), 'A\n')
+  assert.equal(htmlToMarkdown('<main><p>A</p><div style="display:n\\00006F ne">Internal</div></main>'), 'A\n')
+  assert.equal(htmlToMarkdown('<main><p>A</p><div style="vis\\ibility:hidden">Internal</div></main>'), 'A\n')
+  assert.equal(htmlToMarkdown('<main><p>A</p><div style="display:block">Shown</div></main>'), 'A\n\nShown\n')
+})
+
 test('CSS comments do not hide a display:none', () => {
   assert.equal(htmlToMarkdown('<main><p>A</p><div style="display:/* hidden */none">Internal</div></main>'), 'A\n')
 })
