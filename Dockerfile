@@ -23,6 +23,9 @@ RUN if [ -z "$NUXT_PUBLIC_TURNSTILE_SITE_KEY" ]; then \
       unset NUXT_PUBLIC_TURNSTILE_SITE_KEY; \
     fi; \
     npm run generate
+# Markdown copies of the pages for AI agents (index.md beside each
+# index.html); nginx serves them at their own .md URLs.
+RUN node scripts/markdown-pages.mjs
 RUN node scripts/verify-site.mjs
 # Hash every inline executable script in the built HTML and write the two CSP
 # includes: security-headers.conf with the enforced script-src carrying those

@@ -85,3 +85,17 @@ test('retired pages redirect people to a readable page, never to JSON', () => {
 test('human routes never redirect to the machine-readable directory', () => {
   assert.doesNotMatch(NGINX, /(?:return 30[1278]|rewrite \S+)\s+\S*\/agents\//)
 })
+
+test('Markdown copies have their own URLs; pages are not negotiated on Accept', () => {
+  assert.doesNotMatch(NGINX, /\$http_accept/, 'no Accept-based negotiation')
+  assert.doesNotMatch(NGINX, /rewrite[^;]*index\.md/, 'no rewrite of page URLs to copies')
+  assert.doesNotMatch(NGINX, /Vary\s+Accept/i, 'nothing varies on Accept')
+  const md = locations(NGINX).find(l => l.head === 'location ~ \\.md$')
+  assert.ok(md, '.md location')
+  assert.match(md.body, /default_type "text\/markdown; charset=utf-8";/)
+  assert.match(md.body, /X-Robots-Tag "noindex"/)
+  assert.match(md.body, /rel=\\"describedby\\"/)
+  assert.match(md.body, /try_files \$uri =404;/)
+  const root = locations(NGINX).find(l => l.head === 'location /')
+  assert.match(root.body, /add_header Link \$markdown_link always;/)
+})
