@@ -47,11 +47,14 @@ const INLINE = new Set(['a', 'abbr', 'b', 'bdi', 'cite', 'code', 'em', 'i', 'kbd
 const attrs = node => Object.fromEntries((node.attrs || []).map(a => [a.name, a.value]))
 const setAttrs = (node, values) => { node.attrs = Object.entries(values).map(([name, value]) => ({ name, value })) }
 const textNode = (value, parentNode) => ({ nodeName: '#text', value, parentNode })
+const textOf = node => node.nodeName === '#text' ? node.value : (node.childNodes || []).map(textOf).join('')
 
 function hidden(node) {
   const a = attrs(node)
   const classes = (a.class || '').split(/\s+/)
+  const style = (a.style || '').toLowerCase().replace(/\s+/g, '')
   return 'hidden' in a || 'inert' in a || a['aria-hidden'] === 'true' || (a.type || '').trim().toLowerCase() === 'hidden' ||
+    /(^|;)(display:none|visibility:hidden|visibility:collapse|content-visibility:hidden)(!important)?(;|$)/.test(style) ||
     SKIP_CLASS.some(name => classes.includes(name))
 }
 
@@ -85,7 +88,9 @@ function clean(node, pageUrl, preformatted = false) {
     if (hidden(child)) continue
     const a = attrs(child)
     // A visible read-only field holds a value to copy, such as an MCP address.
-    if (child.tagName === 'input' && 'readonly' in a && a.value) {
+    // Only plain text fields: a password stays masked, other types are controls.
+    if (child.tagName === 'input' && 'readonly' in a && a.value &&
+        ['', 'text', 'url'].includes((a.type || '').trim().toLowerCase())) {
       out.push({ nodeName: 'code', tagName: 'code', attrs: [], namespaceURI: child.namespaceURI,
         parentNode: node, childNodes: [] })
       out.at(-1).childNodes.push(textNode(a.value, out.at(-1)))
@@ -100,11 +105,15 @@ function clean(node, pageUrl, preformatted = false) {
     }
     out.push(child)
   }
-  // Two inline elements side by side (a label and its value, two links) read
-  // as separate words in the browser through CSS; keep a space between them.
+  // Two inline elements side by side that CSS shows as separate items (a
+  // label and its value, two links) each start with a capital letter. Keep a
+  // space there, and only there, so a value split across spans (an address
+  // such as "https://" + "mctl.ai") stays whole.
+  const startsWord = node => /^\s*\p{Lu}/u.test(textOf(node))
   node.childNodes = preformatted ? out : out.flatMap((child, i) => {
     const next = out[i + 1]
-    return INLINE.has(child.tagName) && INLINE.has(next?.tagName) ? [child, textNode(' ', node)] : [child]
+    return INLINE.has(child.tagName) && INLINE.has(next?.tagName) && startsWord(next)
+      ? [child, textNode(' ', node)] : [child]
   })
 }
 

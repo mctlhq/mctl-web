@@ -114,3 +114,19 @@ test('adjacent spans inside code keep their exact spacing', () => {
   assert.ok(md.includes('\nab\n'), md)
   assert.ok(md.includes('`xy`'), md)
 })
+
+test('inline CSS that hides an element hides it', () => {
+  assert.equal(htmlToMarkdown('<main><p>A</p><div style="display: none">Internal</div>' +
+    '<div style="visibility:hidden !important">B</div></main>'), 'A\n')
+})
+
+test('password and non-text read-only fields never reach the copy', () => {
+  assert.equal(htmlToMarkdown('<main><p>A <input type="password" readonly value="secret"> ' +
+    '<input type="checkbox" readonly value="on"></p></main>'), 'A\n')
+})
+
+test('a value split across spans stays whole; separate labels get a space', () => {
+  assert.equal(htmlToMarkdown('<main><p><span>https://</span><span>mctl.ai</span></p></main>'), 'https://mctl.ai\n')
+  assert.equal(htmlToMarkdown('<main><p><strong>Add it</strong><span>Open settings.</span></p></main>'),
+    '**Add it** Open settings.\n')
+})
