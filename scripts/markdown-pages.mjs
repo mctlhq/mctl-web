@@ -157,7 +157,12 @@ function service() {
   return td
 }
 
-export function htmlToMarkdown(html, pageUrl = ORIGIN + '/') {
+const CODE = new Set(['pre', 'code', 'kbd', 'samp'])
+const dropCode = node => { node.childNodes = (node.childNodes || []).filter(child => !CODE.has(child.tagName)); node.childNodes.forEach(dropCode) }
+
+// withCode: false converts the page with every code element left out, so a
+// check for raw HTML can read the prose alone without parsing Markdown.
+export function htmlToMarkdown(html, pageUrl = ORIGIN + '/', { withCode = true } = {}) {
   const document = parse(html)
   const main = find(document, 'main') || find(document, 'body')
   // The container, or anything around it, may be hidden, not only what it holds.
@@ -165,17 +170,10 @@ export function htmlToMarkdown(html, pageUrl = ORIGIN + '/') {
   if (!main) return '\n'
   assertNoStyling(main)
   clean(main, pageUrl)
+  if (!withCode) dropCode(main)
   // turndown already separates blocks; code samples keep their blank lines.
   const markdown = service().turndown(serialize(main)).trim()
   return markdown + '\n'
-}
-
-// The Markdown outside code: fenced blocks (with or without a language) and
-// inline code spans removed, so a check for raw HTML looks at prose only.
-export function proseOf(markdown) {
-  return markdown
-    .replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?\n\1[ \t]*$/gm, '')
-    .replace(/(`+)[^\n]*?\1/g, '')
 }
 
 export function markdownPage(html, path = '') {

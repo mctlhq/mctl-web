@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { agentBlock, htmlToMarkdown, linkTarget, markdownPage, proseOf } from './markdown-pages.mjs'
+import { agentBlock, htmlToMarkdown, linkTarget, markdownPage } from './markdown-pages.mjs'
 
 test('the agent block is front matter with the single top-level key agent', () => {
   const keys = agentBlock().split('\n').slice(1, -2).filter(line => /^\S/.test(line))
@@ -140,9 +140,12 @@ test('text is kept as written: no spaces are invented between elements', () => {
 
 
 
-test('proseOf drops code of every fence kind and keeps prose', () => {
-  const md = htmlToMarkdown('<main><p>Text</p><pre><code class="language-html">&lt;div&gt;</code></pre><p>More <code>&lt;b&gt;</code></p></main>')
-  assert.ok(md.includes('```html\n<div>\n```'), md)
-  assert.doesNotMatch(proseOf(md), /<[a-z]/)
-  assert.equal(proseOf('a\n````\n<div>\n```\n````\nb <i>'), 'a\n\nb <i>')
+test('without code, a page converts to its prose alone', () => {
+  const html = '<main><p>Text &lt;b&gt;</p><blockquote><pre><code class="language-html">&lt;div&gt;</code></pre></blockquote>' +
+    '<p>More <code>&lt;i&gt;</code> <input readonly value="https://x.test/mcp"></p></main>'
+  assert.ok(htmlToMarkdown(html).includes('<div>'))
+  const prose = htmlToMarkdown(html, undefined, { withCode: false })
+  assert.doesNotMatch(prose, /(^|[^\\])<[a-z]/)
+  assert.doesNotMatch(prose, /x\.test/)
+  assert.match(prose, /Text \\<b>/)
 })

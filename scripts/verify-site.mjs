@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync, statSync } from 'node:fs'
 import { parse } from 'parse5'
-import { PAGES, agentBlock, proseOf } from './markdown-pages.mjs'
+import { ORIGIN, PAGES, agentBlock, htmlToMarkdown } from './markdown-pages.mjs'
 
 const read = path => readFileSync('.output/public/' + path, 'utf8')
 const host = process.env.MCTL_PREVIEW_HOST || 'mctl.ai'
@@ -199,8 +199,9 @@ for (const key of ['platform', 'approach']) {
 for (const path of PAGES) {
   const markdown = read(path + 'index.md')
   assert.ok(markdown.startsWith(agentBlock() + '\n# '), path + 'index.md needs the agent block, then the page title')
-  // Code samples may show tags; prose must not.
-  const prose = proseOf(markdown)
+  // Code samples may show tags; prose must not. Convert the page again
+  // without its code instead of cutting code out of the Markdown.
+  const prose = htmlToMarkdown(read(path + 'index.html'), ORIGIN + '/' + path, { withCode: false })
   // An escaped \< is text, not a tag.
   assert.doesNotMatch(prose, /(^|[^\\])<[a-z][^>]*>/im, path + 'index.md carries raw HTML')
   assert.ok(read('llms.txt').includes('https://mctl.ai/' + path + 'index.md'), 'llms.txt lists ' + path + 'index.md')
