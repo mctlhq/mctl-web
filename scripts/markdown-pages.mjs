@@ -170,6 +170,14 @@ export function htmlToMarkdown(html, pageUrl = ORIGIN + '/') {
   return markdown + '\n'
 }
 
+// The Markdown outside code: fenced blocks (with or without a language) and
+// inline code spans removed, so a check for raw HTML looks at prose only.
+export function proseOf(markdown) {
+  return markdown
+    .replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?\n\1[ \t]*$/gm, '')
+    .replace(/(`+)[^\n]*?\1/g, '')
+}
+
 export function markdownPage(html, path = '') {
   return agentBlock() + '\n' + htmlToMarkdown(html, ORIGIN + '/' + path)
 }
