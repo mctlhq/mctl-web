@@ -57,14 +57,17 @@ function hidden(node) {
 // without the cascade. So the content and everything around it may use inline
 // style only to set custom properties (--name: value), and may hold no <style>
 // element; anything else fails the build instead of being guessed at.
+const SAFE_DECLARATION = '--[A-Za-z0-9_-]+[ \\t]*:[ \\t]*[A-Za-z0-9.% \\t-]*'
+const SAFE_STYLE = new RegExp(`^[ \\t]*(?:${SAFE_DECLARATION};[ \\t]*)*(?:${SAFE_DECLARATION})?$`)
+
 function assertNoStyling(main) {
   const check = node => {
     if (node.tagName === 'style') throw new Error('markdown-pages: <style> inside the page content; use a stylesheet')
     const style = attrs(node).style
-    if (style !== undefined) {
-      const declarations = style.replace(/\/\*[\s\S]*?(\*\/|$)/g, '').split(';').filter(d => d.trim())
-      const other = declarations.find(d => !/^\s*--/.test(d))
-      if (other) throw new Error(`markdown-pages: inline style "${other.trim()}" on <${node.tagName}>; only custom properties (--name) may be set inline`)
+    // The whole attribute must be plain custom properties with simple values
+    // (no comments, quotes, escapes or functions), so nothing can hide in it.
+    if (style !== undefined && !SAFE_STYLE.test(style)) {
+      throw new Error(`markdown-pages: inline style "${style}" on <${node.tagName}>; only custom properties (--name: plain value) may be set inline`)
     }
   }
   const walk = node => { if (node.tagName) check(node); for (const child of node.childNodes || []) walk(child); if (node.content) walk(node.content) }
