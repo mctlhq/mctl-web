@@ -148,7 +148,7 @@ for (const id of ids) {
     ['address', 'test prompt'].map(item => 'Copy ' + connections.find(entry => entry.service === id).name + ' ' + item))
   for (const control of controls) checkControl(control)
   const links = elements(setup, 'a').map(node => attrs(node).href)
-  const site = { telegram: 'https://tg.mctl.ai/', 'job-feed': 'https://jf.mctl.ai/', academy: 'https://academy.mctl.ai/', alice: 'https://alice.mctl.ai/en/' }[id]
+  const site = { telegram: 'https://tg.mctl.ai/', 'job-feed': 'https://jf.mctl.ai/', academy: 'https://academy.mctl.ai/', alice: 'https://alice.mctl.ai/' }[id]
   assert.deepEqual(links, [...new Set([guide, site])], id + ' setup links')
 }
 assert.equal(elements(document, 'summary').length, ids.size)
