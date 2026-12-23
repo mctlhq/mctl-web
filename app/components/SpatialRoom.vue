@@ -214,7 +214,6 @@ onBeforeUnmount(() => {
         type="button"
         class="room-hotspot"
         :class="{ inspected: inspected === i }"
-        :style="{ '--order': i }"
         :data-service="s.id"
         :aria-label="'Explore ' + s.name + ('status' in s ? ', ' + s.status : '')"
         @pointerenter="hovered = $event.pointerType === 'touch' ? -1 : i"
@@ -407,8 +406,20 @@ onBeforeUnmount(() => {
       box-shadow 0.2s,
       border-color 0.2s;
   }
+  .room-hotspot:nth-child(2) {
+    --order: 1;
+  }
+  .room-hotspot:nth-child(3) {
+    --order: 2;
+  }
+  .room-hotspot:nth-child(4) {
+    --order: 3;
+  }
+  .room-hotspot:nth-child(5) {
+    --order: 4;
+  }
   .introduce .room-hotspot::after {
-    animation: room-cue 1.25s ease-in-out calc(0.4s + var(--order) * 0.72s);
+    animation: room-cue 1.25s ease-in-out calc(0.4s + var(--order, 0) * 0.72s);
   }
   @keyframes room-cue {
     45% {

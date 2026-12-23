@@ -118,7 +118,9 @@ function clean(node, pageUrl, preformatted = false) {
     if (child.tagName === 'a') {
       const target = linkTarget(a.href, pageUrl)
       if (!target) { out.push(...child.childNodes.map(c => Object.assign(c, { parentNode: node }))); continue }
-      setAttrs(child, { href: target })
+      // `&copy;` inside a destination would decode to a character too. A literal
+      // backslash (allowed in a query) would cancel that escape, so encode it.
+      setAttrs(child, { href: target.split('\\').join('%5C').split('&').join('\\&') })
     }
     out.push(child)
   }
@@ -130,11 +132,11 @@ function clean(node, pageUrl, preformatted = false) {
 function service() {
   const td = new TurndownService({ headingStyle: 'atx', codeBlockStyle: 'fenced', bulletListMarker: '-',
     emDelimiter: '*', hr: '---' })
-  // turndown leaves `<` alone; escape it so text such as "<hostname>" never
-  // reads as an HTML tag.
+  // turndown leaves `<` and `&` alone. Escape both, so text such as
+  // "<hostname>" never reads as an HTML tag and a literal "&lt;" never decodes.
   // turndown's own escape already handles backslashes.
   const escape = td.escape.bind(td)
-  td.escape = text => escape(text).split('<').join('\\<')
+  td.escape = text => escape(text).split('<').join('\\<').split('&').join('\\&')
   // An app row's summary (its name and what it does) as a heading, keeping
   // whatever Markdown its content converted to, links included.
   td.addRule('summary', {

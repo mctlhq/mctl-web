@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useDocumentVisibility, useIntersectionObserver, useMediaQuery, useMounted } from '@vueuse/core'
-import { roomStories, sceneDurationMs, stories } from '~/lib/day/stories'
+import { roomStories, stories } from '~/lib/day/stories'
 
 const selected = ref(0)
 const overview = ref(true)
@@ -145,11 +145,7 @@ onMounted(() => {
 })
 </script>
 <template>
-  <div
-    class="day-home"
-    :class="{ 'story-motion': motion }"
-    :style="{ '--scene-time': sceneDurationMs + 'ms' }"
-  >
+  <div class="day-home" :class="{ 'story-motion': motion }">
     <section
       id="day"
       ref="stage"
@@ -257,12 +253,7 @@ onMounted(() => {
               </svg>
             </button>
           </div>
-          <div
-            class="hours"
-            :style="{ '--chapters': roomStories.length }"
-            role="group"
-            aria-label="Explore apps by time of day"
-          >
+          <div class="hours" role="group" aria-label="Explore apps by time of day">
             <div
               class="day-rail"
               aria-hidden="true"

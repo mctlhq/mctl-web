@@ -9,6 +9,12 @@
   --rule: #ffffff2b;
   scroll-padding-top: 0;
 }
+/* In the sheet and not in style="" so the page needs no inline styles (CSP
+   style-src-attr). app/lib/dayCss.test.ts checks them against lib/day/stories. */
+.day-home {
+  --scene-time: 680ms;
+  --chapters: 5;
+}
 body .app {
   font-family: var(--mx-type);
 }
