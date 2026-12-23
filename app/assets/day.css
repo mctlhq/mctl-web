@@ -22,8 +22,7 @@ body .app {
   width: var(--mx-width);
   margin-inline: auto;
 }
-/* The home page is a night scene, so its header and footer carry the dark
-   palette (data-theme on them) whatever the visitor's theme. */
+/* The whole site is dark (data-theme on <html>); the home scene is darker still. */
 .day-footer {
   background: var(--mx-paper);
   color: var(--mx-ink);
@@ -76,12 +75,16 @@ html:root:has(.day-home) {
   font-size: 0.97rem;
   color: var(--mx-muted);
 }
-.day-footer a:hover {
-  color: var(--mx-accent);
-}
 .day-footer nav a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
+  color: var(--mx-ink);
+  text-decoration: underline 1px;
+  text-underline-offset: 0.35em;
+}
+.day-logo {
+  transition: opacity 0.15s;
+}
+.day-logo:hover {
+  opacity: 0.7;
 }
 .day-footer :focus-visible,
 .day-home :focus-visible {
@@ -779,6 +782,20 @@ html:root:has(.day-home) {
 }
 
 .mx-head .room-link { display: none }
+
+/* Wide screens scroll from the room to the apps. The bar comes along, so both
+   layouts show the same header. Phones switch panels instead (below). */
+@media not ((max-width: 730px) or (max-aspect-ratio: 9/10) or (max-height: 480px)) {
+  .app:has(.day-home) .mx-head { position: fixed }
+  .apps-index { padding-top: max(var(--apps-padding), calc(var(--mx-height) + 2rem)) }
+  /* On the elements, not as scroll padding: the router reads only the margin. */
+  .apps-intro, .apps-index :is([id^='connect-'], a, button, summary) {
+    scroll-margin-top: calc(var(--mx-height) + 2rem);
+  }
+  .app:has(.past-room) .mx-head { background: var(--night) }
+  .app:has(.past-room) .mx-head .apps-link { display: none }
+  .app:has(.past-room) .mx-head .room-link { display: flex }
+}
 
 /* One panel at a time in a phone webview. Native anchors keep Back and deep links working. */
 @media (max-width: 730px), (max-aspect-ratio: 9/10) {

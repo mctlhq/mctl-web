@@ -9,7 +9,7 @@ if (previewHost && !/^mctl-web-[a-z0-9-]+\.mctl\.ai$/.test(previewHost)) {
 }
 // Pinned like the other sheets below. MCTL_UI_BASE shows a design-system
 // release that is not published yet.
-const publicSite = process.env.MCTL_UI_BASE || 'https://ui.mctl.ai/0.27.0'
+const publicSite = process.env.MCTL_UI_BASE || 'https://ui.mctl.ai/0.28.0'
 const card = `https://${previewHost || 'mctl.ai'}/img/mctl-room-v2.jpg`
 const cardAlt = 'MCTL — Your world, connected. MCP apps for your AI assistant.'
 const description = 'Connect your AI assistant to Telegram, Alice, Job Feed and Academy through MCP. Catch up on chats, control the lights, find jobs and study.'
@@ -35,7 +35,9 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: 'MCTL — MCP apps for your AI assistant',
-      htmlAttrs: { lang: 'en' },
+      // One dark site: the home scene is a night room, and the other pages keep
+      // its palette instead of turning light with the system theme.
+      htmlAttrs: { lang: 'en', 'data-theme': 'dark' },
       meta: [
         { name: 'robots', content: previewHost ? 'noindex, follow' : 'max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
         { name: 'description', content: description },
@@ -74,20 +76,14 @@ export default defineNuxtConfig({
         // mctl.css defines, so mixing versions is pinned in name only.
         // site.css is the shared public-site shell (.mctl-site-*) that
         // mctl.ai, docs.mctl.ai and tg.mctl.ai lay out with.
-        { rel: 'stylesheet', href: 'https://ui.mctl.ai/0.23.0/mctl.css' },
-        { rel: 'stylesheet', href: 'https://ui.mctl.ai/0.23.0/global.css' },
-        { rel: 'stylesheet', href: 'https://ui.mctl.ai/0.23.0/site.css' },
+        { rel: 'stylesheet', href: `${publicSite}/mctl.css` },
+        { rel: 'stylesheet', href: `${publicSite}/global.css` },
+        { rel: 'stylesheet', href: `${publicSite}/site.css` },
         // The header, palette and fonts shared with the product sites.
         { rel: 'stylesheet', href: `${publicSite}/ecosystem.css` },
       ],
       noscript: [{ innerHTML: '<link rel="stylesheet" href="/nojs.css">' }],
       script: [
-        // Follow the OS theme before paint. The image build hashes this
-        // static script into the enforced CSP alongside the Nuxt bootstrap.
-        {
-          innerHTML:
-            "(function(){var d=document.documentElement,m=window.matchMedia('(prefers-color-scheme:dark)');function s(){d.dataset.theme=m.matches?'dark':'light'}s();m.addEventListener('change',s)})()",
-        },
         // Schema.org / JSON-LD ecosystem graph
         {
           type: 'application/ld+json',

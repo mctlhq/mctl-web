@@ -12,7 +12,7 @@ const contactHref = computed(() => {
 
 <template>
   <footer v-if="route.name === 'contact'" class="day-footer contact-footer mx-site" aria-hidden="true" />
-  <footer v-else class="day-footer mx-site" :data-theme="route.path === '/' ? 'dark' : undefined">
+  <footer v-else class="day-footer mx-site">
     <div class="day-wrap">
       <a class="day-logo" href="/" aria-label="MCTL home"><span>M</span>CTL</a>
       <nav class="footer-apps" aria-label="Apps">
