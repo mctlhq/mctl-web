@@ -1,5 +1,29 @@
 # Changelog
 
+## [7.40.0](https://github.com/mctlhq/mctl-web/compare/7.39.1...7.40.0) (2026-12-23)
+
+
+### Features
+
+* **ui:** drop the orange accent and keep every page dark ([d43af8a](https://github.com/mctlhq/mctl-web/commit/d43af8ad73c783d39d7cfdf33e9039f46f9b52ee))
+* **ui:** move to mctl-design 0.28.0 ([68cd43b](https://github.com/mctlhq/mctl-web/commit/68cd43b3e9f11365aa334f64d03362a43eba2185))
+
+
+### Bug Fixes
+
+* **deps:** move domutils to 4.1 and undici to a patched release ([1201e0c](https://github.com/mctlhq/mctl-web/commit/1201e0caf1a597114c9a0af3472d78663e01f340))
+* **markdown:** encode a backslash in link destinations ([724da76](https://github.com/mctlhq/mctl-web/commit/724da76722076ed4f1e4886bee70f2e13b7bf642))
+* **site:** no inline styles in the served HTML, escape ampersands in Markdown ([76778a1](https://github.com/mctlhq/mctl-web/commit/76778a1bc44d0ed07705b1587f859da20eaee8ff))
+* **site:** no inline styles in the served HTML, escape ampersands in Markdown ([a834053](https://github.com/mctlhq/mctl-web/commit/a8340533ea0fa33f62d6dd571f9e8e29d3be11a7))
+* **ui:** keep every page dark and drop the orange accent ([7e42eb9](https://github.com/mctlhq/mctl-web/commit/7e42eb9c5ff77da2164992ad483e5342b53e5065))
+* **ui:** keep the header in view over the app list on wide screens ([619f831](https://github.com/mctlhq/mctl-web/commit/619f8313b72dc8d65553f5afba6464e0f73ff4c2))
+
+
+### Documentation
+
+* record the ink accent, give --color-accent a neutral fallback ([6a29323](https://github.com/mctlhq/mctl-web/commit/6a29323f7099df924c33e48e109cf33f3e2c9319))
+* the accent is the ink color, not terracotta ([ec2f28f](https://github.com/mctlhq/mctl-web/commit/ec2f28f212fd889d4245a0a219b9d5f1806695cf))
+
 ## [7.39.1](https://github.com/mctlhq/mctl-web/compare/7.39.0...7.39.1) (2026-12-23)
 
 
