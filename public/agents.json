@@ -25,7 +25,7 @@
       "endpoint": "https://alice.mctl.ai/mcp",
       "testPrompt": "Which smart home devices can Alice see?",
       "access": "Yandex ID. Device control requires permission. Speech and custom commands use the optional, unofficial Quasar connection.",
-      "guide": "https://alice.mctl.ai/en/setup",
+      "guide": "https://alice.mctl.ai/setup",
       "status": "Beta"
     },
     {

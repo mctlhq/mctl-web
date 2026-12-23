@@ -42,7 +42,7 @@ export const stories = [
     time: '20:30',
     result: `I dimmed the desk lamp to ${lampBrightness}%.`,
     summary: 'Control your smart home and Yandex Station.',
-    link: 'https://alice.mctl.ai/en/',
+    link: 'https://alice.mctl.ai/',
   },
 ] as const
 
