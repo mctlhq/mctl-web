@@ -7,8 +7,8 @@
   --soft: #efeee9;
   --line: #dfdfda;
   --edge: #cccdc9;
-  --accent: #bc3d1d;
-  --brand: #e3522d;
+  --accent: #191a1c;
+  --brand: #191a1c;
   --wash: #f9e8df;
   --blue: #1178b4;
   --violet: #7641ca;
@@ -38,8 +38,8 @@ html[data-theme='dark'] {
   --soft: #25292e;
   --line: #35393e;
   --edge: #50545a;
-  --accent: #ff9171;
-  --brand: #ff7951;
+  --accent: #f6f5f2;
+  --brand: #f6f5f2;
   --wash: #40261f;
   --blue: #61bffc;
   --violet: #b596ff;

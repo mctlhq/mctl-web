@@ -35,7 +35,9 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: 'MCTL — MCP apps for your AI assistant',
-      htmlAttrs: { lang: 'en' },
+      // One dark site: the home scene is a night room, and the other pages keep
+      // its palette instead of turning light with the system theme.
+      htmlAttrs: { lang: 'en', 'data-theme': 'dark' },
       meta: [
         { name: 'robots', content: previewHost ? 'noindex, follow' : 'max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
         { name: 'description', content: description },
@@ -82,12 +84,6 @@ export default defineNuxtConfig({
       ],
       noscript: [{ innerHTML: '<link rel="stylesheet" href="/nojs.css">' }],
       script: [
-        // Follow the OS theme before paint. The image build hashes this
-        // static script into the enforced CSP alongside the Nuxt bootstrap.
-        {
-          innerHTML:
-            "(function(){var d=document.documentElement,m=window.matchMedia('(prefers-color-scheme:dark)');function s(){d.dataset.theme=m.matches?'dark':'light'}s();m.addEventListener('change',s)})()",
-        },
         // Schema.org / JSON-LD ecosystem graph
         {
           type: 'application/ld+json',
