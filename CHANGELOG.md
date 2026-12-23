@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.39.1](https://github.com/mctlhq/mctl-web/compare/7.39.0...7.39.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **web:** link directly to canonical Alice pages ([134bf1d](https://github.com/mctlhq/mctl-web/commit/134bf1d659c643e7a709f6a7b0ab72950593f32a))
+* **web:** link to the canonical English Alice pages ([7e7a37e](https://github.com/mctlhq/mctl-web/commit/7e7a37e955a5f14ea4c4f125820b6ec5bbaf4d00))
+
 ## [7.39.0](https://github.com/mctlhq/mctl-web/compare/7.38.0...7.39.0) (2026-12-22)
 
 
