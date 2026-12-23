@@ -17,6 +17,8 @@ const contactApp = useState<string | null>('day-contact-app', () => null)
 const hintKey = 'mctl.room.explored'
 const stage = useTemplateRef('stage')
 const visible = ref(false)
+// The header offers the way back once the apps fill the screen.
+const pastRoom = ref(false)
 const visibility = useDocumentVisibility()
 const scrubbing = ref<number>()
 const orbiting = ref(false)
@@ -37,6 +39,13 @@ useIntersectionObserver(
     visible.value = (entry?.intersectionRatio ?? 0) >= 0.65
   },
   { threshold: 0.65 },
+)
+useIntersectionObserver(
+  stage,
+  ([entry]) => {
+    pastRoom.value = !!entry && entry.intersectionRatio < 0.15
+  },
+  { threshold: 0.15 },
 )
 const available = computed(() => 'link' in story.value)
 const connectHref = computed(() => (available.value ? '#connect-' + story.value.id : '#apps'))
@@ -145,7 +154,7 @@ onMounted(() => {
 })
 </script>
 <template>
-  <div class="day-home" :class="{ 'story-motion': motion }">
+  <div class="day-home" :class="{ 'story-motion': motion, 'past-room': pastRoom }">
     <section
       id="day"
       ref="stage"

@@ -783,6 +783,20 @@ html:root:has(.day-home) {
 
 .mx-head .room-link { display: none }
 
+/* Wide screens scroll from the room to the apps. The bar comes along, so both
+   layouts show the same header. Phones switch panels instead (below). */
+@media not ((max-width: 730px) or (max-aspect-ratio: 9/10) or (max-height: 480px)) {
+  .app:has(.day-home) .mx-head { position: fixed }
+  .apps-index { padding-top: max(var(--apps-padding), calc(var(--mx-height) + 2rem)) }
+  /* On the elements, not as scroll padding: the router reads only the margin. */
+  .apps-intro, .apps-index :is([id^='connect-'], a, button, summary) {
+    scroll-margin-top: calc(var(--mx-height) + 2rem);
+  }
+  .app:has(.past-room) .mx-head { background: var(--night) }
+  .app:has(.past-room) .mx-head .apps-link { display: none }
+  .app:has(.past-room) .mx-head .room-link { display: flex }
+}
+
 /* One panel at a time in a phone webview. Native anchors keep Back and deep links working. */
 @media (max-width: 730px), (max-aspect-ratio: 9/10) {
   .app { min-height: 100dvh }
