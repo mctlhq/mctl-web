@@ -9,7 +9,7 @@ if (previewHost && !/^mctl-web-[a-z0-9-]+\.mctl\.ai$/.test(previewHost)) {
 }
 // Pinned like the other sheets below. MCTL_UI_BASE shows a design-system
 // release that is not published yet.
-const publicSite = process.env.MCTL_UI_BASE || 'https://ui.mctl.ai/0.27.0'
+const publicSite = process.env.MCTL_UI_BASE || 'https://ui.mctl.ai/0.28.0'
 const card = `https://${previewHost || 'mctl.ai'}/img/mctl-room-v2.jpg`
 const cardAlt = 'MCTL — Your world, connected. MCP apps for your AI assistant.'
 const description = 'Connect your AI assistant to Telegram, Alice, Job Feed and Academy through MCP. Catch up on chats, control the lights, find jobs and study.'
@@ -76,9 +76,9 @@ export default defineNuxtConfig({
         // mctl.css defines, so mixing versions is pinned in name only.
         // site.css is the shared public-site shell (.mctl-site-*) that
         // mctl.ai, docs.mctl.ai and tg.mctl.ai lay out with.
-        { rel: 'stylesheet', href: 'https://ui.mctl.ai/0.23.0/mctl.css' },
-        { rel: 'stylesheet', href: 'https://ui.mctl.ai/0.23.0/global.css' },
-        { rel: 'stylesheet', href: 'https://ui.mctl.ai/0.23.0/site.css' },
+        { rel: 'stylesheet', href: `${publicSite}/mctl.css` },
+        { rel: 'stylesheet', href: `${publicSite}/global.css` },
+        { rel: 'stylesheet', href: `${publicSite}/site.css` },
         // The header, palette and fonts shared with the product sites.
         { rel: 'stylesheet', href: `${publicSite}/ecosystem.css` },
       ],

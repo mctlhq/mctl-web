@@ -173,12 +173,6 @@ h3 {
 .period {
   color: var(--brand);
 }
-.brand span {
-  color: #b83d28;
-}
-[data-theme='dark'] .brand span {
-  color: #e25a3c;
-}
 .ico,
 .diagram svg {
   display: block;
