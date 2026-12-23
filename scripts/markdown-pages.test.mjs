@@ -67,6 +67,8 @@ test('ampersands never form a character reference, in text or in links', () => {
     'Write \\&lt;team\\&gt; \\& more `a && b`\n')
   assert.equal(htmlToMarkdown('<main><p>&amp;<span>lt;</span> <a href="/s?q&amp;copy;=1&amp;b=2">s</a></p></main>'),
     '\\&lt; [s](https://mctl.ai/s?q\\&copy;=1\\&b=2)\n')
+  assert.equal(htmlToMarkdown('<main><p><a href="/s?q\\&amp;copy;">s</a></p></main>'),
+    '[s](https://mctl.ai/s?q%5C\\&copy;)\n')
 })
 
 test('links resolve against the page; only http, https and mailto survive', () => {
