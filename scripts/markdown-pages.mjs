@@ -118,8 +118,9 @@ function clean(node, pageUrl, preformatted = false) {
     if (child.tagName === 'a') {
       const target = linkTarget(a.href, pageUrl)
       if (!target) { out.push(...child.childNodes.map(c => Object.assign(c, { parentNode: node }))); continue }
-      // `&copy;` inside a destination would decode to a character too.
-      setAttrs(child, { href: target.split('&').join('\\&') })
+      // `&copy;` inside a destination would decode to a character too. A literal
+      // backslash (allowed in a query) would cancel that escape, so encode it.
+      setAttrs(child, { href: target.split('\\').join('%5C').split('&').join('\\&') })
     }
     out.push(child)
   }
