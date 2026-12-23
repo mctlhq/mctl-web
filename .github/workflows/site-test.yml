@@ -3,7 +3,7 @@ name: site-test
 on:
   pull_request:
     branches: [main]
-    paths: ['app/lib/**', '.github/workflows/site-test.yml']
+    paths: ['app/lib/**', 'app/assets/day.css', 'app/components/SpatialRoom.vue', '.github/workflows/site-test.yml']
 
 permissions:
   contents: read

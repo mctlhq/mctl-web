@@ -62,6 +62,13 @@ test('escaped angle brackets in prose stay text', () => {
   assert.equal(htmlToMarkdown('<main><p>Replace &lt;hostname&gt; here.</p></main>'), 'Replace \\<hostname> here.\n')
 })
 
+test('ampersands never form a character reference, in text or in links', () => {
+  assert.equal(htmlToMarkdown('<main><p>Write &amp;lt;team&amp;gt; &amp; more <code>a &amp;&amp; b</code></p></main>'),
+    'Write \\&lt;team\\&gt; \\& more `a && b`\n')
+  assert.equal(htmlToMarkdown('<main><p>&amp;<span>lt;</span> <a href="/s?q&amp;copy;=1&amp;b=2">s</a></p></main>'),
+    '\\&lt; [s](https://mctl.ai/s?q\\&copy;=1\\&b=2)\n')
+})
+
 test('links resolve against the page; only http, https and mailto survive', () => {
   const md = htmlToMarkdown('<main><p><a href="javascript:alert(1)">a</a> <a href="data:text/html,x">b</a> ' +
     '<a href="vbscript:x">c</a> <a href="../privacy/">d</a> <a href="mailto:p@mctl.ai">e</a> ' +
