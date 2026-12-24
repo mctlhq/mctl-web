@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 512 512" fill="none">
-  <!-- Baked ink hex. Favicons cannot use CSS currentColor. -->
+  <!-- Baked ink hex. An icon cannot inherit the page color, so the ink is set here. -->
   <!-- Dark #f6f5f2 / light #191a1c. https://ui.mctl.ai/brand/favicon.svg -->
   <style>
     .brand { color: #f6f5f2; }
