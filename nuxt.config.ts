@@ -56,9 +56,9 @@ export default defineNuxtConfig({
         { name: 'twitter:image', content: card },
       ],
       link: [
-        { rel: 'icon', type: 'image/svg+xml', href: 'https://ui.mctl.ai/brand/favicon.svg?v=2' },
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=2' },
-        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png?v=2' },
+        { rel: 'icon', type: 'image/svg+xml', href: 'https://ui.mctl.ai/brand/favicon.svg?v=3' },
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=3' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png?v=3' },
         { rel: 'preload', href: `${publicSite}/syne-latin-wght-normal.woff2`, as: 'font', type: 'font/woff2', crossorigin: 'anonymous' },
         { rel:'alternate',href:'/agents.json',type:'application/json',title:'MCTL connections and access' },
         { rel:'alternate',href:'/llms.txt',type:'text/plain',title:'MCTL site index' },
