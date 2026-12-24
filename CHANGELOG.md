@@ -1,5 +1,18 @@
 # Changelog
 
+## [7.41.0](https://github.com/mctlhq/mctl-web/compare/7.40.0...7.41.0) (2026-12-24)
+
+
+### Features
+
+* **ui:** switch the site icons to ink ([b8ee85c](https://github.com/mctlhq/mctl-web/commit/b8ee85c8f48b7b671fcccff46cfc08bf6c974f4d))
+* **ui:** switch the site icons to ink ([2435c0b](https://github.com/mctlhq/mctl-web/commit/2435c0b0a5c70f073f2c0fa3da7599e5654c449b))
+
+
+### Documentation
+
+* **ui:** say why the icon sets its own ink ([2c73c75](https://github.com/mctlhq/mctl-web/commit/2c73c750ccef9c9c8209d8c1a9506f425c6c4548))
+
 ## [7.40.0](https://github.com/mctlhq/mctl-web/compare/7.39.1...7.40.0) (2026-12-23)
 
 
