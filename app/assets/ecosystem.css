@@ -23,7 +23,7 @@
   --mesh: #dcdad5;
   --rail: #acaba5;
   --outline: #c1bcb5;
-  --wire: #e16a47;
+  --wire: #6f6e69;
   --gleam: 1;
   --depth: #3825113a;
   scrollbar-gutter: stable;
@@ -54,7 +54,7 @@ html[data-theme='dark'] {
   --mesh: #383c40;
   --rail: #767980;
   --outline: #50555c;
-  --wire: #ff8260;
+  --wire: #a5a9b0;
   --gleam: 0.07;
   --depth: #000b;
 }
